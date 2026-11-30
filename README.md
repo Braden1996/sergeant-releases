@@ -299,17 +299,17 @@ Sergeant was faster.
 
 | Situation | Sergeant | Turborepo | Nx | Moon | Bazel |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Check, cold | **155 ms** | 2.01 s (13.1×) | 4.97 s (32.1×) | 2.26 s (14.9×) | 6.09 s (39.9×) |
-| Check, nothing changed | **30 ms** | 67 ms (2.21×) | 474 ms (15.6×) | 446 ms (14.8×) | 243 ms (7.04×) |
-| Check after editing a shared file | **113 ms** | 2.23 s (19.3×) | 5.38 s (47.3×) | 2.36 s (21.0×) | 2.63 s (23.5×) |
-| Check after editing inside a function | **53 ms** | 1.94 s (38.4×) | 4.97 s (98.5×) | 2.25 s (43.8×) | 2.44 s (48.6×) |
-| Check after editing a leaf file | **68 ms** | 191 ms (2.80×) | 721 ms (10.8×) | 545 ms (7.97×) | 370 ms (5.35×) |
-| Check in a fresh checkout, cache shared | **39 ms** | 73 ms (1.92×) | not measured | not measured | 4.73 s (125×) |
-| Test, cold | **551 ms** | 462 ms (0.82×) | 3.38 s (5.96×) | 1.05 s (1.91×) | 7.61 s (13.8×) |
-| Test, nothing changed | **85 ms** | 70 ms (0.78×) | 500 ms (5.80×) | 449 ms (5.31×) | 313 ms (3.59×) |
-| Test in a fresh checkout, cache shared | **102 ms** | 75 ms (0.72×) | not measured | not measured | 8.05 s (77.3×) |
-| Test after editing a shared file | **293 ms** | 492 ms (1.66×) | 3.40 s (11.4×) | 1.15 s (3.93×) | 1.78 s (6.14×) |
-| Test after editing a leaf file | **88 ms** | 106 ms (1.20×) | 670 ms (7.72×) | 450 ms (5.17×) | 425 ms (4.85×) |0
+| Check, cold | **1.01 s** | 21.20 s (20.8×) | 50.45 s (50.1×) | 27.81 s (27.6×) | 33.66 s (33.0×) |
+| Check, nothing changed | **126 ms** | 242 ms (1.89×) | 771 ms (6.19×) | 7.58 s (59.7×) | 339 ms (2.65×) |
+| Check after editing a shared file | **620 ms** | 22.57 s (36.8×) | 52.99 s (84.5×) | 29.15 s (46.6×) | 26.12 s (42.0×) |
+| Check after editing inside a function | **184 ms** | 21.02 s (120×) | 51.13 s (282×) | 28.52 s (156×) | 25.07 s (141×) |
+| Check after editing a leaf file | **179 ms** | 378 ms (2.14×) | 1.06 s (6.01×) | 8.02 s (44.9×) | 504 ms (2.86×) |
+| Check in a fresh checkout, cache shared | **205 ms** | 510 ms (2.49×) | not measured | not measured | 9.26 s (44.6×) |
+| Test, cold | **3.43 s** | 5.02 s (1.46×) | 34.68 s (10.1×) | 18.06 s (5.23×) | 48.43 s (14.0×) |
+| Test, nothing changed | **136 ms** | 240 ms (1.79×) | 825 ms (5.84×) | 8.17 s (58.3×) | 545 ms (3.86×) |
+| Test in a fresh checkout, cache shared | **261 ms** | 571 ms (2.23×) | not measured | not measured | 48.15 s (183×) |
+| Test after editing a shared file | **1.94 s** | 5.61 s (2.93×) | 36.99 s (19.0×) | 18.99 s (9.84×) | 23.29 s (11.6×) |
+| Test after editing a leaf file | **146 ms** | 305 ms (2.11×) | 1.14 s (7.36×) | 9.50 s (65.1×) | 706 ms (4.88×) |
 
 </details>
 
@@ -355,16 +355,16 @@ the overhead shows more.
 
 | Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |
 | --- | ---: | ---: | ---: | ---: |
-| Check, cold | **155 ms** | 4,021 of 4,021 | 167 ms | 1.08× |
-| Check, nothing changed | **30 ms** | 0 of 4,021 | 197 ms | 6.40× |
-| Check after editing a shared file | **113 ms** | 690 of 4,021 | 274 ms | 2.47× |
-| Check after editing inside a function | **53 ms** | 4 of 4,021 | 209 ms | 4.17× |
-| Check after editing a leaf file | **68 ms** | 4 of 4,021 | 197 ms | 2.92× |
-| The same, daemon running | **67 ms** | 4 of 4,021 | 196 ms | 2.89× |
-| Test, cold | **551 ms** | 200 of 200 | 129 ms | 0.24× |
-| Test, nothing changed | **85 ms** | 0 of 200 | 136 ms | 1.60× |
-| Test after editing a shared file | **293 ms** | 58 of 200 | 133 ms | 0.45× |
-| Test after editing a leaf file | **88 ms** | 0 of 200 | 135 ms | 1.52× |0
+| Check, cold | **1.01 s** | 40,201 of 40,201 | 929 ms | 0.91× |
+| Check, nothing changed | **126 ms** | 0 of 40,201 | 6.54 s | 51.2× |
+| Check after editing a shared file | **620 ms** | 7,155 of 40,201 | 6.95 s | 11.2× |
+| Check after editing inside a function | **184 ms** | 4 of 40,201 | 6.53 s | 36.1× |
+| Check after editing a leaf file | **179 ms** | 4 of 40,201 | 6.47 s | 36.3× |
+| The same, daemon running | **186 ms** | 4 of 40,201 | 6.50 s | 35.0× |
+| Test, cold | **3.43 s** | 2,000 of 2,000 | 1.25 s | 0.37× |
+| Test, nothing changed | **136 ms** | 0 of 2,000 | 1.26 s | 9.38× |
+| Test after editing a shared file | **1.94 s** | 685 of 2,000 | 1.64 s | 0.73× |
+| Test after editing a leaf file | **146 ms** | 0 of 2,000 | 1.45 s | 9.85× |
 
 **Linux, 2 CPUs, 1,005 files**
 
@@ -385,16 +385,16 @@ the overhead shows more.
 
 | Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |
 | --- | ---: | ---: | ---: | ---: |
-| Check, cold | **211 ms** | 5,027 of 5,027 | 158 ms | 0.74× |
-| Check, nothing changed | **89 ms** | 0 of 5,027 | 165 ms | 1.85× |
-| Check after editing a shared file | **190 ms** | 691 of 5,027 | 196 ms | 1.04× |
-| Check after editing inside a function | **154 ms** | 5 of 5,027 | 226 ms | 1.72× |
-| Check after editing a leaf file | **195 ms** | 5 of 5,027 | 298 ms | 1.53× |
-| The same, daemon running | **84 ms** | 5 of 5,027 | 275 ms | 3.25× |
-| Test, cold | **371 ms** | 200 of 200 | 292 ms | 0.77× |
-| Test, nothing changed | **69 ms** | 0 of 200 | 273 ms | 3.85× |
-| Test after editing a shared file | **254 ms** | 58 of 200 | 227 ms | 0.96× |
-| Test after editing a leaf file | **74 ms** | 0 of 200 | 281 ms | 3.69× |0
+| Check, cold | **1.64 s** | 50,252 of 50,252 | 669 ms | 0.42× |
+| Check, nothing changed | **635 ms** | 0 of 50,252 | 5.63 s | 9.89× |
+| Check after editing a shared file | **1.86 s** | 7,156 of 50,252 | 7.10 s | 3.89× |
+| Check after editing inside a function | **616 ms** | 5 of 50,252 | 5.52 s | 8.84× |
+| Check after editing a leaf file | **576 ms** | 5 of 50,252 | 5.52 s | 9.50× |
+| The same, daemon running | **152 ms** | 5 of 50,252 | 6.28 s | 43.4× |
+| Test, cold | **610 ms** | 2,000 of 2,000 | 1.84 s | 2.92× |
+| Test, nothing changed | **172 ms** | 0 of 2,000 | 1.70 s | 9.76× |
+| Test after editing a shared file | **526 ms** | 685 of 2,000 | 1.87 s | 3.61× |
+| Test after editing a leaf file | **196 ms** | 0 of 2,000 | 2.02 s | 11.1× |
 
 **Windows, 32 threads, 1,005 files**
 
