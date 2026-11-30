@@ -7,7 +7,7 @@ Sergeant runs your repository's checks, tests, and builds from one CLI. It track
 Linux and macOS (x86-64 or arm64):
 
 ```sh
-curl -fsSL https://github.com/Braden1996/sergeant-releases/releases/download/v0.15.0/install.sh | SGT_VERSION=v0.15.0 sh
+curl -fsSL https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.1/install.sh | SGT_VERSION=v0.18.1 sh
 export PATH="$HOME/.local/bin:$PATH"
 sgt --version
 ```
@@ -15,8 +15,8 @@ sgt --version
 Windows (PowerShell, x86-64 binary):
 
 ```powershell
-$env:SGT_VERSION = 'v0.15.0'
-irm https://github.com/Braden1996/sergeant-releases/releases/download/v0.15.0/install.ps1 | iex
+$env:SGT_VERSION = 'v0.18.1'
+irm https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.1/install.ps1 | iex
 $env:Path = "$env:LOCALAPPDATA\sergeant\bin;$env:Path"
 sgt --version
 ```
@@ -31,7 +31,7 @@ bun = "1.4.4"
 node = "24.14.0"
 
 [tools."http:sgt"]
-version = "0.15.0"
+version = "0.18.1"
 checksum_url = "https://github.com/Braden1996/sergeant-releases/releases/download/v{{ version }}/SHA256SUMS"
 
 [tools."http:sgt".platforms]
@@ -291,7 +291,7 @@ Add plugin IDs to `plugins` in root `sergeant.jsonc`. Install the tools for the 
 
 ## Composable GitHub Actions cookbook
 
-These examples use the `v0.15.0` release ref for Sergeant's actions. Replace it with the commit SHA behind that tag if your organization requires SHA pins. The root `Braden1996/sergeant-releases@v0.15.0` setup action is still available for existing workflows.
+These examples use the `v0.18.1` release ref for Sergeant's actions. Replace it with the commit SHA behind that tag if your organization requires SHA pins. The root `Braden1996/sergeant-releases@v0.18.1` setup action is still available for existing workflows.
 
 ### `.github/workflows/ci.yml`
 
@@ -312,15 +312,15 @@ jobs:
       - uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.15.0
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.15.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.1
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.1
 ```
 
 All four gates are enabled by default. Set `install`, `check`, `test`, or `build` to `false` to skip that command. Use `working-directory` for a nested workspace and `extra-args: --jobs 4` to pass global CLI arguments. For a separate sealed Linux job, enable `seal-sysctl: true` and `github-cache: true` on `setup` to use the Actions cache. Run tests and builds in that job with `--sealed` so Sergeant can write their results.
 
 ### `.github/workflows/pages.yml`
 
-Set your repository's Pages source to **GitHub Actions**. The example assumes a Bun-managed docs workspace. If your site uses `starlight-luau`, add `actions/setup-luau@v0.15.0` from this repository before the build, with `woof: false` and `luau-ast: true`.
+Set your repository's Pages source to **GitHub Actions**. The example assumes a Bun-managed docs workspace. If your site uses `starlight-luau`, add `actions/setup-luau@v0.18.1` from this repository before the build, with `woof: false` and `luau-ast: true`.
 
 ```yaml
 name: Pages
@@ -352,10 +352,10 @@ jobs:
         with:
           bun-version-file: package.json
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.15.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.1
       - run: sgt --no-daemon install --frozen
       - id: pages
-        uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.15.0
+        uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.18.1
         with:
           unit: runtimes/docs
           deploy: true
@@ -392,7 +392,7 @@ jobs:
           bun-version: '1.4.4'
       - run: bun install --frozen-lockfile
       - run: bun run build
-      - uses: Braden1996/sergeant-releases/actions/release-npm@v0.15.0
+      - uses: Braden1996/sergeant-releases/actions/release-npm@v0.18.1
 ```
 
 Keep the build step for a package whose tarball includes compiled sources. The action installs the packed tarball in a temporary directory and imports it with Node. Set `smoke-import` if consumers use an export subpath. Set `publish: false` for a GitHub-only release.
@@ -400,8 +400,8 @@ Keep the build step for a package whose tarball includes compiled sources. The a
 For a Woof package, use `contents: write` and substitute the following steps after checkout. The runner needs Python 3.11 or newer to read TOML. Set `working-directory` for a member package and adjust `changelog` relative to that directory. Set `archive-path` if `woof pack` puts the archive outside the package root or `dist/`.
 
 ```yaml
-- uses: Braden1996/sergeant-releases/actions/setup-luau@v0.15.0
-- uses: Braden1996/sergeant-releases/actions/release-woof@v0.15.0
+- uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.1
+- uses: Braden1996/sergeant-releases/actions/release-woof@v0.18.1
 ```
 
 Generate any extra Lua 5.1 bundle before the release action and pass its path in `extra-artifacts`, one file per line. Both release helpers create the GitHub release for the tag, so choose one helper per tag.
@@ -421,29 +421,29 @@ jobs:
   title:
     runs-on: ubuntu-24.04
     steps:
-      - uses: Braden1996/sergeant-releases/actions/pr-title@v0.15.0
+      - uses: Braden1996/sergeant-releases/actions/pr-title@v0.18.1
         with:
           scopes: api, docs, web
 ```
 
 ## Benchmarks
 
-### Windows (Sergeant `v0.15.0`)
+### Windows (Sergeant `v0.18.1`)
 
-Measured 2026-11-28 on an AMD Ryzen 9 9950X3D (16 cores / 32 threads, Windows 11 Pro 25H2) on a generated 10,050-file, 250-unit TypeScript workspace (2,000 test files; `tsrs 7.1.0-beta.tsrs1` and `bun 1.4.4 --isolate`). Sergeant `0.15.0` runs five check passes per file (`fmt`, `lint`, `decl`, `types`, plus built-in spellcheck — 50,252 checks total):
+Measured 2026-11-30 on an AMD Ryzen 9 9950X3D (16 cores / 32 threads, Windows 11 Pro 25H2) on a generated 10,050-file, 250-unit TypeScript workspace (2,000 test files; `tsrs 7.1.0-beta.tsrs1` and `bun 1.4.4 --isolate`). Sergeant `0.18.1` runs five check passes per file (`fmt`, `lint`, `decl`, `types`, plus built-in spellcheck — 50,252 checks total):
 
 | Situation | Sergeant | Work redone | Direct tool and time | Direct / Sergeant |
 | --- | ---: | ---: | --- | ---: |
-| `check`, cold | 1.63 s | 50,252 of 50,252 | OXC, declarations, TSRS 815 ms | 0.47× [0.40, 0.54] |
-| `check`, nothing changed | 567 ms | 0 of 50,252 | OXC, declarations, incremental TSRS 7.56 s | 12.93× [11.87, 13.46] |
-| `check` after editing a shared file | 1.32 s | 7,156 of 50,252 | OXC, declarations, incremental TSRS 7.68 s | 5.99× [5.70, 6.39] |
-| `check` after editing inside a function of a shared file | 593 ms | 5 of 50,252 | OXC, declarations, incremental TSRS 7.18 s | 12.35× [11.37, 12.91] |
-| `check` after editing a leaf file | 568 ms | 5 of 50,252 | OXC, declarations, incremental TSRS 7.03 s | 12.30× [11.67, 13.37] |
-| the same, daemon running | 162 ms | 5 of 50,252 | OXC, declarations, incremental TSRS 6.89 s | 43.02× [37.09, 46.26] |
-| `test`, cold | 640 ms | 2,000 of 2,000 | `bun test --isolate` (all 2,000) 2.20 s | 3.38× [3.17, 3.98] |
-| `test`, nothing changed | 190 ms | 0 of 2,000 | `bun test --isolate` (all 2,000) 2.01 s | 11.19× [9.79, 12.78] |
-| `test` after editing a shared file | 586 ms | 685 of 2,000 | `bun test --isolate` (all 2,000) 2.02 s | 3.36× [3.27, 3.63] |
-| `test` after editing a leaf file | 188 ms | 0 of 2,000 | `bun test --isolate` (all 2,000) 2.02 s | 11.34× [10.44, 12.63] |
+| `check`, cold | 1.64 s | 50,252 of 50,252 | OXC, declarations, TSRS 669 ms | 0.42× [0.35, 0.45] |
+| `check`, nothing changed | 635 ms | 0 of 50,252 | OXC, declarations, incremental TSRS 5.63 s | 9.89× [8.69, 11.97] |
+| `check` after editing a shared file | 1.86 s | 7,156 of 50,252 | OXC, declarations, incremental TSRS 7.10 s | 3.89× [3.59, 4.42] |
+| `check` after editing inside a function of a shared file | 616 ms | 5 of 50,252 | OXC, declarations, incremental TSRS 5.52 s | 8.84× [8.43, 9.88] |
+| `check` after editing a leaf file | 576 ms | 5 of 50,252 | OXC, declarations, incremental TSRS 5.52 s | 9.50× [8.66, 9.88] |
+| the same, daemon running | 152 ms | 5 of 50,252 | OXC, declarations, incremental TSRS 6.28 s | 43.35× [34.80, 52.28] |
+| `test`, cold | 610 ms | 2,000 of 2,000 | `bun test --isolate` (all 2,000) 1.84 s | 2.92× [2.75, 3.34] |
+| `test`, nothing changed | 172 ms | 0 of 2,000 | `bun test --isolate` (all 2,000) 1.70 s | 9.76× [9.35, 10.05] |
+| `test` after editing a shared file | 526 ms | 685 of 2,000 | `bun test --isolate` (all 2,000) 1.87 s | 3.61× [2.97, 3.69] |
+| `test` after editing a leaf file | 196 ms | 0 of 2,000 | `bun test --isolate` (all 2,000) 2.02 s | 11.14× [8.51, 13.59] |
 
 ### Linux (2-vCPU CI comparison)
 
