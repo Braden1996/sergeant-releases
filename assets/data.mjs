@@ -82,15 +82,16 @@ function about(run, machine) {
   };
 }
 
+function linuxMachine({ machine }) {
+  return machine.os.includes("orbstack")
+    ? `Apple Silicon, ${machine.cores} vCPUs, Linux VM in OrbStack`
+    : `${machine.cpu}, ${machine.cores} CPUs, Linux`;
+}
+
 export const DATA = {
   rivalNames: Object.fromEntries(RIVALS),
-  linux: about(linux, `${linux.machine.cpu}, ${linux.machine.cores} CPUs, Linux`),
-  linuxDirect: about(
-    linuxDirect,
-    linuxDirect.machine.os.includes("orbstack")
-      ? `Apple Silicon, ${linuxDirect.machine.cores} vCPUs, Linux VM in OrbStack`
-      : `${linuxDirect.machine.cpu}, ${linuxDirect.machine.cores} CPUs, Linux`,
-  ),
+  linux: about(linux, linuxMachine(linux)),
+  linuxDirect: about(linuxDirect, linuxMachine(linuxDirect)),
   // windows.json does not name the processor; the run's notes do.
   windows: about(windows, "AMD Ryzen 9 9950X3D, 32 threads, Windows 11"),
 };

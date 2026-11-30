@@ -17,10 +17,10 @@ package in your monorepo, and only redoes the work that an edit actually affects
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/bench-headline-dark.png">
-  <img alt="Checking a 10,050-file TypeScript repo after changing one line inside a shared function: Sergeant 184 ms, reran 4 of 40,201 file checks. Turborepo 21.0 s, Nx 51.1 s, Moon 28.5 s and Bazel 25.1 s, each rerunning all 250 packages." src="assets/bench-headline.png">
+  <img alt="Sergeant, Turborepo, Nx, Moon and Bazel after editing inside a shared function in a 10,050-file TypeScript repo" src="assets/bench-headline.png">
 </picture>
 
-<sub>Measured on 2 CPUs with each tool's cache warm. Sergeant is not faster everywhere: see
+<sub>Measured on 4 Linux vCPUs with each tool’s cache warm. Sergeant is not faster everywhere: see
 [Benchmarks](#benchmarks) for every situation, including the ones it loses.</sub>
 
 **Contents:** [What a build system does](#what-a-build-system-does) ·
@@ -275,19 +275,17 @@ The benchmark uses two generated TypeScript monorepos with 1,005 and 10,050 file
 files, so the difference is how much work each one decides to redo. The charts use a log
 scale: each gridline is ten times the one before.
 
-**Against other build systems.** Sergeant is fastest in most situations, by the widest margin
-after edits, because it reruns files instead of whole packages. Turborepo is faster at running
-every test from cold, replaying unchanged tests, and starting from a fresh checkout on the
-smaller repo.
+**Against other build systems.** These charts compare checks and tests across all five systems
+on both workspace sizes.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/bench-check-dark.png">
-  <img alt="sgt check against Turborepo, Nx, Moon and Bazel in six situations on two repo sizes. Sergeant is fastest in every check situation." src="assets/bench-check.png">
+  <img alt="Check timings for Sergeant, Turborepo, Nx, Moon, and Bazel on two workspace sizes" src="assets/bench-check.png">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/bench-test-dark.png">
-  <img alt="sgt test against Turborepo, Nx, Moon and Bazel in five situations on two repo sizes. Turborepo is faster on the 1,005-file repo for cold tests, unchanged tests and a fresh checkout. Sergeant is fastest everywhere else." src="assets/bench-test.png">
+  <img alt="Test timings for Sergeant, Turborepo, Nx, Moon, and Bazel on two workspace sizes" src="assets/bench-test.png">
 </picture>
 
 <details>
@@ -298,17 +296,17 @@ Sergeant was faster.
 
 | Situation | Sergeant | Turborepo | Nx | Moon | Bazel |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Check, cold | **1.01 s** | 21.20 s (20.8×) | 50.45 s (50.1×) | 27.81 s (27.6×) | 33.66 s (33.0×) |
-| Check, nothing changed | **126 ms** | 242 ms (1.89×) | 771 ms (6.19×) | 7.58 s (59.7×) | 339 ms (2.65×) |
-| Check after editing a shared file | **620 ms** | 22.57 s (36.8×) | 52.99 s (84.5×) | 29.15 s (46.6×) | 26.12 s (42.0×) |
-| Check after editing inside a function | **184 ms** | 21.02 s (120×) | 51.13 s (282×) | 28.52 s (156×) | 25.07 s (141×) |
-| Check after editing a leaf file | **179 ms** | 378 ms (2.14×) | 1.06 s (6.01×) | 8.02 s (44.9×) | 504 ms (2.86×) |
-| Check in a fresh checkout, cache shared | **205 ms** | 510 ms (2.49×) | not measured | not measured | 9.26 s (44.6×) |
-| Test, cold | **3.43 s** | 5.02 s (1.46×) | 34.68 s (10.1×) | 18.06 s (5.23×) | 48.43 s (14.0×) |
-| Test, nothing changed | **136 ms** | 240 ms (1.79×) | 825 ms (5.84×) | 8.17 s (58.3×) | 545 ms (3.86×) |
-| Test in a fresh checkout, cache shared | **261 ms** | 571 ms (2.23×) | not measured | not measured | 48.15 s (183×) |
-| Test after editing a shared file | **1.94 s** | 5.61 s (2.93×) | 36.99 s (19.0×) | 18.99 s (9.84×) | 23.29 s (11.6×) |
-| Test after editing a leaf file | **146 ms** | 305 ms (2.11×) | 1.14 s (7.36×) | 9.50 s (65.1×) | 706 ms (4.88×) |
+| Check, cold | **1.36 s** | 3.51 s (2.49×) | 11.30 s (8.51×) | 7.48 s (5.46×) | 7.79 s (5.61×) |
+| Check, nothing changed | **89 ms** | 65 ms (0.67×) | 356 ms (3.69×) | 3.34 s (37.3×) | 129 ms (1.40×) |
+| Check after editing a shared file | **1.29 s** | 3.71 s (2.89×) | 11.46 s (8.92×) | 8.03 s (6.02×) | 5.46 s (3.91×) |
+| Check after editing inside a function | **116 ms** | 3.44 s (28.0×) | 11.23 s (92.4×) | 7.86 s (64.4×) | 4.29 s (37.1×) |
+| Check after editing a leaf file | **116 ms** | 123 ms (1.07×) | 515 ms (4.39×) | 3.80 s (33.4×) | 198 ms (1.80×) |
+| Check in a fresh checkout, cache shared | **118 ms** | 86 ms (0.74×) | not measured | not measured | 4.82 s (39.9×) |
+| Test, cold | **544 ms** | 792 ms (1.48×) | 8.44 s (15.6×) | 5.60 s (9.66×) | 12.30 s (23.6×) |
+| Test, nothing changed | **69 ms** | 81 ms (1.08×) | 363 ms (4.81×) | 3.69 s (52.3×) | 151 ms (2.16×) |
+| Test in a fresh checkout, cache shared | **124 ms** | 150 ms (1.21×) | not measured | not measured | 11.98 s (93.2×) |
+| Test after editing a shared file | **434 ms** | 891 ms (2.25×) | 9.00 s (20.4×) | 6.10 s (14.8×) | 6.18 s (12.8×) |
+| Test after editing a leaf file | **72 ms** | 116 ms (1.48×) | 466 ms (6.66×) | 4.59 s (60.1×) | 262 ms (2.89×) |
 
 </details>
 
@@ -320,17 +318,17 @@ Sergeant was faster.
 
 | Situation | Sergeant | Turborepo | Nx | Moon | Bazel |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Check, cold | **155 ms** | 2.01 s (13.1×) | 4.97 s (32.1×) | 2.26 s (14.9×) | 6.09 s (39.9×) |
-| Check, nothing changed | **30 ms** | 67 ms (2.21×) | 474 ms (15.6×) | 446 ms (14.8×) | 243 ms (7.04×) |
-| Check after editing a shared file | **113 ms** | 2.23 s (19.3×) | 5.38 s (47.3×) | 2.36 s (21.0×) | 2.63 s (23.5×) |
-| Check after editing inside a function | **53 ms** | 1.94 s (38.4×) | 4.97 s (98.5×) | 2.25 s (43.8×) | 2.44 s (48.6×) |
-| Check after editing a leaf file | **68 ms** | 191 ms (2.80×) | 721 ms (10.8×) | 545 ms (7.97×) | 370 ms (5.35×) |
-| Check in a fresh checkout, cache shared | **39 ms** | 73 ms (1.92×) | not measured | not measured | 4.73 s (125×) |
-| Test, cold | **551 ms** | 462 ms (0.82×) | 3.38 s (5.96×) | 1.05 s (1.91×) | 7.61 s (13.8×) |
-| Test, nothing changed | **85 ms** | 70 ms (0.78×) | 500 ms (5.80×) | 449 ms (5.31×) | 313 ms (3.59×) |
-| Test in a fresh checkout, cache shared | **102 ms** | 75 ms (0.72×) | not measured | not measured | 8.05 s (77.3×) |
-| Test after editing a shared file | **293 ms** | 492 ms (1.66×) | 3.40 s (11.4×) | 1.15 s (3.93×) | 1.78 s (6.14×) |
-| Test after editing a leaf file | **88 ms** | 106 ms (1.20×) | 670 ms (7.72×) | 450 ms (5.17×) | 425 ms (4.85×) |
+| Check, cold | **129 ms** | 404 ms (3.05×) | 1.36 s (10.9×) | 691 ms (5.41×) | 2.42 s (18.2×) |
+| Check, nothing changed | **22 ms** | 27 ms (1.17×) | 248 ms (11.5×) | 329 ms (14.3×) | 105 ms (4.74×) |
+| Check after editing a shared file | **108 ms** | 404 ms (3.78×) | 1.32 s (12.2×) | 688 ms (6.56×) | 605 ms (5.36×) |
+| Check after editing inside a function | **26 ms** | 339 ms (13.0×) | 1.23 s (46.1×) | 581 ms (21.1×) | 499 ms (18.5×) |
+| Check after editing a leaf file | **33 ms** | 76 ms (2.31×) | 339 ms (10.4×) | 332 ms (9.92×) | 159 ms (5.15×) |
+| Check in a fresh checkout, cache shared | **23 ms** | 27 ms (1.14×) | not measured | not measured | 3.10 s (131×) |
+| Test, cold | **164 ms** | 81 ms (0.48×) | 938 ms (5.71×) | 333 ms (2.01×) | 2.87 s (17.3×) |
+| Test, nothing changed | **11 ms** | 24 ms (2.07×) | 217 ms (20.1×) | 229 ms (20.1×) | 120 ms (10.1×) |
+| Test in a fresh checkout, cache shared | **15 ms** | 27 ms (1.76×) | not measured | not measured | 4.00 s (266×) |
+| Test after editing a shared file | **118 ms** | 76 ms (0.63×) | 896 ms (7.67×) | 333 ms (2.81×) | 375 ms (3.12×) |
+| Test after editing a leaf file | **11 ms** | 36 ms (3.04×) | 333 ms (29.1×) | 330 ms (28.6×) | 162 ms (12.9×) |
 
 </details>
 
@@ -411,7 +409,7 @@ what each tool reruns after an edit.
 
 **Read these with care.** We wrote the harness, and its fixture suits Sergeant: many small
 TypeScript files and cheap checks. Moon's "nothing changed" and leaf-edit times are probably
-too slow, because of how the harness has to declare Moon's inputs. The Linux direct-tool results are from `2c5dbc1`. The rival comparison is from `176b920`. [How the benchmarks are measured](docs/benchmarks/README.md) covers the method and
+too slow, because of how the harness has to declare Moon's inputs. The Linux comparison was measured 2026-11-30 at `2c5dbc1`. [How the benchmarks are measured](docs/benchmarks/README.md) covers the method and
 these caveats, and the raw timings are in [`rivals.json`](docs/benchmarks/rivals.json),
 [`results.json`](docs/benchmarks/results.json), and [`windows.json`](docs/benchmarks/windows.json).
 

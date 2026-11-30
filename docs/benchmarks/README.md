@@ -6,8 +6,8 @@ folder. Every number in them is read from these files by
 
 | File | What it holds |
 | --- | --- |
-| [`rivals.json`](rivals.json) | Linux, 2 CPUs (AMD EPYC 9V45, Azure), 2026-11-21, Sergeant at `176b920`. Sergeant, the tools run directly, Turborepo 2.11.11, Nx 24.0.6, Moon 2.6.5 and Bazel 9.3.2. |
-| [`results.json`](results.json) | Linux VM in OrbStack on Apple Silicon, 4 vCPUs, 2026-11-30, Sergeant at `2c5dbc1`. Direct tools comparison. |
+| [`rivals.json`](rivals.json) | Linux VM in OrbStack on Apple M5, 4 vCPUs, 2026-11-30, Sergeant at `2c5dbc1`. Sergeant, the direct tools, and Turborepo 2.11.11, Nx 24.0.6, Moon 2.6.5 and Bazel 9.3.2. |
+| [`results.json`](results.json) | Linux VM in OrbStack on Apple M5, 4 vCPUs, 2026-11-30, Sergeant at `2c5dbc1`. Direct tools comparison. |
 | [`windows.json`](windows.json) | Windows 11 Pro 25H2, AMD Ryzen 9 9950X3D (16 cores, 32 threads), 2026-11-30, Sergeant 0.18.2 (`4ce49a2`). Sergeant and the tools run directly; the other build systems were not timed on Windows. |
 
 ## The workspaces
