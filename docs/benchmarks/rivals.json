@@ -1,0 +1,5983 @@
+{
+  "methodology": 2,
+  "jobs": 2,
+  "worker": "efdb51eac20c026bb973482885c26d6eaa7f95956bdd77ab91ce07f816ed2746",
+  "bun_digest": "bd27d0ee25f8faee7be76fdb04f6e15d77a26b5257b792a605893aadf7f7ef79",
+  "commit": "176b92024c00dafa7233d575af93b9f0983b6446",
+  "date": "2026-11-21",
+  "machine": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cores": 2,
+    "os": "Linux 7.0.0-1017-azure"
+  },
+  "checker": "tsrs 7.1.0-beta.tsrs1",
+  "bun": "1.4.4",
+  "rivals": {
+    "bazel": "9.3.2",
+    "moon": "2.6.5",
+    "nx": "24.0.6",
+    "turbo": "2.11.11"
+  },
+  "rounds": 6,
+  "cold_rounds": 6,
+  "sizes": [
+    {
+      "files": 1005,
+      "units": 25,
+      "tests": 200,
+      "rows": [
+        {
+          "id": "check-cold",
+          "sergeant": {
+            "seconds": [
+              0.161475775,
+              0.158097669,
+              0.150284013,
+              0.149479414,
+              0.152037221,
+              0.233221614
+            ],
+            "median": 0.155067445,
+            "work": {
+              "reused": 0,
+              "ran": 4021
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 4021
+              },
+              {
+                "reused": 0,
+                "ran": 4021
+              },
+              {
+                "reused": 0,
+                "ran": 4021
+              },
+              {
+                "reused": 0,
+                "ran": 4021
+              },
+              {
+                "reused": 0,
+                "ran": 4021
+              },
+              {
+                "reused": 0,
+                "ran": 4021
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.161300092,
+              0.186737777,
+              0.172020915,
+              0.179611157,
+              0.154724362,
+              0.157601613
+            ],
+            "median": 0.1666605035,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                6.988118224,
+                5.906756669,
+                6.187121033,
+                5.831698336,
+                6.219523233,
+                5.995241716
+              ],
+              "median": 6.0911813745,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                2.261186394,
+                2.354896046,
+                2.353533843,
+                2.25745176,
+                2.25212334,
+                2.258571272
+              ],
+              "median": 2.259878833,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                4.927730558,
+                5.064462648,
+                5.206363637,
+                4.916832107,
+                4.894872285,
+                5.008714714
+              ],
+              "median": 4.968222636,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                2.059337978,
+                2.179683877,
+                1.977576709,
+                1.9512498630000001,
+                2.032681854,
+                1.9721784169999999
+              ],
+              "median": 2.0051292815,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "check-warm",
+          "sergeant": {
+            "seconds": [
+              0.054858627,
+              0.02715516,
+              0.02887914,
+              0.031035057,
+              0.037649779,
+              0.026793973
+            ],
+            "median": 0.0299570985,
+            "work": {
+              "reused": 4021,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 4021,
+                "ran": 0
+              },
+              {
+                "reused": 4021,
+                "ran": 0
+              },
+              {
+                "reused": 4021,
+                "ran": 0
+              },
+              {
+                "reused": 4021,
+                "ran": 0
+              },
+              {
+                "reused": 4021,
+                "ran": 0
+              },
+              {
+                "reused": 4021,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.310385837,
+              0.198153482,
+              0.19116666,
+              0.192315545,
+              0.196544551,
+              0.19799482
+            ],
+            "median": 0.1972696855,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                0.39487632,
+                0.257457581,
+                0.171206457,
+                0.213865105,
+                0.228451754,
+                0.266405189
+              ],
+              "median": 0.2429546675,
+              "work": {
+                "reused": 25,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                0.442679339,
+                0.447442389,
+                0.443740509,
+                0.445400851,
+                0.44599064,
+                0.447316461
+              ],
+              "median": 0.4456957455,
+              "work": {
+                "reused": 25,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                0.503591422,
+                0.466890511,
+                0.46964367,
+                0.465953738,
+                0.48321991,
+                0.478415187
+              ],
+              "median": 0.4740294285,
+              "work": {
+                "reused": 25,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.067073142,
+                0.063936824,
+                0.067428219,
+                0.064791243,
+                0.06711021,
+                0.066331398
+              ],
+              "median": 0.06670227000000001,
+              "work": {
+                "reused": 25,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "check-hub",
+          "sergeant": {
+            "seconds": [
+              0.117462235,
+              0.111076643,
+              0.110439243,
+              0.112101581,
+              0.113979061,
+              0.131059148
+            ],
+            "median": 0.113040321,
+            "work": {
+              "reused": 3331,
+              "ran": 690
+            },
+            "work_per_round": [
+              {
+                "reused": 3331,
+                "ran": 690
+              },
+              {
+                "reused": 3331,
+                "ran": 690
+              },
+              {
+                "reused": 3331,
+                "ran": 690
+              },
+              {
+                "reused": 3331,
+                "ran": 690
+              },
+              {
+                "reused": 3331,
+                "ran": 690
+              },
+              {
+                "reused": 3331,
+                "ran": 690
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.301901234,
+              0.274978376,
+              0.272443251,
+              0.265338222,
+              0.280861346,
+              0.262390035
+            ],
+            "median": 0.27371081350000004,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                2.761509238,
+                2.685920253,
+                2.584031166,
+                2.575347339,
+                2.732395923,
+                2.55808401
+              ],
+              "median": 2.6349757095,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                2.463945245,
+                2.351695959,
+                2.352963279,
+                2.361549658,
+                2.361412444,
+                2.450062732
+              ],
+              "median": 2.361481051,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                5.566190344,
+                5.248827564,
+                5.520759548,
+                5.2907073239999995,
+                5.470369866,
+                5.291144732
+              ],
+              "median": 5.380757299000001,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                2.366097035,
+                2.116206868,
+                2.285959501,
+                2.198216496,
+                2.140673847,
+                2.26011739
+              ],
+              "median": 2.229166943,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "check-hub-body",
+          "sergeant": {
+            "seconds": [
+              0.053727449,
+              0.057386962,
+              0.051326216,
+              0.049260412,
+              0.048518985,
+              0.057409688
+            ],
+            "median": 0.052526832499999995,
+            "work": {
+              "reused": 4017,
+              "ran": 4
+            },
+            "work_per_round": [
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.299013291,
+              0.207829913,
+              0.213625564,
+              0.205516094,
+              0.207792668,
+              0.209683076
+            ],
+            "median": 0.2087564945,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                3.141491277,
+                2.461372458,
+                2.646083552,
+                2.327884795,
+                2.422632685,
+                2.354031487
+              ],
+              "median": 2.4420025714999998,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                2.449848003,
+                2.248872856,
+                2.251585493,
+                2.152551048,
+                2.254175388,
+                2.249901623
+              ],
+              "median": 2.250743558,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                5.647890794,
+                5.110302767,
+                5.021449176,
+                4.909169532,
+                4.810349372,
+                4.922493266
+              ],
+              "median": 4.971971221,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                2.403132968,
+                1.953945703,
+                1.9674301619999999,
+                1.894851381,
+                1.922812973,
+                1.893165019
+              ],
+              "median": 1.938379338,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "check-leaf",
+          "sergeant": {
+            "seconds": [
+              0.069997063,
+              0.065591581,
+              0.066542005,
+              0.074078996,
+              0.065201694,
+              0.07270141
+            ],
+            "median": 0.06826953399999999,
+            "work": {
+              "reused": 4017,
+              "ran": 4
+            },
+            "work_per_round": [
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.197054885,
+              0.20476082,
+              0.200899473,
+              0.195680506,
+              0.197051614,
+              0.194744716
+            ],
+            "median": 0.19705324950000003,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                0.477985722,
+                0.359967577,
+                0.345094092,
+                0.355697376,
+                0.438799866,
+                0.379855055
+              ],
+              "median": 0.369911316,
+              "work": {
+                "reused": 24,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                0.544023795,
+                0.54222206,
+                0.543605955,
+                0.545885172,
+                0.552236286,
+                0.547023458
+              ],
+              "median": 0.5449544835,
+              "work": {
+                "reused": 24,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                0.785609402,
+                0.72439534,
+                0.710307035,
+                0.718824715,
+                0.714259242,
+                0.72322099
+              ],
+              "median": 0.7210228525,
+              "work": {
+                "reused": 24,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.190260641,
+                0.19472473,
+                0.19923393,
+                0.186482631,
+                0.188201831,
+                0.191721315
+              ],
+              "median": 0.190990978,
+              "work": {
+                "reused": 24,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "check-leaf-daemon",
+          "sergeant": {
+            "seconds": [
+              0.065092408,
+              0.064904814,
+              0.071297283,
+              0.06750862,
+              0.075942114,
+              0.066531348
+            ],
+            "median": 0.067019984,
+            "work": {
+              "reused": 4017,
+              "ran": 4
+            },
+            "work_per_round": [
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              },
+              {
+                "reused": 4017,
+                "ran": 4
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.197745036,
+              0.193986979,
+              0.204237283,
+              0.195200889,
+              0.200372686,
+              0.192666309
+            ],
+            "median": 0.19647296250000001,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-fresh",
+          "sergeant": {
+            "seconds": [
+              0.038712552,
+              0.038331818,
+              0.03563522,
+              0.040501889,
+              0.03822085,
+              0.042993894
+            ],
+            "median": 0.038522185,
+            "work": {
+              "reused": 4021,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 4021,
+                "ran": 0
+              },
+              {
+                "reused": 4021,
+                "ran": 0
+              },
+              {
+                "reused": 4021,
+                "ran": 0
+              },
+              {
+                "reused": 4021,
+                "ran": 0
+              },
+              {
+                "reused": 4021,
+                "ran": 0
+              },
+              {
+                "reused": 4021,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              2,
+              3,
+              1,
+              2
+            ]
+          },
+          "plain": null,
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                7.135880391,
+                4.785333779,
+                4.61703057,
+                4.647217861,
+                4.803822744,
+                4.6832282549999995
+              ],
+              "median": 4.734281017,
+              "work": {
+                "reused": 25,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                3,
+                2,
+                1,
+                1,
+                2,
+                3
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.067637197,
+                0.072799941,
+                0.073979068,
+                0.078385951,
+                0.074330355,
+                0.072212955
+              ],
+              "median": 0.07338950450000001,
+              "work": {
+                "reused": 25,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                2,
+                1,
+                3,
+                2,
+                3,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "test-cold",
+          "sergeant": {
+            "seconds": [
+              0.557371361,
+              0.545400778,
+              0.539652997,
+              0.569439315,
+              0.510974083,
+              0.649516666
+            ],
+            "median": 0.5513860694999999,
+            "work": {
+              "reused": 0,
+              "ran": 200
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.1503503,
+              0.127826482,
+              0.12761269,
+              0.1714787,
+              0.125993299,
+              0.13053636
+            ],
+            "median": 0.129181421,
+            "work": {
+              "reused": 0,
+              "ran": 200
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                7.631182694,
+                7.554085792,
+                7.5886896969999995,
+                7.541587096,
+                7.986913549,
+                7.7948722329999995
+              ],
+              "median": 7.6099361955,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                1.045190812,
+                1.062525287,
+                1.049661244,
+                1.046541447,
+                1.047663068,
+                1.048724779
+              ],
+              "median": 1.0481939235,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                3.372473029,
+                3.1968154699999998,
+                3.377793978,
+                3.327168098,
+                3.495126366,
+                3.585931227
+              ],
+              "median": 3.3751335035,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.45186716,
+                0.442828078,
+                0.447792296,
+                0.471636191,
+                0.490491945,
+                0.493459103
+              ],
+              "median": 0.46175167549999996,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "test-warm",
+          "sergeant": {
+            "seconds": [
+              0.134398021,
+              0.085418413,
+              0.083776749,
+              0.083894404,
+              0.082644348,
+              0.092250402
+            ],
+            "median": 0.0846564085,
+            "work": {
+              "reused": 200,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.14480402,
+              0.138261306,
+              0.132614723,
+              0.135523337,
+              0.136743076,
+              0.134511234
+            ],
+            "median": 0.1361332065,
+            "work": {
+              "reused": 0,
+              "ran": 200
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                0.480061103,
+                0.391370901,
+                0.302221103,
+                0.323835736,
+                0.258083552,
+                0.255879098
+              ],
+              "median": 0.3130284195,
+              "work": {
+                "reused": 25,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                0.446782293,
+                0.458694712,
+                0.443627465,
+                0.446629802,
+                0.453325686,
+                0.451831012
+              ],
+              "median": 0.4493066525,
+              "work": {
+                "reused": 25,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                0.624993596,
+                0.524396812,
+                0.481785885,
+                0.508436069,
+                0.482860622,
+                0.490953843
+              ],
+              "median": 0.499694956,
+              "work": {
+                "reused": 25,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.077388337,
+                0.066649897,
+                0.072571165,
+                0.065951995,
+                0.076195829,
+                0.066501825
+              ],
+              "median": 0.069610531,
+              "work": {
+                "reused": 25,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "test-fresh",
+          "sergeant": {
+            "seconds": [
+              0.100678318,
+              0.104403872,
+              0.103824366,
+              0.103682396,
+              0.100875406,
+              0.098885654
+            ],
+            "median": 0.102278901,
+            "work": {
+              "reused": 200,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              2,
+              3,
+              1,
+              2
+            ]
+          },
+          "plain": null,
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                7.371861563,
+                8.208036278,
+                7.899162661,
+                7.810793204,
+                8.258279296,
+                9.381240385
+              ],
+              "median": 8.0535994695,
+              "work": {
+                "reused": 25,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                3,
+                2,
+                1,
+                1,
+                2,
+                3
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.073311401,
+                0.074244305,
+                0.074835656,
+                0.074978283,
+                0.070882839,
+                0.079868015
+              ],
+              "median": 0.07453998049999999,
+              "work": {
+                "reused": 25,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                },
+                {
+                  "reused": 25,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                2,
+                1,
+                3,
+                2,
+                3,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "test-hub",
+          "sergeant": {
+            "seconds": [
+              0.336351068,
+              0.292721201,
+              0.309860828,
+              0.293331898,
+              0.265401382,
+              0.289130413
+            ],
+            "median": 0.29302654949999996,
+            "work": {
+              "reused": 142,
+              "ran": 58
+            },
+            "work_per_round": [
+              {
+                "reused": 142,
+                "ran": 58
+              },
+              {
+                "reused": 142,
+                "ran": 58
+              },
+              {
+                "reused": 142,
+                "ran": 58
+              },
+              {
+                "reused": 142,
+                "ran": 58
+              },
+              {
+                "reused": 142,
+                "ran": 58
+              },
+              {
+                "reused": 142,
+                "ran": 58
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.128429658,
+              0.134531043,
+              0.129000223,
+              0.1312351,
+              0.138443416,
+              0.134439708
+            ],
+            "median": 0.132837404,
+            "work": {
+              "reused": 0,
+              "ran": 200
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                2.20823164,
+                1.801496651,
+                2.191651403,
+                1.758174337,
+                1.6234836339999998,
+                1.725295199
+              ],
+              "median": 1.7798354939999999,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                1.246171051,
+                1.153604884,
+                1.251607949,
+                1.151107552,
+                1.053804455,
+                1.055450351
+              ],
+              "median": 1.152356218,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                3.441270398,
+                3.307300381,
+                3.351496046,
+                3.346158179,
+                3.482523669,
+                3.636227625
+              ],
+              "median": 3.396383222,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.501268877,
+                0.490666913,
+                0.496648007,
+                0.48193899,
+                0.493149009,
+                0.485378061
+              ],
+              "median": 0.491907961,
+              "work": {
+                "reused": 0,
+                "ran": 25
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                },
+                {
+                  "reused": 0,
+                  "ran": 25
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "test-leaf",
+          "sergeant": {
+            "seconds": [
+              0.110169842,
+              0.081974679,
+              0.088832087,
+              0.087313147,
+              0.083541421,
+              0.089896373
+            ],
+            "median": 0.08807261699999999,
+            "work": {
+              "reused": 200,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.152879161,
+              0.131309127,
+              0.133856629,
+              0.134545979,
+              0.134695861,
+              0.134882643
+            ],
+            "median": 0.13462092,
+            "work": {
+              "reused": 0,
+              "ran": 200
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                0.587434311,
+                0.424999006,
+                0.428923172,
+                0.424792244,
+                0.35239172,
+                0.343896037
+              ],
+              "median": 0.424895625,
+              "work": {
+                "reused": 24,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                0.44743591,
+                0.444926169,
+                0.460212024,
+                0.450732653,
+                0.452121266,
+                0.448447697
+              ],
+              "median": 0.449590175,
+              "work": {
+                "reused": 24,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                0.784827776,
+                0.671096132,
+                0.661383468,
+                0.836150336,
+                0.668731669,
+                0.658770204
+              ],
+              "median": 0.6699139005,
+              "work": {
+                "reused": 24,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.115668302,
+                0.106005358,
+                0.106051849,
+                0.105797123,
+                0.10971295,
+                0.101479318
+              ],
+              "median": 0.1060286035,
+              "work": {
+                "reused": 24,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                },
+                {
+                  "reused": 24,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "files": 10050,
+      "units": 250,
+      "tests": 2000,
+      "rows": [
+        {
+          "id": "check-cold",
+          "sergeant": {
+            "seconds": [
+              1.171412865,
+              1.052878235,
+              0.988547486,
+              0.98935623,
+              1.010061891,
+              1.002874034
+            ],
+            "median": 1.0064679625,
+            "work": {
+              "reused": 0,
+              "ran": 40201
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 40201
+              },
+              {
+                "reused": 0,
+                "ran": 40201
+              },
+              {
+                "reused": 0,
+                "ran": 40201
+              },
+              {
+                "reused": 0,
+                "ran": 40201
+              },
+              {
+                "reused": 0,
+                "ran": 40201
+              },
+              {
+                "reused": 0,
+                "ran": 40201
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.960548895,
+              1.955930038,
+              0.887808024,
+              0.91739189,
+              0.900496961,
+              0.941253363
+            ],
+            "median": 0.9293226265,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                38.115008921,
+                34.632523289,
+                33.635880329,
+                31.982987434,
+                33.685460727,
+                33.293858291
+              ],
+              "median": 33.660670528,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                29.756906019,
+                29.443143697,
+                27.633779772,
+                27.09539058,
+                27.411945223,
+                27.995407723
+              ],
+              "median": 27.8145937475,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                52.134058766,
+                51.725809737,
+                50.065186342,
+                50.123276416,
+                50.699894364,
+                50.19867999
+              ],
+              "median": 50.449287177,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                22.676136112000002,
+                21.923261294,
+                21.296174637,
+                21.106269986,
+                20.993370742,
+                20.842601438
+              ],
+              "median": 21.2012223115,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "check-warm",
+          "sergeant": {
+            "seconds": [
+              0.124547983,
+              0.131217276,
+              0.125139993,
+              0.123965722,
+              0.126329757,
+              0.156577748
+            ],
+            "median": 0.125734875,
+            "work": {
+              "reused": 40201,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 40201,
+                "ran": 0
+              },
+              {
+                "reused": 40201,
+                "ran": 0
+              },
+              {
+                "reused": 40201,
+                "ran": 0
+              },
+              {
+                "reused": 40201,
+                "ran": 0
+              },
+              {
+                "reused": 40201,
+                "ran": 0
+              },
+              {
+                "reused": 40201,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              8.543491299,
+              6.626286289,
+              6.675214539,
+              6.446219059,
+              6.305091643,
+              6.278473421
+            ],
+            "median": 6.536252674,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                0.697005077,
+                0.393727562,
+                0.307590235,
+                0.355420235,
+                0.26698707,
+                0.321820039
+              ],
+              "median": 0.338620137,
+              "work": {
+                "reused": 250,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                7.5777014529999995,
+                7.682067238,
+                7.777365291,
+                7.568913687,
+                7.365551055,
+                7.575473044
+              ],
+              "median": 7.576587248499999,
+              "work": {
+                "reused": 250,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                0.874863665,
+                0.755640177,
+                0.760795661,
+                0.780883367,
+                0.825401042,
+                0.748561239
+              ],
+              "median": 0.770839514,
+              "work": {
+                "reused": 250,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.3897932,
+                0.242662902,
+                0.240541061,
+                0.246170662,
+                0.230136893,
+                0.230613894
+              ],
+              "median": 0.2416019815,
+              "work": {
+                "reused": 250,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "check-hub",
+          "sergeant": {
+            "seconds": [
+              0.553322117,
+              0.636549487,
+              0.615385244,
+              0.625089741,
+              0.561671999,
+              0.629405897
+            ],
+            "median": 0.6202374925,
+            "work": {
+              "reused": 33046,
+              "ran": 7155
+            },
+            "work_per_round": [
+              {
+                "reused": 33046,
+                "ran": 7155
+              },
+              {
+                "reused": 33046,
+                "ran": 7155
+              },
+              {
+                "reused": 33046,
+                "ran": 7155
+              },
+              {
+                "reused": 33046,
+                "ran": 7155
+              },
+              {
+                "reused": 33046,
+                "ran": 7155
+              },
+              {
+                "reused": 33046,
+                "ran": 7155
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              7.15930532,
+              6.386801058,
+              6.960756565,
+              6.9940858420000005,
+              6.885974778,
+              6.931652319
+            ],
+            "median": 6.946204442,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                30.199988521,
+                25.965546233,
+                25.708450027,
+                26.145076161,
+                26.093618742,
+                26.535269274
+              ],
+              "median": 26.119347451499998,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                29.603297733,
+                28.536383621,
+                28.321130631,
+                29.233596219,
+                29.059523737,
+                29.232759009
+              ],
+              "median": 29.146141373,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                56.736246524,
+                53.853006198,
+                50.574168368,
+                52.796838946,
+                53.178350823,
+                52.052208983
+              ],
+              "median": 52.9875948845,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                24.327965329,
+                23.87258507,
+                21.834849197,
+                22.536359193,
+                22.431523609,
+                22.595476509
+              ],
+              "median": 22.565917851000002,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "check-hub-body",
+          "sergeant": {
+            "seconds": [
+              0.190952343,
+              0.165274998,
+              0.18782281,
+              0.17378765,
+              0.180268251,
+              0.231227959
+            ],
+            "median": 0.1840455305,
+            "work": {
+              "reused": 40197,
+              "ran": 4
+            },
+            "work_per_round": [
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              7.319392323,
+              6.483305333,
+              6.502402931,
+              6.556019607,
+              5.886963011,
+              6.56037287
+            ],
+            "median": 6.529211268999999,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                32.240422766,
+                25.26687982,
+                24.786394512,
+                24.941033469,
+                25.106410981,
+                25.041936218
+              ],
+              "median": 25.0741735995,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                29.952034262,
+                29.14943139,
+                27.986101963,
+                29.018522495,
+                28.026822194,
+                27.100225881
+              ],
+              "median": 28.522672344500002,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                54.465529816,
+                51.676549109,
+                50.58093761,
+                52.011773658,
+                50.300636897,
+                50.082866004
+              ],
+              "median": 51.1287433595,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                25.250491012,
+                20.400722799,
+                21.88927051,
+                21.403119539,
+                20.631588928,
+                20.60735576
+              ],
+              "median": 21.0173542335,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "check-leaf",
+          "sergeant": {
+            "seconds": [
+              0.199968754,
+              0.179979046,
+              0.179081824,
+              0.173859387,
+              0.167498119,
+              0.179346538
+            ],
+            "median": 0.179214181,
+            "work": {
+              "reused": 40197,
+              "ran": 4
+            },
+            "work_per_round": [
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              6.389958858,
+              6.505368562,
+              6.469328654,
+              6.476750626,
+              6.421856851,
+              6.54804062
+            ],
+            "median": 6.47303964,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                0.984309559,
+                0.600203048,
+                0.51352626,
+                0.495071544,
+                0.443734826,
+                0.444998699
+              ],
+              "median": 0.5042989019999999,
+              "work": {
+                "reused": 249,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                8.176213496,
+                8.275189737,
+                7.972195742,
+                7.863384046,
+                8.07240987,
+                7.883026336
+              ],
+              "median": 8.022302805999999,
+              "work": {
+                "reused": 249,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                1.05865592,
+                1.068711087,
+                1.087688297,
+                1.077796627,
+                1.026418134,
+                1.040854119
+              ],
+              "median": 1.0636835035,
+              "work": {
+                "reused": 249,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.466262631,
+                0.386989998,
+                0.382899799,
+                0.367830752,
+                0.373150402,
+                0.37274759
+              ],
+              "median": 0.3780251005,
+              "work": {
+                "reused": 249,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "check-leaf-daemon",
+          "sergeant": {
+            "seconds": [
+              0.188972901,
+              0.185564777,
+              0.192824415,
+              0.17759991,
+              0.18610215,
+              0.184392417
+            ],
+            "median": 0.1858334635,
+            "work": {
+              "reused": 40197,
+              "ran": 4
+            },
+            "work_per_round": [
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              },
+              {
+                "reused": 40197,
+                "ran": 4
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              6.454936959,
+              6.491042034,
+              6.501450055,
+              6.612490188,
+              6.55689349,
+              6.46284173
+            ],
+            "median": 6.4962460445,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-fresh",
+          "sergeant": {
+            "seconds": [
+              0.194489014,
+              0.202712493,
+              0.198361493,
+              0.214433901,
+              0.207590032,
+              0.208058918
+            ],
+            "median": 0.2051512625,
+            "work": {
+              "reused": 40201,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 40201,
+                "ran": 0
+              },
+              {
+                "reused": 40201,
+                "ran": 0
+              },
+              {
+                "reused": 40201,
+                "ran": 0
+              },
+              {
+                "reused": 40201,
+                "ran": 0
+              },
+              {
+                "reused": 40201,
+                "ran": 0
+              },
+              {
+                "reused": 40201,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              2,
+              3,
+              1,
+              2
+            ]
+          },
+          "plain": null,
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                11.770869429,
+                8.919082678,
+                8.8963856,
+                9.292959347,
+                9.307612449,
+                9.223266625
+              ],
+              "median": 9.258112986,
+              "work": {
+                "reused": 250,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                3,
+                2,
+                1,
+                1,
+                2,
+                3
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.472501904,
+                0.488640037,
+                0.539091753,
+                0.595355037,
+                0.473175283,
+                0.532325638
+              ],
+              "median": 0.5104828375,
+              "work": {
+                "reused": 250,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                2,
+                1,
+                3,
+                2,
+                3,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "test-cold",
+          "sergeant": {
+            "seconds": [
+              3.438201079,
+              3.419537241,
+              3.417157913,
+              3.482695608,
+              3.424714512,
+              3.536552727
+            ],
+            "median": 3.4314577955,
+            "work": {
+              "reused": 0,
+              "ran": 2000
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              1.237723529,
+              1.262042622,
+              1.240578304,
+              1.384967893,
+              1.306343342,
+              1.191900651
+            ],
+            "median": 1.251310463,
+            "work": {
+              "reused": 0,
+              "ran": 2000
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                55.736012188,
+                48.655365126,
+                48.223855961,
+                48.633117063,
+                47.757763628,
+                46.995432973
+              ],
+              "median": 48.428486512,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                20.992675,
+                18.161341104,
+                17.049899943,
+                17.957793413,
+                18.945905764,
+                16.64432958
+              ],
+              "median": 18.059567258500003,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                37.215412503,
+                31.807416862,
+                34.252638606,
+                37.993685251,
+                35.109689071,
+                33.930421274
+              ],
+              "median": 34.6811638385,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                5.141052268,
+                4.905240095,
+                4.792310738,
+                5.202055838,
+                5.149262971,
+                4.679532146
+              ],
+              "median": 5.0231461815,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "test-warm",
+          "sergeant": {
+            "seconds": [
+              0.222869951,
+              0.137692562,
+              0.1344574,
+              0.132750849,
+              0.13510416,
+              0.205307369
+            ],
+            "median": 0.136398361,
+            "work": {
+              "reused": 2000,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              1.253237284,
+              1.337247258,
+              1.323506872,
+              1.244602056,
+              1.268819706,
+              1.255820894
+            ],
+            "median": 1.2623202999999998,
+            "work": {
+              "reused": 0,
+              "ran": 2000
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                1.060522462,
+                0.575368597,
+                0.47861631,
+                0.569974802,
+                0.432964354,
+                0.519221329
+              ],
+              "median": 0.5445980655,
+              "work": {
+                "reused": 250,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                8.390733146,
+                7.8878976,
+                7.982672937,
+                8.069321988,
+                8.27324918,
+                8.292568781
+              ],
+              "median": 8.171285584,
+              "work": {
+                "reused": 250,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                0.84866457,
+                0.805841464,
+                0.785039449,
+                0.844510842,
+                0.790386519,
+                0.913825933
+              ],
+              "median": 0.825176153,
+              "work": {
+                "reused": 250,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.455226372,
+                0.238882319,
+                0.245249773,
+                0.239284497,
+                0.240209056,
+                0.237906587
+              ],
+              "median": 0.2397467765,
+              "work": {
+                "reused": 250,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "test-fresh",
+          "sergeant": {
+            "seconds": [
+              0.287948327,
+              1.330383756,
+              0.253816054,
+              0.245525612,
+              0.263506019,
+              0.258583362
+            ],
+            "median": 0.2610446905,
+            "work": {
+              "reused": 2000,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              2,
+              3,
+              1,
+              2
+            ]
+          },
+          "plain": null,
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                47.975734956,
+                48.325008088,
+                46.690619386,
+                51.610755751,
+                51.362520208,
+                47.21949469
+              ],
+              "median": 48.150371522,
+              "work": {
+                "reused": 250,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                3,
+                2,
+                1,
+                1,
+                2,
+                3
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.547272752,
+                0.552190222,
+                0.571491821,
+                0.599244366,
+                0.872008963,
+                0.570303073
+              ],
+              "median": 0.570897447,
+              "work": {
+                "reused": 250,
+                "ran": 0
+              },
+              "work_per_round": [
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                },
+                {
+                  "reused": 250,
+                  "ran": 0
+                }
+              ],
+              "position_per_round": [
+                2,
+                1,
+                3,
+                2,
+                3,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "test-hub",
+          "sergeant": {
+            "seconds": [
+              2.929074233,
+              2.039681435,
+              2.163560169,
+              1.719479909,
+              1.788455011,
+              1.8390465169999999
+            ],
+            "median": 1.9393639759999999,
+            "work": {
+              "reused": 1315,
+              "ran": 685
+            },
+            "work_per_round": [
+              {
+                "reused": 1315,
+                "ran": 685
+              },
+              {
+                "reused": 1315,
+                "ran": 685
+              },
+              {
+                "reused": 1315,
+                "ran": 685
+              },
+              {
+                "reused": 1315,
+                "ran": 685
+              },
+              {
+                "reused": 1315,
+                "ran": 685
+              },
+              {
+                "reused": 1315,
+                "ran": 685
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              2.02369598,
+              1.943812922,
+              1.996822081,
+              1.259505217,
+              1.303034585,
+              1.328927631
+            ],
+            "median": 1.6363702765,
+            "work": {
+              "reused": 0,
+              "ran": 2000
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                24.091830857,
+                23.844194068,
+                24.195861283,
+                22.742631601,
+                20.654976047,
+                22.096860709
+              ],
+              "median": 23.2934128345,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                18.549537147,
+                19.426859864,
+                19.790618416,
+                17.864504302,
+                18.175406829,
+                19.797041827
+              ],
+              "median": 18.9881985055,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                37.187482955,
+                36.795200315,
+                38.088211349,
+                35.780914049,
+                35.936761648,
+                37.218582232
+              ],
+              "median": 36.991341635,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                5.858117018,
+                6.007935471,
+                6.116558308,
+                5.080499267,
+                5.320801207,
+                5.35574484
+              ],
+              "median": 5.606930929,
+              "work": {
+                "reused": 0,
+                "ran": 250
+              },
+              "work_per_round": [
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                },
+                {
+                  "reused": 0,
+                  "ran": 250
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "test-leaf",
+          "sergeant": {
+            "seconds": [
+              0.187661571,
+              0.146667106,
+              0.140172894,
+              0.145464596,
+              0.148740594,
+              0.143366694
+            ],
+            "median": 0.146065851,
+            "work": {
+              "reused": 2000,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              3,
+              5,
+              6,
+              4,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              1.459639311,
+              1.398110882,
+              1.426593064,
+              1.457936669,
+              1.44046762,
+              1.511484028
+            ],
+            "median": 1.4492021445,
+            "work": {
+              "reused": 0,
+              "ran": 2000
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4
+            ]
+          },
+          "rivals": {
+            "bazel": {
+              "seconds": [
+                1.472347822,
+                0.811283088,
+                0.636222428,
+                0.673118065,
+                0.587552442,
+                0.737961599
+              ],
+              "median": 0.705539832,
+              "work": {
+                "reused": 249,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                3,
+                5,
+                6,
+                4,
+                2,
+                1
+              ]
+            },
+            "moon": {
+              "seconds": [
+                9.390208689,
+                9.425891918,
+                9.890251974,
+                9.579507594,
+                9.387163884,
+                9.695558671
+              ],
+              "median": 9.502699756,
+              "work": {
+                "reused": 249,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                5,
+                6,
+                4,
+                2,
+                1,
+                3
+              ]
+            },
+            "nx": {
+              "seconds": [
+                1.2756210700000001,
+                1.137430212,
+                1.224380126,
+                1.014577021,
+                1.143201054,
+                1.010691582
+              ],
+              "median": 1.140315633,
+              "work": {
+                "reused": 249,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                6,
+                4,
+                2,
+                1,
+                3,
+                5
+              ]
+            },
+            "turbo": {
+              "seconds": [
+                0.303851292,
+                0.298034082,
+                0.305649353,
+                0.303421809,
+                0.318186119,
+                0.315941254
+              ],
+              "median": 0.3047503225,
+              "work": {
+                "reused": 249,
+                "ran": 1
+              },
+              "work_per_round": [
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                },
+                {
+                  "reused": 249,
+                  "ran": 1
+                }
+              ],
+              "position_per_round": [
+                4,
+                2,
+                1,
+                3,
+                5,
+                6
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

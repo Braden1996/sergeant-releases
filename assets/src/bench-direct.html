@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="chart.css">
+<style> .wrap { width: 1180px; } .cols { grid-template-columns: 1fr 1fr; } </style>
+<body>
+<div id="frame"><div class="wrap">
+  <h1>Sergeant against running the same tools yourself</h1>
+  <div class="sub" id="sub"></div>
+  <div class="key"><span><i style="background: var(--teal)"></i>Sergeant</span><span><i style="background: var(--edge)"></i>The tools run directly</span><span><b class="note win">faster</b> <b class="note loss">slower</b> Sergeant against direct</span></div>
+  <div class="cols" id="cols"></div>
+  <div class="foot" id="foot"></div>
+</div></div>
+<script src="benchmarks.js"></script>
+<script src="chart.js"></script>
+<script>
+  const { linux, windows } = window.BENCHMARKS;
+  const fmt = (n) => n.toLocaleString("en-US");
+  const runs = [["Linux · 2 CPUs", linux], ["Windows · 32 threads", windows]];
+  const big = (run) => run.sizes.find((s) => s.files === 10050);
+  const ids = ["check-cold", "check-warm", "check-hub", "check-hub-body", "check-leaf", "check-leaf-daemon", "test-cold", "test-warm", "test-hub", "test-leaf"];
+  document.getElementById("sub").textContent =
+    `${fmt(big(linux).files)} TypeScript files, ${fmt(big(linux).tests)} test files. Direct: OXC, declarations and incremental tsrs for checks; bun test --isolate for tests. Log scale. Lower is better.`;
+  const scale = Chart.log(0.05, 20);
+  const ticks = [0.1, 1, 10];
+  let html = runs.map(([name]) => `<div class="colhead">${name}</div>`).join("");
+  for (const id of ids) {
+    html += `<div class="situation">${big(linux).rows.find((r) => r.id === id).label}</div>`;
+    for (const [, run] of runs) {
+      const row = big(run).rows.find((r) => r.id === id);
+      const r = row.plain.ratio;
+      const note = r >= 1 ? `${Chart.times(r)} faster` : `${Chart.times(1 / r)} slower`;
+      html += Chart.panel({
+        bars: [
+          { name: "Sergeant", seconds: row.sergeant.median, me: true, note, noteKind: r >= 1 ? "win" : "loss" },
+          { name: "Direct", seconds: row.plain.median },
+        ],
+        scale, ticks, width: 380, nameWidth: 70,
+      });
+    }
+  }
+  document.getElementById("cols").innerHTML = html;
+  document.getElementById("foot").textContent =
+    `Medians of ${linux.rounds} rounds. Linux: ${linux.machine}, ${linux.date}, Sergeant at ${linux.commit}. ` +
+    `Windows: ${windows.machine}, ${windows.date}, Sergeant 0.18.1 (${windows.commit}), which also runs a spellcheck on every file. ` +
+    `"Direct" runs every check or test each time; Sergeant reuses results whose inputs did not change.`;
+  Chart.ready();
+</script>
