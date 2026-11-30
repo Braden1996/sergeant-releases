@@ -6,7 +6,7 @@ folder. Every number in them is read from these files by
 
 | File | What it holds |
 | --- | --- |
-| [`rivals.json`](rivals.json) | Linux, 2 CPUs (AMD EPYC 9V45, Azure), 2026-11-21, Sergeant at `176b920`. Sergeant, the tools run directly, Turborepo 2.11.11, Nx 24.0.6, Moon 2.6.5 and Bazel 9.3.2. |
+| [`rivals.json`](rivals.json) | Linux, 2 CPUs (AMD EPYC 9V45, Azure), 2026-11-21, Sergeant 0.3.0 (`176b920`). Sergeant, the tools run directly, Turborepo 2.11.11, Nx 24.0.6, Moon 2.6.5 and Bazel 9.3.2. |
 | [`windows.json`](windows.json) | Windows 11 Pro 25H2, AMD Ryzen 9 9950X3D (16 cores, 32 threads), 2026-11-30, Sergeant 0.18.1 (`fc3af39`). Sergeant and the tools run directly; the other build systems were not timed on Windows. |
 
 ## The workspaces
@@ -61,7 +61,8 @@ fail on a broken one, so no arm can look fast by skipping work.
   every package a task can reach as that task's inputs. On 250 packages that means hashing
   far more files per task than a hand-tuned Moon setup might. Treat those two rows as an
   upper bound.
-- **The Linux run predates 0.18.1.** It was measured at `176b920`, before the release. The
+- **The Linux run is Sergeant 0.3.0.** It was measured at `176b920`, well before 0.18.1, and the
+  other build systems have not been re-timed since. The
   Windows run is 0.18.1, which also runs a spellcheck on every file, so its check counts are
   higher.
 - **Two CPUs is small.** It is close to a default CI runner. More cores help the tools that

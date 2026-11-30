@@ -2,6 +2,8 @@
 
 These playbooks were in the README until v0.18.1. Each one gives the root files a workspace of that kind needs. Start with the [quick start](../README.md#quick-start), then come here for the language you use.
 
+Every root `sergeant.jsonc` here uses the `workspace` form that `sgt init` and `sgt new` write: `libraries` for code other units import, `runtimes` for things that run, `packages` for units Sergeant should classify itself, and `manager` for the package manager. Older configs with top-level `packages` and `manager` keys still load.
+
 ## Minimal repo anatomy
 
 A TypeScript/Bun workspace can start with seven root files.
@@ -28,8 +30,11 @@ Use the following root `sergeant.jsonc`. The package manager and Sergeant each n
 {
   "$schema": "./.sergeant/schema.json",
   "plugins": ["ts", "bun", "oxlint"],
-  "packages": ["packages/*", "runtimes/*"],
-  "manager": "bun"
+  "workspace": {
+    "libraries": ["packages/*"],
+    "runtimes": ["runtimes/*"],
+    "manager": "bun"
+  }
 }
 ```
 
@@ -79,7 +84,10 @@ Root `sergeant.jsonc`:
 {
   "$schema": "./.sergeant/schema.json",
   "plugins": ["luau", "woof", "wow"],
-  "packages": ["packages/*", "runtimes/*"]
+  "workspace": {
+    "libraries": ["packages/*"],
+    "runtimes": ["runtimes/*"]
+  }
 }
 ```
 
@@ -126,7 +134,9 @@ Keep `Cargo.toml`, `Cargo.lock`, and your `rust-toolchain.toml`. Add this root `
 {
   "$schema": "./.sergeant/schema.json",
   "plugins": ["rust"],
-  "packages": ["crates/*"]
+  "workspace": {
+    "packages": ["crates/*"]
+  }
 }
 ```
 
@@ -134,14 +144,16 @@ Run `sgt check`, `sgt test`, and `sgt build` alongside your regular Cargo develo
 
 ## Astro / Starlight docs runtime
 
-Add `ts` and `astro` to the root plugin list. Include `runtimes/*` in both the Sergeant package globs and the Bun workspaces. A docs-only repo can use this root `sergeant.jsonc`.
+Add `ts` and `astro` to the root plugin list. Include `runtimes/*` in both `workspace.runtimes` in `sergeant.jsonc` and the Bun workspaces. A docs-only repo can use this root `sergeant.jsonc`.
 
 ```jsonc
 {
   "$schema": "./.sergeant/schema.json",
   "plugins": ["ts", "astro"],
-  "packages": ["runtimes/*"],
-  "manager": "bun"
+  "workspace": {
+    "runtimes": ["runtimes/*"],
+    "manager": "bun"
+  }
 }
 ```
 
@@ -204,8 +216,12 @@ Combine the root globs, tools, and plugin lists from the language playbooks. Kee
 {
   "$schema": "./.sergeant/schema.json",
   "plugins": ["ts", "bun", "oxlint", "astro", "luau", "woof", "wow", "rust", "actionlint", "rumdl"],
-  "packages": ["packages/*", "runtimes/*", "crates/*"],
-  "manager": "bun"
+  "workspace": {
+    "libraries": ["packages/*"],
+    "runtimes": ["runtimes/*"],
+    "packages": ["crates/*"],
+    "manager": "bun"
+  }
 }
 ```
 

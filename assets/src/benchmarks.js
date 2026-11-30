@@ -9,6 +9,7 @@ window.BENCHMARKS = {
  "linux": {
   "date": "2026-11-21",
   "commit": "176b920",
+  "version": "0.3.0",
   "machine": "AMD EPYC 9V45 96-Core Processor, 2 CPUs, Linux",
   "checker": "tsrs 7.1.0-beta.tsrs1",
   "bun": "1.4.4",
@@ -1135,6 +1136,7 @@ window.BENCHMARKS = {
  "windows": {
   "date": "2026-11-30",
   "commit": "fc3af39",
+  "version": "0.18.1",
   "machine": "AMD Ryzen 9 9950X3D, 32 threads, Windows 11",
   "checker": "tsrs 7.1.0-beta.tsrs1",
   "bun": "1.4.4",

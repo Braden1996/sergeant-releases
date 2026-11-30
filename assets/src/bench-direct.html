@@ -41,8 +41,8 @@
   }
   document.getElementById("cols").innerHTML = html;
   document.getElementById("foot").textContent =
-    `Medians of ${linux.rounds} rounds. Linux: ${linux.machine}, ${linux.date}, Sergeant at ${linux.commit}. ` +
-    `Windows: ${windows.machine}, ${windows.date}, Sergeant 0.18.1 (${windows.commit}), which also runs a spellcheck on every file. ` +
+    `Medians of ${linux.rounds} rounds. Linux: ${linux.machine}, ${linux.date}, Sergeant ${linux.version} (${linux.commit}). ` +
+    `Windows: ${windows.machine}, ${windows.date}, Sergeant ${windows.version} (${windows.commit}), which also runs a spellcheck on every file. ` +
     `"Direct" runs every check or test each time; Sergeant reuses results whose inputs did not change.`;
   Chart.ready();
 </script>

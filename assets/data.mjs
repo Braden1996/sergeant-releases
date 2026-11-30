@@ -64,10 +64,16 @@ function size(run, s) {
   };
 }
 
+// The JSON names the source commit, not the version. These are the versions those commits
+// built (the workspace Cargo.toml at each one).
+const VERSIONS = { "176b920": "0.3.0", fc3af39: "0.18.1" };
+
 function about(run, machine) {
+  const commit = run.commit.slice(0, 7);
   return {
     date: run.date,
-    commit: run.commit.slice(0, 7),
+    commit,
+    version: VERSIONS[commit] ?? `at ${commit}`,
     machine,
     checker: run.checker,
     bun: run.bun,
