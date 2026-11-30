@@ -11,6 +11,10 @@ import { dirname, join } from "node:path";
 const here = dirname(fileURLToPath(import.meta.url));
 const runs = join(here, "..", "docs", "benchmarks");
 const linux = JSON.parse(await readFile(join(runs, "rivals.json"), "utf8"));
+const linuxDirect = await readFile(join(runs, "results.json"), "utf8").then(JSON.parse, (error) => {
+  if (error.code === "ENOENT") return linux;
+  throw error;
+});
 const windows = JSON.parse(await readFile(join(runs, "windows.json"), "utf8"));
 
 export const SITUATIONS = {
@@ -69,6 +73,7 @@ function about(run, machine) {
     date: run.date,
     commit: run.commit.slice(0, 7),
     machine,
+    cores: run.machine.cores,
     checker: run.checker,
     bun: run.bun,
     rounds: run.rounds,
@@ -80,6 +85,12 @@ function about(run, machine) {
 export const DATA = {
   rivalNames: Object.fromEntries(RIVALS),
   linux: about(linux, `${linux.machine.cpu}, ${linux.machine.cores} CPUs, Linux`),
+  linuxDirect: about(
+    linuxDirect,
+    linuxDirect.machine.os.includes("orbstack")
+      ? `Apple Silicon, ${linuxDirect.machine.cores} vCPUs, Linux VM in OrbStack`
+      : `${linuxDirect.machine.cpu}, ${linuxDirect.machine.cores} CPUs, Linux`,
+  ),
   // windows.json does not name the processor; the run's notes do.
   windows: about(windows, "AMD Ryzen 9 9950X3D, 32 threads, Windows 11"),
 };
@@ -118,10 +129,13 @@ function plainTable(s) {
 }
 
 if (process.argv.includes("--tables")) {
-  for (const [name, run] of [["linux", DATA.linux], ["windows", DATA.windows]]) {
+  for (const [name, run] of [["linux", DATA.linuxDirect], ["windows", DATA.windows]]) {
     for (const s of run.sizes) {
       const title = `${count(s.files)} files in ${s.units} units, ${count(s.tests)} test files`;
-      if (name === "linux") console.log(`\n<!-- ${name} rivals ${s.files} -->\n#### ${title}\n\n${rivalsTable(s)}`);
+      if (name === "linux") {
+        const rivalSize = DATA.linux.sizes.find((rival) => rival.files === s.files);
+        if (rivalSize) console.log(`\n<!-- ${name} rivals ${s.files} -->\n#### ${title}\n\n${rivalsTable(rivalSize)}`);
+      }
       console.log(`\n<!-- ${name} direct ${s.files} -->\n#### ${title}\n\n${plainTable(s)}`);
     }
   }

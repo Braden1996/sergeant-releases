@@ -1,0 +1,2013 @@
+{
+  "methodology": 2,
+  "jobs": 4,
+  "worker": "0473500eca62ae997cf3698e208e68a31c79c90ee3a0d3e7aaf01e6ee403ec18",
+  "bun_digest": "123a57ca372a7f5d5c26aedcadb15476a1396a36c3fb7d6d97e69d71ab98cc2f",
+  "commit": "2c5dbc19f68d15804d1e0911a15782c8fafae889",
+  "date": "2026-11-30",
+  "machine": {
+    "cpu": "an unknown processor",
+    "cores": 4,
+    "os": "Linux 7.0.11-orbstack-00360-gc9bc4d96ac70"
+  },
+  "checker": "tsrs 7.1.0-beta.tsrs1",
+  "bun": "1.4.4",
+  "rounds": 6,
+  "cold_rounds": 6,
+  "sizes": [
+    {
+      "files": 1005,
+      "units": 25,
+      "tests": 200,
+      "rows": [
+        {
+          "id": "check-cold",
+          "sergeant": {
+            "seconds": [
+              0.178787278,
+              0.140079494,
+              0.161382522,
+              0.154526928,
+              0.154374387,
+              0.131425908
+            ],
+            "median": 0.1544506575,
+            "work": {
+              "reused": 0,
+              "ran": 5027
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 5027
+              },
+              {
+                "reused": 0,
+                "ran": 5027
+              },
+              {
+                "reused": 0,
+                "ran": 5027
+              },
+              {
+                "reused": 0,
+                "ran": 5027
+              },
+              {
+                "reused": 0,
+                "ran": 5027
+              },
+              {
+                "reused": 0,
+                "ran": 5027
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.050437148,
+              0.048138949,
+              0.061699972,
+              0.067091656,
+              0.058719402,
+              0.044643132
+            ],
+            "median": 0.054578274999999996,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-warm",
+          "sergeant": {
+            "seconds": [
+              0.031084152,
+              0.021416028,
+              0.021446861,
+              0.020462783,
+              0.020515158,
+              0.020852781
+            ],
+            "median": 0.021134404500000002,
+            "work": {
+              "reused": 5027,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 5027,
+                "ran": 0
+              },
+              {
+                "reused": 5027,
+                "ran": 0
+              },
+              {
+                "reused": 5027,
+                "ran": 0
+              },
+              {
+                "reused": 5027,
+                "ran": 0
+              },
+              {
+                "reused": 5027,
+                "ran": 0
+              },
+              {
+                "reused": 5027,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.149375952,
+              0.062581801,
+              0.060392019,
+              0.056759077,
+              0.060402436,
+              0.056314247
+            ],
+            "median": 0.0603972275,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-hub",
+          "sergeant": {
+            "seconds": [
+              0.090806215,
+              0.092005419,
+              0.093956159,
+              0.098515765,
+              0.096443274,
+              0.106735685
+            ],
+            "median": 0.0951997165,
+            "work": {
+              "reused": 4336,
+              "ran": 691
+            },
+            "work_per_round": [
+              {
+                "reused": 4336,
+                "ran": 691
+              },
+              {
+                "reused": 4336,
+                "ran": 691
+              },
+              {
+                "reused": 4336,
+                "ran": 691
+              },
+              {
+                "reused": 4336,
+                "ran": 691
+              },
+              {
+                "reused": 4336,
+                "ran": 691
+              },
+              {
+                "reused": 4336,
+                "ran": 691
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.089821804,
+              0.07593845,
+              0.075242702,
+              0.078514437,
+              0.079142851,
+              0.077999607
+            ],
+            "median": 0.07825702200000001,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-hub-body",
+          "sergeant": {
+            "seconds": [
+              0.027189336,
+              0.025867634,
+              0.025535385,
+              0.02808779,
+              0.02683617,
+              0.028463163
+            ],
+            "median": 0.027012753,
+            "work": {
+              "reused": 5022,
+              "ran": 5
+            },
+            "work_per_round": [
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.089411514,
+              0.060118771,
+              0.066242284,
+              0.070105101,
+              0.07093218,
+              0.068502441
+            ],
+            "median": 0.069303771,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-leaf",
+          "sergeant": {
+            "seconds": [
+              0.032072189,
+              0.033128184,
+              0.032940684,
+              0.034760927,
+              0.030664111,
+              0.030499987
+            ],
+            "median": 0.0325064365,
+            "work": {
+              "reused": 5022,
+              "ran": 5
+            },
+            "work_per_round": [
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.055838374,
+              0.063419673,
+              0.063639297,
+              0.05818903,
+              0.055263751,
+              0.060066437
+            ],
+            "median": 0.0591277335,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-leaf-daemon",
+          "sergeant": {
+            "seconds": [
+              0.017664295,
+              0.013425732,
+              0.016572342,
+              0.014009396,
+              0.012604568,
+              0.013570856
+            ],
+            "median": 0.013790126,
+            "work": {
+              "reused": 5022,
+              "ran": 5
+            },
+            "work_per_round": [
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              },
+              {
+                "reused": 5022,
+                "ran": 5
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.060316979,
+              0.052780846,
+              0.055892582,
+              0.058282362,
+              0.056704911,
+              0.055176043
+            ],
+            "median": 0.056298746499999996,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-fresh",
+          "sergeant": {
+            "seconds": [
+              0.024853805,
+              0.023840184,
+              0.02258644,
+              0.02276623,
+              0.023497102,
+              0.022032484
+            ],
+            "median": 0.023131666,
+            "work": {
+              "reused": 5027,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 5027,
+                "ran": 0
+              },
+              {
+                "reused": 5027,
+                "ran": 0
+              },
+              {
+                "reused": 5027,
+                "ran": 0
+              },
+              {
+                "reused": 5027,
+                "ran": 0
+              },
+              {
+                "reused": 5027,
+                "ran": 0
+              },
+              {
+                "reused": 5027,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "plain": null
+        },
+        {
+          "id": "test-cold",
+          "sergeant": {
+            "seconds": [
+              0.175796458,
+              0.170959354,
+              0.167665661,
+              0.173233886,
+              0.162679975,
+              0.163047932
+            ],
+            "median": 0.1693125075,
+            "work": {
+              "reused": 0,
+              "ran": 200
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.064718416,
+              0.065014416,
+              0.080131555,
+              0.08499145,
+              0.062841176,
+              0.061922929
+            ],
+            "median": 0.06486641600000001,
+            "work": {
+              "reused": 0,
+              "ran": 200
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "test-warm",
+          "sergeant": {
+            "seconds": [
+              0.067573029,
+              0.00993808,
+              0.009449832,
+              0.010684243,
+              0.009393374,
+              0.009704581
+            ],
+            "median": 0.0098213305,
+            "work": {
+              "reused": 200,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.063295923,
+              0.065291748,
+              0.06212497,
+              0.064787416,
+              0.064809958,
+              0.063062216
+            ],
+            "median": 0.06404166950000001,
+            "work": {
+              "reused": 0,
+              "ran": 200
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "test-fresh",
+          "sergeant": {
+            "seconds": [
+              0.070488223,
+              0.012875567,
+              0.013022233,
+              0.013054941,
+              0.013136274,
+              0.013627564
+            ],
+            "median": 0.0130956075,
+            "work": {
+              "reused": 200,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "plain": null
+        },
+        {
+          "id": "test-hub",
+          "sergeant": {
+            "seconds": [
+              0.174277798,
+              0.11195587,
+              0.113724155,
+              0.110595793,
+              0.110773292,
+              0.111485414
+            ],
+            "median": 0.11172064200000001,
+            "work": {
+              "reused": 142,
+              "ran": 58
+            },
+            "work_per_round": [
+              {
+                "reused": 142,
+                "ran": 58
+              },
+              {
+                "reused": 142,
+                "ran": 58
+              },
+              {
+                "reused": 142,
+                "ran": 58
+              },
+              {
+                "reused": 142,
+                "ran": 58
+              },
+              {
+                "reused": 142,
+                "ran": 58
+              },
+              {
+                "reused": 142,
+                "ran": 58
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.063229423,
+              0.059462774,
+              0.065116082,
+              0.062104762,
+              0.062128095,
+              0.057315158
+            ],
+            "median": 0.0621164285,
+            "work": {
+              "reused": 0,
+              "ran": 200
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "test-leaf",
+          "sergeant": {
+            "seconds": [
+              0.065349914,
+              0.010190621,
+              0.009718081,
+              0.009811539,
+              0.009856706,
+              0.010238704
+            ],
+            "median": 0.0100236635,
+            "work": {
+              "reused": 200,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              },
+              {
+                "reused": 200,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.063416256,
+              0.062468844,
+              0.065679537,
+              0.058676444,
+              0.064617751,
+              0.062231053
+            ],
+            "median": 0.06294255,
+            "work": {
+              "reused": 0,
+              "ran": 200
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              },
+              {
+                "reused": 0,
+                "ran": 200
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "files": 10050,
+      "units": 250,
+      "tests": 2000,
+      "rows": [
+        {
+          "id": "check-cold",
+          "sergeant": {
+            "seconds": [
+              1.123151104,
+              0.996683508,
+              0.926553573,
+              1.298220231,
+              1.2751882110000001,
+              1.165718704
+            ],
+            "median": 1.1444349040000001,
+            "work": {
+              "reused": 0,
+              "ran": 50252
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 50252
+              },
+              {
+                "reused": 0,
+                "ran": 50252
+              },
+              {
+                "reused": 0,
+                "ran": 50252
+              },
+              {
+                "reused": 0,
+                "ran": 50252
+              },
+              {
+                "reused": 0,
+                "ran": 50252
+              },
+              {
+                "reused": 0,
+                "ran": 50252
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.251530324,
+              0.229118676,
+              0.231932497,
+              0.215802735,
+              0.297324701,
+              0.302715886
+            ],
+            "median": 0.24173141050000002,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-warm",
+          "sergeant": {
+            "seconds": [
+              0.088629101,
+              0.100752129,
+              0.097099062,
+              0.109614839,
+              0.126323097,
+              0.102123915
+            ],
+            "median": 0.10143802199999999,
+            "work": {
+              "reused": 50252,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 50252,
+                "ran": 0
+              },
+              {
+                "reused": 50252,
+                "ran": 0
+              },
+              {
+                "reused": 50252,
+                "ran": 0
+              },
+              {
+                "reused": 50252,
+                "ran": 0
+              },
+              {
+                "reused": 50252,
+                "ran": 0
+              },
+              {
+                "reused": 50252,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              3.848165279,
+              3.8417651409999998,
+              4.48446666,
+              5.293584014,
+              4.572348639,
+              4.251190337
+            ],
+            "median": 4.3678284985,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-hub",
+          "sergeant": {
+            "seconds": [
+              1.471115354,
+              1.00312137,
+              0.992957291,
+              0.968861985,
+              0.988569561,
+              0.864966468
+            ],
+            "median": 0.990763426,
+            "work": {
+              "reused": 43096,
+              "ran": 7156
+            },
+            "work_per_round": [
+              {
+                "reused": 43096,
+                "ran": 7156
+              },
+              {
+                "reused": 43096,
+                "ran": 7156
+              },
+              {
+                "reused": 43096,
+                "ran": 7156
+              },
+              {
+                "reused": 43096,
+                "ran": 7156
+              },
+              {
+                "reused": 43096,
+                "ran": 7156
+              },
+              {
+                "reused": 43096,
+                "ran": 7156
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              4.476388981,
+              4.376778395,
+              4.430525524,
+              4.883665952,
+              4.043915751,
+              4.045835284
+            ],
+            "median": 4.403651959499999,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-hub-body",
+          "sergeant": {
+            "seconds": [
+              0.113699024,
+              0.131206444,
+              0.142489602,
+              0.119381957,
+              0.12201332,
+              0.127074963
+            ],
+            "median": 0.12454414150000001,
+            "work": {
+              "reused": 50247,
+              "ran": 5
+            },
+            "work_per_round": [
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              4.168646026,
+              4.497107781,
+              4.3171066830000004,
+              4.369806152,
+              4.156780038,
+              4.034819551
+            ],
+            "median": 4.2428763545,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-leaf",
+          "sergeant": {
+            "seconds": [
+              0.103363155,
+              0.123723561,
+              0.11370444,
+              0.107836426,
+              0.115054059,
+              0.115294475
+            ],
+            "median": 0.1143792495,
+            "work": {
+              "reused": 50247,
+              "ran": 5
+            },
+            "work_per_round": [
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              3.941164228,
+              4.560580283,
+              3.982577289,
+              3.996284644,
+              4.141127776,
+              4.34130724
+            ],
+            "median": 4.06870621,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-leaf-daemon",
+          "sergeant": {
+            "seconds": [
+              0.064847788,
+              0.059475604,
+              0.055718872,
+              0.063546419,
+              0.06014881,
+              0.060113018
+            ],
+            "median": 0.060130913999999994,
+            "work": {
+              "reused": 50247,
+              "ran": 5
+            },
+            "work_per_round": [
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              },
+              {
+                "reused": 50247,
+                "ran": 5
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              3.951093683,
+              3.748050898,
+              3.9315303139999997,
+              4.15966365,
+              3.790195873,
+              3.773761698
+            ],
+            "median": 3.8608630935,
+            "work": null,
+            "work_per_round": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "check-fresh",
+          "sergeant": {
+            "seconds": [
+              0.119520456,
+              0.110881912,
+              0.109869959,
+              0.112836028,
+              0.11162445,
+              0.113517358
+            ],
+            "median": 0.11223023900000001,
+            "work": {
+              "reused": 50252,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 50252,
+                "ran": 0
+              },
+              {
+                "reused": 50252,
+                "ran": 0
+              },
+              {
+                "reused": 50252,
+                "ran": 0
+              },
+              {
+                "reused": 50252,
+                "ran": 0
+              },
+              {
+                "reused": 50252,
+                "ran": 0
+              },
+              {
+                "reused": 50252,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "plain": null
+        },
+        {
+          "id": "test-cold",
+          "sergeant": {
+            "seconds": [
+              0.314722943,
+              0.302715039,
+              0.293937953,
+              0.341557278,
+              0.383477421,
+              0.376430537
+            ],
+            "median": 0.3281401105,
+            "work": {
+              "reused": 0,
+              "ran": 2000
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.679069492,
+              0.65975758,
+              0.664812015,
+              0.752879948,
+              0.793278389,
+              0.888999829
+            ],
+            "median": 0.71597472,
+            "work": {
+              "reused": 0,
+              "ran": 2000
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "test-warm",
+          "sergeant": {
+            "seconds": [
+              0.090997502,
+              0.054786667,
+              0.050605436,
+              0.045372085,
+              0.047423242,
+              0.054817792
+            ],
+            "median": 0.052696051499999993,
+            "work": {
+              "reused": 2000,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.722593253,
+              0.723584874,
+              0.657123342,
+              0.660212953,
+              0.643212072,
+              0.644692482
+            ],
+            "median": 0.6586681475,
+            "work": {
+              "reused": 0,
+              "ran": 2000
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "test-fresh",
+          "sergeant": {
+            "seconds": [
+              0.078712766,
+              0.071462717,
+              0.071421592,
+              0.073740665,
+              0.070952594,
+              0.083012998
+            ],
+            "median": 0.072601691,
+            "work": {
+              "reused": 2000,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "plain": null
+        },
+        {
+          "id": "test-hub",
+          "sergeant": {
+            "seconds": [
+              0.289334308,
+              0.263671841,
+              0.258825655,
+              0.265422417,
+              0.26987498,
+              0.263654466
+            ],
+            "median": 0.264547129,
+            "work": {
+              "reused": 1315,
+              "ran": 685
+            },
+            "work_per_round": [
+              {
+                "reused": 1315,
+                "ran": 685
+              },
+              {
+                "reused": 1315,
+                "ran": 685
+              },
+              {
+                "reused": 1315,
+                "ran": 685
+              },
+              {
+                "reused": 1315,
+                "ran": 685
+              },
+              {
+                "reused": 1315,
+                "ran": 685
+              },
+              {
+                "reused": 1315,
+                "ran": 685
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.661098991,
+              0.650651872,
+              0.67234444,
+              0.680201029,
+              0.677698166,
+              0.649073171
+            ],
+            "median": 0.6667217155,
+            "work": {
+              "reused": 0,
+              "ran": 2000
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "test-leaf",
+          "sergeant": {
+            "seconds": [
+              0.079300139,
+              0.057422989,
+              0.052815093,
+              0.051909347,
+              0.05157614,
+              0.053003467
+            ],
+            "median": 0.05290928,
+            "work": {
+              "reused": 2000,
+              "ran": 0
+            },
+            "work_per_round": [
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              },
+              {
+                "reused": 2000,
+                "ran": 0
+              }
+            ],
+            "position_per_round": [
+              1,
+              2,
+              1,
+              2,
+              1,
+              2
+            ]
+          },
+          "plain": {
+            "seconds": [
+              0.656215596,
+              0.681188233,
+              0.739565509,
+              0.757374136,
+              0.741794165,
+              0.69602904
+            ],
+            "median": 0.7177972745,
+            "work": {
+              "reused": 0,
+              "ran": 2000
+            },
+            "work_per_round": [
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              },
+              {
+                "reused": 0,
+                "ran": 2000
+              }
+            ],
+            "position_per_round": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
