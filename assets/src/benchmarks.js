@@ -7,10 +7,10 @@ window.BENCHMARKS = {
   "bazel": "Bazel"
  },
  "linux": {
-  "date": "2026-11-30",
-  "commit": "2c5dbc1",
-  "machine": "Apple Silicon, 4 vCPUs, Linux VM in OrbStack",
-  "cores": 4,
+  "date": "2026-12-01",
+  "commit": "553e7ff",
+  "machine": "Intel(R) Xeon(R) 6975P-C, 2 CPUs, Linux",
+  "cores": 2,
   "checker": "tsrs 7.1.0-beta.tsrs1",
   "bun": "1.4.4",
   "rounds": 6,
@@ -30,45 +30,45 @@ window.BENCHMARKS = {
       "id": "check-cold",
       "label": "Check, cold",
       "sergeant": {
-       "median": 0.1287972235,
+       "median": 0.3816010145,
        "work": {
         "reused": 0,
         "ran": 5027
        }
       },
       "plain": {
-       "median": 0.0456936035,
-       "ratio": 0.3592610134057702,
+       "median": 0.2281822585,
+       "ratio": 0.5813336358094752,
        "work": null
       },
       "rivals": {
        "turbo": {
-        "median": 0.40403929699999996,
-        "ratio": 3.0471402631783713,
+        "median": 2.236350584,
+        "ratio": 5.797221701331503,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "nx": {
-        "median": 1.3596209245000002,
-        "ratio": 10.94183338415607,
+        "median": 6.0073555805000005,
+        "ratio": 15.699307551450016,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "moon": {
-        "median": 0.691040047,
-        "ratio": 5.412045786568911,
+        "median": 2.85970339,
+        "ratio": 7.363558215762371,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "bazel": {
-        "median": 2.4174888340000003,
-        "ratio": 18.23276305702993,
+        "median": 7.2203164905,
+        "ratio": 19.016529593287764,
         "work": {
          "reused": 0,
          "ran": 25
@@ -80,45 +80,45 @@ window.BENCHMARKS = {
       "id": "check-warm",
       "label": "Check, nothing changed",
       "sergeant": {
-       "median": 0.0217805255,
+       "median": 0.047936999,
        "work": {
         "reused": 5027,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.07636079700000001,
-       "ratio": 3.1565866839315055,
+       "median": 0.2622870815,
+       "ratio": 5.475772528649378,
        "work": null
       },
       "rivals": {
        "turbo": {
-        "median": 0.026756544,
-        "ratio": 1.16847615189669,
+        "median": 0.073908704,
+        "ratio": 1.5422736144343023,
         "work": {
          "reused": 25,
          "ran": 0
         }
        },
        "nx": {
-        "median": 0.2475876795,
-        "ratio": 11.530920164715184,
+        "median": 0.5514797204999999,
+        "ratio": 11.760180265559546,
         "work": {
          "reused": 25,
          "ran": 0
         }
        },
        "moon": {
-        "median": 0.328749183,
-        "ratio": 14.312580357476214,
+        "median": 0.451770933,
+        "ratio": 9.420933683286956,
         "work": {
          "reused": 25,
          "ran": 0
         }
        },
        "bazel": {
-        "median": 0.1050202905,
-        "ratio": 4.739024251151167,
+        "median": 0.2410301855,
+        "ratio": 4.905930219946068,
         "work": {
          "reused": 25,
          "ran": 0
@@ -130,45 +130,45 @@ window.BENCHMARKS = {
       "id": "check-hub",
       "label": "Check after editing a shared file",
       "sergeant": {
-       "median": 0.1080350675,
+       "median": 0.298599828,
        "work": {
         "reused": 4336,
         "ran": 691
        }
       },
       "plain": {
-       "median": 0.104368502,
-       "ratio": 0.9318554037033603,
+       "median": 0.3408634825,
+       "ratio": 1.1424262690332017,
        "work": null
       },
       "rivals": {
        "turbo": {
-        "median": 0.403862277,
-        "ratio": 3.7772733653662036,
+        "median": 2.345006136,
+        "ratio": 7.831716635725914,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "nx": {
-        "median": 1.3208167895,
-        "ratio": 12.229580428406196,
+        "median": 5.979294047,
+        "ratio": 20.00532520941195,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "moon": {
-        "median": 0.6875781455,
-        "ratio": 6.560171820990604,
+        "median": 2.8092860825,
+        "ratio": 9.271534029173289,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "bazel": {
-        "median": 0.6046855664999999,
-        "ratio": 5.3586167562791385,
+        "median": 2.8265569035,
+        "ratio": 9.479278892261268,
         "work": {
          "reused": 0,
          "ran": 25
@@ -180,45 +180,45 @@ window.BENCHMARKS = {
       "id": "check-hub-body",
       "label": "Check after editing inside a function",
       "sergeant": {
-       "median": 0.0263210255,
+       "median": 0.060662154499999996,
        "work": {
         "reused": 5022,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.062109674499999996,
-       "ratio": 2.3159202149478793,
+       "median": 0.2802837815,
+       "ratio": 4.681100945314984,
        "work": null
       },
       "rivals": {
        "turbo": {
-        "median": 0.33884722,
-        "ratio": 13.030654333562936,
+        "median": 2.147017254,
+        "ratio": 34.10274121446481,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "nx": {
-        "median": 1.2257866205,
-        "ratio": 46.118488008784084,
+        "median": 5.8145874305,
+        "ratio": 94.74181528266726,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "moon": {
-        "median": 0.58130784,
-        "ratio": 21.071358417667042,
+        "median": 2.616527601,
+        "ratio": 42.637787258357676,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "bazel": {
-        "median": 0.49853961450000006,
-        "ratio": 18.48235184660797,
+        "median": 2.5937524295,
+        "ratio": 42.90654631294346,
         "work": {
          "reused": 0,
          "ran": 25
@@ -230,45 +230,45 @@ window.BENCHMARKS = {
       "id": "check-leaf",
       "label": "Check after editing a leaf file",
       "sergeant": {
-       "median": 0.0332880555,
+       "median": 0.0820516925,
        "work": {
         "reused": 5022,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.056883260500000005,
-       "ratio": 1.6257287058336476,
+       "median": 0.26917064150000003,
+       "ratio": 3.272199126208735,
        "work": null
       },
       "rivals": {
        "turbo": {
-        "median": 0.0762482765,
-        "ratio": 2.306584494052351,
+        "median": 0.2322497705,
+        "ratio": 2.830849143335055,
         "work": {
          "reused": 24,
          "ran": 1
         }
        },
        "nx": {
-        "median": 0.338820554,
-        "ratio": 10.380898377214578,
+        "median": 0.8597485985,
+        "ratio": 10.538481011057902,
         "work": {
          "reused": 24,
          "ran": 1
         }
        },
        "moon": {
-        "median": 0.332329813,
-        "ratio": 9.91547890909564,
+        "median": 0.5518815675,
+        "ratio": 6.799487566173941,
         "work": {
          "reused": 24,
          "ran": 1
         }
        },
        "bazel": {
-        "median": 0.1589344185,
-        "ratio": 5.151443757062425,
+        "median": 0.366894517,
+        "ratio": 4.55366105351559,
         "work": {
          "reused": 24,
          "ran": 1
@@ -280,15 +280,15 @@ window.BENCHMARKS = {
       "id": "check-leaf-daemon",
       "label": "The same, daemon running",
       "sergeant": {
-       "median": 0.012885503999999999,
+       "median": 0.0822273025,
        "work": {
         "reused": 5022,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.053758837000000004,
-       "ratio": 4.184817932700814,
+       "median": 0.2697900635,
+       "ratio": 3.2777142481445543,
        "work": null
       },
       "rivals": {
@@ -302,7 +302,7 @@ window.BENCHMARKS = {
       "id": "check-fresh",
       "label": "Check in a fresh checkout, cache shared",
       "sergeant": {
-       "median": 0.023013326,
+       "median": 0.059138455,
        "work": {
         "reused": 5027,
         "ran": 0
@@ -311,8 +311,8 @@ window.BENCHMARKS = {
       "plain": null,
       "rivals": {
        "turbo": {
-        "median": 0.027166575999999998,
-        "ratio": 1.1430002275011666,
+        "median": 0.080479628,
+        "ratio": 1.367689064024893,
         "work": {
          "reused": 25,
          "ran": 0
@@ -321,8 +321,8 @@ window.BENCHMARKS = {
        "nx": null,
        "moon": null,
        "bazel": {
-        "median": 3.1017194315000003,
-        "ratio": 131.28240958928552,
+        "median": 5.314615634000001,
+        "ratio": 89.84290690783476,
         "work": {
          "reused": 25,
          "ran": 0
@@ -334,15 +334,15 @@ window.BENCHMARKS = {
       "id": "test-cold",
       "label": "Test, cold",
       "sergeant": {
-       "median": 0.16423570650000002,
+       "median": 0.23764014849999998,
        "work": {
         "reused": 0,
         "ran": 200
        }
       },
       "plain": {
-       "median": 0.063666271,
-       "ratio": 0.39148574180359746,
+       "median": 0.1719533265,
+       "ratio": 0.7234613345684058,
        "work": {
         "reused": 0,
         "ran": 200
@@ -350,32 +350,32 @@ window.BENCHMARKS = {
       },
       "rivals": {
        "turbo": {
-        "median": 0.080833318,
-        "ratio": 0.47543966413044403,
+        "median": 0.47806240450000004,
+        "ratio": 2.048402800564215,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "nx": {
-        "median": 0.9381684145,
-        "ratio": 5.707348971138493,
+        "median": 3.9453258064999996,
+        "ratio": 16.26507749135941,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "moon": {
-        "median": 0.33310685100000004,
-        "ratio": 2.0137563768396487,
+        "median": 1.1554976815,
+        "ratio": 4.66826992952361,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "bazel": {
-        "median": 2.8740144725,
-        "ratio": 17.296083129486313,
+        "median": 8.6938486385,
+        "ratio": 35.820858384244914,
         "work": {
          "reused": 0,
          "ran": 25
@@ -387,15 +387,15 @@ window.BENCHMARKS = {
       "id": "test-warm",
       "label": "Test, nothing changed",
       "sergeant": {
-       "median": 0.01143001,
+       "median": 0.029679148,
        "work": {
         "reused": 200,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.0650731605,
-       "ratio": 6.219834107331602,
+       "median": 0.16751579,
+       "ratio": 5.7189889977882284,
        "work": {
         "reused": 0,
         "ran": 200
@@ -403,32 +403,32 @@ window.BENCHMARKS = {
       },
       "rivals": {
        "turbo": {
-        "median": 0.0240163485,
-        "ratio": 2.0704082172065688,
+        "median": 0.0724973625,
+        "ratio": 2.4241924543549365,
         "work": {
          "reused": 25,
          "ran": 0
         }
        },
        "nx": {
-        "median": 0.2170677775,
-        "ratio": 20.067747999520098,
+        "median": 0.53834768,
+        "ratio": 18.720516691364907,
         "work": {
          "reused": 25,
          "ran": 0
         }
        },
        "moon": {
-        "median": 0.22938080449999998,
-        "ratio": 20.145268283826848,
+        "median": 0.4500371445,
+        "ratio": 15.171928844362984,
         "work": {
          "reused": 25,
          "ran": 0
         }
        },
        "bazel": {
-        "median": 0.1201485335,
-        "ratio": 10.123940268127981,
+        "median": 0.303649324,
+        "ratio": 9.935392689002397,
         "work": {
          "reused": 25,
          "ran": 0
@@ -440,7 +440,7 @@ window.BENCHMARKS = {
       "id": "test-fresh",
       "label": "Test in a fresh checkout, cache shared",
       "sergeant": {
-       "median": 0.015086327,
+       "median": 0.048912974,
        "work": {
         "reused": 200,
         "ran": 0
@@ -449,8 +449,8 @@ window.BENCHMARKS = {
       "plain": null,
       "rivals": {
        "turbo": {
-        "median": 0.02651467,
-        "ratio": 1.7554177606208508,
+        "median": 0.0788618435,
+        "ratio": 1.5967246737246084,
         "work": {
          "reused": 25,
          "ran": 0
@@ -459,8 +459,8 @@ window.BENCHMARKS = {
        "nx": null,
        "moon": null,
        "bazel": {
-        "median": 3.9955130905000003,
-        "ratio": 266.43998517653495,
+        "median": 8.410708051499999,
+        "ratio": 172.30507934009063,
         "work": {
          "reused": 25,
          "ran": 0
@@ -472,15 +472,15 @@ window.BENCHMARKS = {
       "id": "test-hub",
       "label": "Test after editing a shared file",
       "sergeant": {
-       "median": 0.118076189,
+       "median": 0.140819704,
        "work": {
         "reused": 142,
         "ran": 58
        }
       },
       "plain": {
-       "median": 0.06436528899999999,
-       "ratio": 0.5218538217462065,
+       "median": 0.1659884745,
+       "ratio": 1.1843009770756996,
        "work": {
         "reused": 0,
         "ran": 200
@@ -488,32 +488,32 @@ window.BENCHMARKS = {
       },
       "rivals": {
        "turbo": {
-        "median": 0.07566413350000001,
-        "ratio": 0.6340442841276337,
+        "median": 0.47395667900000005,
+        "ratio": 3.37208182622037,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "nx": {
-        "median": 0.8958366295,
-        "ratio": 7.673403039476672,
+        "median": 4.0018121230000006,
+        "ratio": 28.309104754375486,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "moon": {
-        "median": 0.3329032685,
-        "ratio": 2.8064832430844504,
+        "median": 1.0602197465,
+        "ratio": 7.510456938167852,
         "work": {
          "reused": 0,
          "ran": 25
         }
        },
        "bazel": {
-        "median": 0.3746446605,
-        "ratio": 3.1176645853823373,
+        "median": 1.733005339,
+        "ratio": 12.04873375024171,
         "work": {
          "reused": 0,
          "ran": 25
@@ -525,15 +525,15 @@ window.BENCHMARKS = {
       "id": "test-leaf",
       "label": "Test after editing a leaf file",
       "sergeant": {
-       "median": 0.011368573,
+       "median": 0.0300662015,
        "work": {
         "reused": 200,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.0669189855,
-       "ratio": 5.889363027108635,
+       "median": 0.167181361,
+       "ratio": 5.489452593311129,
        "work": {
         "reused": 0,
         "ran": 200
@@ -541,32 +541,32 @@ window.BENCHMARKS = {
       },
       "rivals": {
        "turbo": {
-        "median": 0.035971814500000004,
-        "ratio": 3.035246726697217,
+        "median": 0.1086890455,
+        "ratio": 3.5755728773063677,
         "work": {
          "reused": 24,
          "ran": 1
         }
        },
        "nx": {
-        "median": 0.33276958199999995,
-        "ratio": 29.060888012402046,
+        "median": 0.7257478470000001,
+        "ratio": 24.38604787216896,
         "work": {
          "reused": 24,
          "ran": 1
         }
        },
        "moon": {
-        "median": 0.33030055150000004,
-        "ratio": 28.6398370583789,
+        "median": 0.4528243125,
+        "ratio": 15.142155179621069,
         "work": {
          "reused": 24,
          "ran": 1
         }
        },
        "bazel": {
-        "median": 0.162148175,
-        "ratio": 12.919445221040807,
+        "median": 0.4049170765,
+        "ratio": 12.921695928926724,
         "work": {
          "reused": 24,
          "ran": 1
@@ -585,45 +585,45 @@ window.BENCHMARKS = {
       "id": "check-cold",
       "label": "Check, cold",
       "sergeant": {
-       "median": 1.3630132855000001,
+       "median": 4.042567495,
        "work": {
         "reused": 0,
         "ran": 50252
        }
       },
       "plain": {
-       "median": 0.2567883045,
-       "ratio": 0.1971299800863945,
+       "median": 1.626797439,
+       "ratio": 0.40153172188112574,
        "work": null
       },
       "rivals": {
        "turbo": {
-        "median": 3.5098581935,
-        "ratio": 2.4892054535829793,
+        "median": 24.0087363305,
+        "ratio": 6.024932043371496,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "nx": {
-        "median": 11.304434555,
-        "ratio": 8.50718771202016,
+        "median": 58.4580713415,
+        "ratio": 14.277091866035521,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "moon": {
-        "median": 7.481198566,
-        "ratio": 5.460345966648764,
+        "median": 32.006103181499995,
+        "ratio": 7.777448281920774,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "bazel": {
-        "median": 7.7920602070000005,
-        "ratio": 5.6103664832266835,
+        "median": 35.5186514035,
+        "ratio": 8.956900149740925,
         "work": {
          "reused": 0,
          "ran": 250
@@ -635,45 +635,45 @@ window.BENCHMARKS = {
       "id": "check-warm",
       "label": "Check, nothing changed",
       "sergeant": {
-       "median": 0.0894160285,
+       "median": 0.2071520025,
        "work": {
         "reused": 50252,
         "ran": 0
        }
       },
       "plain": {
-       "median": 4.055912216,
-       "ratio": 45.12639563469917,
+       "median": 9.2309321125,
+       "ratio": 42.58746081745665,
        "work": null
       },
       "rivals": {
        "turbo": {
-        "median": 0.064743454,
-        "ratio": 0.6682528785171387,
+        "median": 0.2266939605,
+        "ratio": 1.0973160367048789,
         "work": {
          "reused": 250,
          "ran": 0
         }
        },
        "nx": {
-        "median": 0.3556490395,
-        "ratio": 3.687564732802433,
+        "median": 0.8153178839999999,
+        "ratio": 3.935782134626927,
         "work": {
          "reused": 250,
          "ran": 0
         }
        },
        "moon": {
-        "median": 3.344142055,
-        "ratio": 37.34492073571782,
+        "median": 6.981644514,
+        "ratio": 33.86407099376412,
         "work": {
          "reused": 250,
          "ran": 0
         }
        },
        "bazel": {
-        "median": 0.128649161,
-        "ratio": 1.4017488157018403,
+        "median": 0.3216325595,
+        "ratio": 1.536287832765996,
         "work": {
          "reused": 250,
          "ran": 0
@@ -685,45 +685,45 @@ window.BENCHMARKS = {
       "id": "check-hub",
       "label": "Check after editing a shared file",
       "sergeant": {
-       "median": 1.2862236055,
+       "median": 3.1041953710000003,
        "work": {
         "reused": 43096,
         "ran": 7156
        }
       },
       "plain": {
-       "median": 4.3602908455,
-       "ratio": 3.4153124959260324,
+       "median": 10.01682687,
+       "ratio": 3.2506623197202495,
        "work": null
       },
       "rivals": {
        "turbo": {
-        "median": 3.714799996,
-        "ratio": 2.8881482918725547,
+        "median": 24.581789667000002,
+        "ratio": 7.894058212221096,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "nx": {
-        "median": 11.457145197500001,
-        "ratio": 8.9162368560128,
+        "median": 58.977735119,
+        "ratio": 19.22060738294378,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "moon": {
-        "median": 8.0319354895,
-        "ratio": 6.016646445320564,
+        "median": 32.981814365000005,
+        "ratio": 10.646971889350478,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "bazel": {
-        "median": 5.457782155,
-        "ratio": 3.913014782971008,
+        "median": 27.3447997055,
+        "ratio": 8.7685833384594,
         "work": {
          "reused": 0,
          "ran": 250
@@ -735,45 +735,45 @@ window.BENCHMARKS = {
       "id": "check-hub-body",
       "label": "Check after editing inside a function",
       "sergeant": {
-       "median": 0.115747164,
+       "median": 0.240173747,
        "work": {
         "reused": 50247,
         "ran": 5
        }
       },
       "plain": {
-       "median": 3.8611497155,
-       "ratio": 32.946966897694786,
+       "median": 9.373816839500002,
+       "ratio": 37.9461058376339,
        "work": null
       },
       "rivals": {
        "turbo": {
-        "median": 3.4374576489999997,
-        "ratio": 28.003893537761297,
+        "median": 21.969966788,
+        "ratio": 90.50363438858516,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "nx": {
-        "median": 11.2259730065,
-        "ratio": 92.35419667830229,
+        "median": 56.8746927435,
+        "ratio": 238.10515168746392,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "moon": {
-        "median": 7.8568467485,
-        "ratio": 64.35881182276331,
+        "median": 31.0901741,
+        "ratio": 130.45415432467655,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "bazel": {
-        "median": 4.289948691999999,
-        "ratio": 37.06350037218832,
+        "median": 25.5691576115,
+        "ratio": 106.63077316515515,
         "work": {
          "reused": 0,
          "ran": 250
@@ -785,45 +785,45 @@ window.BENCHMARKS = {
       "id": "check-leaf",
       "label": "Check after editing a leaf file",
       "sergeant": {
-       "median": 0.11609133599999999,
+       "median": 0.240561434,
        "work": {
         "reused": 50247,
         "ran": 5
        }
       },
       "plain": {
-       "median": 3.79684939,
-       "ratio": 35.27850612696928,
+       "median": 9.3578449695,
+       "ratio": 39.16357585848619,
        "work": null
       },
       "rivals": {
        "turbo": {
-        "median": 0.123490515,
-        "ratio": 1.065568511791218,
+        "median": 0.41949508199999996,
+        "ratio": 1.7285496389203,
         "work": {
          "reused": 249,
          "ran": 1
         }
        },
        "nx": {
-        "median": 0.515269326,
-        "ratio": 4.39469175741666,
+        "median": 1.101094334,
+        "ratio": 4.592341535559946,
         "work": {
          "reused": 249,
          "ran": 1
         }
        },
        "moon": {
-        "median": 3.8035302609999997,
-        "ratio": 33.4467138075964,
+        "median": 6.9782861665,
+        "ratio": 28.883256655852467,
         "work": {
          "reused": 249,
          "ran": 1
         }
        },
        "bazel": {
-        "median": 0.197669751,
-        "ratio": 1.7953830378418243,
+        "median": 0.5198376595,
+        "ratio": 2.1446652042457712,
         "work": {
          "reused": 249,
          "ran": 1
@@ -835,15 +835,15 @@ window.BENCHMARKS = {
       "id": "check-leaf-daemon",
       "label": "The same, daemon running",
       "sergeant": {
-       "median": 0.0590367435,
+       "median": 0.247195255,
        "work": {
         "reused": 50247,
         "ran": 5
        }
       },
       "plain": {
-       "median": 3.869662614,
-       "ratio": 66.42554165847733,
+       "median": 8.837318731,
+       "ratio": 34.57811059567691,
        "work": null
       },
       "rivals": {
@@ -857,7 +857,7 @@ window.BENCHMARKS = {
       "id": "check-fresh",
       "label": "Check in a fresh checkout, cache shared",
       "sergeant": {
-       "median": 0.1182267135,
+       "median": 0.268642264,
        "work": {
         "reused": 50252,
         "ran": 0
@@ -866,8 +866,8 @@ window.BENCHMARKS = {
       "plain": null,
       "rivals": {
        "turbo": {
-        "median": 0.0857448505,
-        "ratio": 0.7364203867766096,
+        "median": 0.4443580325,
+        "ratio": 1.668833855447418,
         "work": {
          "reused": 250,
          "ran": 0
@@ -876,8 +876,8 @@ window.BENCHMARKS = {
        "nx": null,
        "moon": null,
        "bazel": {
-        "median": 4.820906995,
-        "ratio": 39.86390741494598,
+        "median": 9.295238876500001,
+        "ratio": 34.43838507471098,
         "work": {
          "reused": 250,
          "ran": 0
@@ -889,15 +889,15 @@ window.BENCHMARKS = {
       "id": "test-cold",
       "label": "Test, cold",
       "sergeant": {
-       "median": 0.54433489,
+       "median": 0.8871960305,
        "work": {
         "reused": 0,
         "ran": 2000
        }
       },
       "plain": {
-       "median": 0.746596189,
-       "ratio": 1.474993844475153,
+       "median": 1.5325027814999999,
+       "ratio": 1.726596722547453,
        "work": {
         "reused": 0,
         "ran": 2000
@@ -905,32 +905,32 @@ window.BENCHMARKS = {
       },
       "rivals": {
        "turbo": {
-        "median": 0.7916024615,
-        "ratio": 1.4841832301982212,
+        "median": 4.5255811779999995,
+        "ratio": 5.076278499975736,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "nx": {
-        "median": 8.441667527500002,
-        "ratio": 15.64901907153976,
+        "median": 36.3419641485,
+        "ratio": 41.02192694555708,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "moon": {
-        "median": 5.5964557945,
-        "ratio": 9.65726728622114,
+        "median": 15.551032987,
+        "ratio": 17.708482491534376,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "bazel": {
-        "median": 12.298358774499999,
-        "ratio": 23.627201280906974,
+        "median": 35.516743604,
+        "ratio": 39.91455664456256,
         "work": {
          "reused": 0,
          "ran": 250
@@ -942,15 +942,15 @@ window.BENCHMARKS = {
       "id": "test-warm",
       "label": "Test, nothing changed",
       "sergeant": {
-       "median": 0.0686369765,
+       "median": 0.1488189815,
        "work": {
         "reused": 2000,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.6842654960000001,
-       "ratio": 9.609934343074107,
+       "median": 1.5551957205,
+       "ratio": 10.505334068718488,
        "work": {
         "reused": 0,
         "ran": 2000
@@ -958,32 +958,32 @@ window.BENCHMARKS = {
       },
       "rivals": {
        "turbo": {
-        "median": 0.0810138455,
-        "ratio": 1.0809131658642694,
+        "median": 0.22990577499999998,
+        "ratio": 1.8715782786399342,
         "work": {
          "reused": 250,
          "ran": 0
         }
        },
        "nx": {
-        "median": 0.36335059049999996,
-        "ratio": 4.8074782622246435,
+        "median": 0.835588388,
+        "ratio": 5.657865384910019,
         "work": {
          "reused": 250,
          "ran": 0
         }
        },
        "moon": {
-        "median": 3.6852425705,
-        "ratio": 52.28525318194531,
+        "median": 7.094594947499999,
+        "ratio": 48.69653242235581,
         "work": {
          "reused": 250,
          "ran": 0
         }
        },
        "bazel": {
-        "median": 0.1508287255,
-        "ratio": 2.164443590684618,
+        "median": 0.568593871,
+        "ratio": 4.007235350101731,
         "work": {
          "reused": 250,
          "ran": 0
@@ -995,7 +995,7 @@ window.BENCHMARKS = {
       "id": "test-fresh",
       "label": "Test in a fresh checkout, cache shared",
       "sergeant": {
-       "median": 0.124438246,
+       "median": 0.2227335555,
        "work": {
         "reused": 2000,
         "ran": 0
@@ -1004,8 +1004,8 @@ window.BENCHMARKS = {
       "plain": null,
       "rivals": {
        "turbo": {
-        "median": 0.14985584400000002,
-        "ratio": 1.213195687840389,
+        "median": 0.5459847840000001,
+        "ratio": 2.470935394931317,
         "work": {
          "reused": 250,
          "ran": 0
@@ -1014,8 +1014,8 @@ window.BENCHMARKS = {
        "nx": null,
        "moon": null,
        "bazel": {
-        "median": 11.976425013499998,
-        "ratio": 93.2493986499511,
+        "median": 23.9390699975,
+        "ratio": 107.10989449735634,
         "work": {
          "reused": 250,
          "ran": 0
@@ -1027,15 +1027,15 @@ window.BENCHMARKS = {
       "id": "test-hub",
       "label": "Test after editing a shared file",
       "sergeant": {
-       "median": 0.43416072650000004,
+       "median": 0.578327629,
        "work": {
         "reused": 1315,
         "ran": 685
        }
       },
       "plain": {
-       "median": 0.8266774995,
-       "ratio": 1.9389451639426012,
+       "median": 1.9740410425000001,
+       "ratio": 3.059503081271645,
        "work": {
         "reused": 0,
         "ran": 2000
@@ -1043,32 +1043,32 @@ window.BENCHMARKS = {
       },
       "rivals": {
        "turbo": {
-        "median": 0.8907561774999999,
-        "ratio": 2.2466377529958166,
+        "median": 4.7001022485,
+        "ratio": 8.020518802632955,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "nx": {
-        "median": 9.003618677999999,
-        "ratio": 20.418505622621456,
+        "median": 36.5716880175,
+        "ratio": 63.39811030679082,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "moon": {
-        "median": 6.0973228365,
-        "ratio": 14.754443992951655,
+        "median": 16.5512614545,
+        "ratio": 29.094926272753124,
         "work": {
          "reused": 0,
          "ran": 250
         }
        },
        "bazel": {
-        "median": 6.182454203,
-        "ratio": 12.812041078634783,
+        "median": 16.838607771,
+        "ratio": 28.51035083790248,
         "work": {
          "reused": 0,
          "ran": 250
@@ -1080,15 +1080,15 @@ window.BENCHMARKS = {
       "id": "test-leaf",
       "label": "Test after editing a leaf file",
       "sergeant": {
-       "median": 0.071587703,
+       "median": 0.1186271055,
        "work": {
         "reused": 2000,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.715066797,
-       "ratio": 9.575053086343315,
+       "median": 1.5410399524999998,
+       "ratio": 12.970646656003911,
        "work": {
         "reused": 0,
         "ran": 2000
@@ -1096,32 +1096,32 @@ window.BENCHMARKS = {
       },
       "rivals": {
        "turbo": {
-        "median": 0.11646755,
-        "ratio": 1.4807173533362388,
+        "median": 0.29753426,
+        "ratio": 2.5135766220150133,
         "work": {
          "reused": 249,
          "ran": 1
         }
        },
        "nx": {
-        "median": 0.465587072,
-        "ratio": 6.6555330583840036,
+        "median": 1.0340829230000002,
+        "ratio": 8.509364376948383,
         "work": {
          "reused": 249,
          "ran": 1
         }
        },
        "moon": {
-        "median": 4.594552168,
-        "ratio": 60.13639448845514,
+        "median": 7.083933076,
+        "ratio": 59.68350421082813,
         "work": {
          "reused": 249,
          "ran": 1
         }
        },
        "bazel": {
-        "median": 0.2622471185,
-        "ratio": 2.8947444620914102,
+        "median": 0.6808534305,
+        "ratio": 5.477617501813832,
         "work": {
          "reused": 249,
          "ran": 1
@@ -1134,14 +1134,19 @@ window.BENCHMARKS = {
   ]
  },
  "linuxDirect": {
-  "date": "2026-11-30",
-  "commit": "2c5dbc1",
-  "machine": "Apple Silicon, 4 vCPUs, Linux VM in OrbStack",
-  "cores": 4,
+  "date": "2026-12-01",
+  "commit": "553e7ff",
+  "machine": "Intel(R) Xeon(R) 6975P-C, 2 CPUs, Linux",
+  "cores": 2,
   "checker": "tsrs 7.1.0-beta.tsrs1",
   "bun": "1.4.4",
   "rounds": 6,
-  "versions": {},
+  "versions": {
+   "bazel": "9.3.2",
+   "moon": "2.6.5",
+   "nx": "24.0.6",
+   "turbo": "2.11.11"
+  },
   "sizes": [
    {
     "files": 1005,
@@ -1152,125 +1157,265 @@ window.BENCHMARKS = {
       "id": "check-cold",
       "label": "Check, cold",
       "sergeant": {
-       "median": 0.1544506575,
+       "median": 0.3816010145,
        "work": {
         "reused": 0,
         "ran": 5027
        }
       },
       "plain": {
-       "median": 0.054578274999999996,
-       "ratio": 0.3615465393936992,
+       "median": 0.2281822585,
+       "ratio": 0.5813336358094752,
        "work": null
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 2.236350584,
+        "ratio": 5.797221701331503,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "nx": {
+        "median": 6.0073555805000005,
+        "ratio": 15.699307551450016,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "moon": {
+        "median": 2.85970339,
+        "ratio": 7.363558215762371,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "bazel": {
+        "median": 7.2203164905,
+        "ratio": 19.016529593287764,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       }
       }
      },
      {
       "id": "check-warm",
       "label": "Check, nothing changed",
       "sergeant": {
-       "median": 0.021134404500000002,
+       "median": 0.047936999,
        "work": {
         "reused": 5027,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.0603972275,
-       "ratio": 2.8685503129680114,
+       "median": 0.2622870815,
+       "ratio": 5.475772528649378,
        "work": null
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 0.073908704,
+        "ratio": 1.5422736144343023,
+        "work": {
+         "reused": 25,
+         "ran": 0
+        }
+       },
+       "nx": {
+        "median": 0.5514797204999999,
+        "ratio": 11.760180265559546,
+        "work": {
+         "reused": 25,
+         "ran": 0
+        }
+       },
+       "moon": {
+        "median": 0.451770933,
+        "ratio": 9.420933683286956,
+        "work": {
+         "reused": 25,
+         "ran": 0
+        }
+       },
+       "bazel": {
+        "median": 0.2410301855,
+        "ratio": 4.905930219946068,
+        "work": {
+         "reused": 25,
+         "ran": 0
+        }
+       }
       }
      },
      {
       "id": "check-hub",
       "label": "Check after editing a shared file",
       "sergeant": {
-       "median": 0.0951997165,
+       "median": 0.298599828,
        "work": {
         "reused": 4336,
         "ran": 691
        }
       },
       "plain": {
-       "median": 0.07825702200000001,
-       "ratio": 0.8106612934142159,
+       "median": 0.3408634825,
+       "ratio": 1.1424262690332017,
        "work": null
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 2.345006136,
+        "ratio": 7.831716635725914,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "nx": {
+        "median": 5.979294047,
+        "ratio": 20.00532520941195,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "moon": {
+        "median": 2.8092860825,
+        "ratio": 9.271534029173289,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "bazel": {
+        "median": 2.8265569035,
+        "ratio": 9.479278892261268,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       }
       }
      },
      {
       "id": "check-hub-body",
       "label": "Check after editing inside a function",
       "sergeant": {
-       "median": 0.027012753,
+       "median": 0.060662154499999996,
        "work": {
         "reused": 5022,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.069303771,
-       "ratio": 2.5445586708248635,
+       "median": 0.2802837815,
+       "ratio": 4.681100945314984,
        "work": null
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 2.147017254,
+        "ratio": 34.10274121446481,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "nx": {
+        "median": 5.8145874305,
+        "ratio": 94.74181528266726,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "moon": {
+        "median": 2.616527601,
+        "ratio": 42.637787258357676,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "bazel": {
+        "median": 2.5937524295,
+        "ratio": 42.90654631294346,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       }
       }
      },
      {
       "id": "check-leaf",
       "label": "Check after editing a leaf file",
       "sergeant": {
-       "median": 0.0325064365,
+       "median": 0.0820516925,
        "work": {
         "reused": 5022,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.0591277335,
-       "ratio": 1.8574544599430096,
+       "median": 0.26917064150000003,
+       "ratio": 3.272199126208735,
        "work": null
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 0.2322497705,
+        "ratio": 2.830849143335055,
+        "work": {
+         "reused": 24,
+         "ran": 1
+        }
+       },
+       "nx": {
+        "median": 0.8597485985,
+        "ratio": 10.538481011057902,
+        "work": {
+         "reused": 24,
+         "ran": 1
+        }
+       },
+       "moon": {
+        "median": 0.5518815675,
+        "ratio": 6.799487566173941,
+        "work": {
+         "reused": 24,
+         "ran": 1
+        }
+       },
+       "bazel": {
+        "median": 0.366894517,
+        "ratio": 4.55366105351559,
+        "work": {
+         "reused": 24,
+         "ran": 1
+        }
+       }
       }
      },
      {
       "id": "check-leaf-daemon",
       "label": "The same, daemon running",
       "sergeant": {
-       "median": 0.013790126,
+       "median": 0.0822273025,
        "work": {
         "reused": 5022,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.056298746499999996,
-       "ratio": 3.9979820626382767,
+       "median": 0.2697900635,
+       "ratio": 3.2777142481445543,
        "work": null
       },
       "rivals": {
@@ -1284,7 +1429,7 @@ window.BENCHMARKS = {
       "id": "check-fresh",
       "label": "Check in a fresh checkout, cache shared",
       "sergeant": {
-       "median": 0.023131666,
+       "median": 0.059138455,
        "work": {
         "reused": 5027,
         "ran": 0
@@ -1292,67 +1437,137 @@ window.BENCHMARKS = {
       },
       "plain": null,
       "rivals": {
-       "turbo": null,
+       "turbo": {
+        "median": 0.080479628,
+        "ratio": 1.367689064024893,
+        "work": {
+         "reused": 25,
+         "ran": 0
+        }
+       },
        "nx": null,
        "moon": null,
-       "bazel": null
+       "bazel": {
+        "median": 5.314615634000001,
+        "ratio": 89.84290690783476,
+        "work": {
+         "reused": 25,
+         "ran": 0
+        }
+       }
       }
      },
      {
       "id": "test-cold",
       "label": "Test, cold",
       "sergeant": {
-       "median": 0.1693125075,
+       "median": 0.23764014849999998,
        "work": {
         "reused": 0,
         "ran": 200
        }
       },
       "plain": {
-       "median": 0.06486641600000001,
-       "ratio": 0.38327765633369715,
+       "median": 0.1719533265,
+       "ratio": 0.7234613345684058,
        "work": {
         "reused": 0,
         "ran": 200
        }
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 0.47806240450000004,
+        "ratio": 2.048402800564215,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "nx": {
+        "median": 3.9453258064999996,
+        "ratio": 16.26507749135941,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "moon": {
+        "median": 1.1554976815,
+        "ratio": 4.66826992952361,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "bazel": {
+        "median": 8.6938486385,
+        "ratio": 35.820858384244914,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       }
       }
      },
      {
       "id": "test-warm",
       "label": "Test, nothing changed",
       "sergeant": {
-       "median": 0.0098213305,
+       "median": 0.029679148,
        "work": {
         "reused": 200,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.06404166950000001,
-       "ratio": 6.533924666199618,
+       "median": 0.16751579,
+       "ratio": 5.7189889977882284,
        "work": {
         "reused": 0,
         "ran": 200
        }
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 0.0724973625,
+        "ratio": 2.4241924543549365,
+        "work": {
+         "reused": 25,
+         "ran": 0
+        }
+       },
+       "nx": {
+        "median": 0.53834768,
+        "ratio": 18.720516691364907,
+        "work": {
+         "reused": 25,
+         "ran": 0
+        }
+       },
+       "moon": {
+        "median": 0.4500371445,
+        "ratio": 15.171928844362984,
+        "work": {
+         "reused": 25,
+         "ran": 0
+        }
+       },
+       "bazel": {
+        "median": 0.303649324,
+        "ratio": 9.935392689002397,
+        "work": {
+         "reused": 25,
+         "ran": 0
+        }
+       }
       }
      },
      {
       "id": "test-fresh",
       "label": "Test in a fresh checkout, cache shared",
       "sergeant": {
-       "median": 0.0130956075,
+       "median": 0.048912974,
        "work": {
         "reused": 200,
         "ran": 0
@@ -1360,60 +1575,130 @@ window.BENCHMARKS = {
       },
       "plain": null,
       "rivals": {
-       "turbo": null,
+       "turbo": {
+        "median": 0.0788618435,
+        "ratio": 1.5967246737246084,
+        "work": {
+         "reused": 25,
+         "ran": 0
+        }
+       },
        "nx": null,
        "moon": null,
-       "bazel": null
+       "bazel": {
+        "median": 8.410708051499999,
+        "ratio": 172.30507934009063,
+        "work": {
+         "reused": 25,
+         "ran": 0
+        }
+       }
       }
      },
      {
       "id": "test-hub",
       "label": "Test after editing a shared file",
       "sergeant": {
-       "median": 0.11172064200000001,
+       "median": 0.140819704,
        "work": {
         "reused": 142,
         "ran": 58
        }
       },
       "plain": {
-       "median": 0.0621164285,
-       "ratio": 0.5457900771954889,
+       "median": 0.1659884745,
+       "ratio": 1.1843009770756996,
        "work": {
         "reused": 0,
         "ran": 200
        }
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 0.47395667900000005,
+        "ratio": 3.37208182622037,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "nx": {
+        "median": 4.0018121230000006,
+        "ratio": 28.309104754375486,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "moon": {
+        "median": 1.0602197465,
+        "ratio": 7.510456938167852,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       },
+       "bazel": {
+        "median": 1.733005339,
+        "ratio": 12.04873375024171,
+        "work": {
+         "reused": 0,
+         "ran": 25
+        }
+       }
       }
      },
      {
       "id": "test-leaf",
       "label": "Test after editing a leaf file",
       "sergeant": {
-       "median": 0.0100236635,
+       "median": 0.0300662015,
        "work": {
         "reused": 200,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.06294255,
-       "ratio": 6.103971407237812,
+       "median": 0.167181361,
+       "ratio": 5.489452593311129,
        "work": {
         "reused": 0,
         "ran": 200
        }
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 0.1086890455,
+        "ratio": 3.5755728773063677,
+        "work": {
+         "reused": 24,
+         "ran": 1
+        }
+       },
+       "nx": {
+        "median": 0.7257478470000001,
+        "ratio": 24.38604787216896,
+        "work": {
+         "reused": 24,
+         "ran": 1
+        }
+       },
+       "moon": {
+        "median": 0.4528243125,
+        "ratio": 15.142155179621069,
+        "work": {
+         "reused": 24,
+         "ran": 1
+        }
+       },
+       "bazel": {
+        "median": 0.4049170765,
+        "ratio": 12.921695928926724,
+        "work": {
+         "reused": 24,
+         "ran": 1
+        }
+       }
       }
      }
     ]
@@ -1427,125 +1712,265 @@ window.BENCHMARKS = {
       "id": "check-cold",
       "label": "Check, cold",
       "sergeant": {
-       "median": 1.1444349040000001,
+       "median": 4.042567495,
        "work": {
         "reused": 0,
         "ran": 50252
        }
       },
       "plain": {
-       "median": 0.24173141050000002,
-       "ratio": 0.23151544024691095,
+       "median": 1.626797439,
+       "ratio": 0.40153172188112574,
        "work": null
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 24.0087363305,
+        "ratio": 6.024932043371496,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "nx": {
+        "median": 58.4580713415,
+        "ratio": 14.277091866035521,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "moon": {
+        "median": 32.006103181499995,
+        "ratio": 7.777448281920774,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "bazel": {
+        "median": 35.5186514035,
+        "ratio": 8.956900149740925,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       }
       }
      },
      {
       "id": "check-warm",
       "label": "Check, nothing changed",
       "sergeant": {
-       "median": 0.10143802199999999,
+       "median": 0.2071520025,
        "work": {
         "reused": 50252,
         "ran": 0
        }
       },
       "plain": {
-       "median": 4.3678284985,
-       "ratio": 42.51383019064076,
+       "median": 9.2309321125,
+       "ratio": 42.58746081745665,
        "work": null
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 0.2266939605,
+        "ratio": 1.0973160367048789,
+        "work": {
+         "reused": 250,
+         "ran": 0
+        }
+       },
+       "nx": {
+        "median": 0.8153178839999999,
+        "ratio": 3.935782134626927,
+        "work": {
+         "reused": 250,
+         "ran": 0
+        }
+       },
+       "moon": {
+        "median": 6.981644514,
+        "ratio": 33.86407099376412,
+        "work": {
+         "reused": 250,
+         "ran": 0
+        }
+       },
+       "bazel": {
+        "median": 0.3216325595,
+        "ratio": 1.536287832765996,
+        "work": {
+         "reused": 250,
+         "ran": 0
+        }
+       }
       }
      },
      {
       "id": "check-hub",
       "label": "Check after editing a shared file",
       "sergeant": {
-       "median": 0.990763426,
+       "median": 3.1041953710000003,
        "work": {
         "reused": 43096,
         "ran": 7156
        }
       },
       "plain": {
-       "median": 4.403651959499999,
-       "ratio": 4.412278069494412,
+       "median": 10.01682687,
+       "ratio": 3.2506623197202495,
        "work": null
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 24.581789667000002,
+        "ratio": 7.894058212221096,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "nx": {
+        "median": 58.977735119,
+        "ratio": 19.22060738294378,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "moon": {
+        "median": 32.981814365000005,
+        "ratio": 10.646971889350478,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "bazel": {
+        "median": 27.3447997055,
+        "ratio": 8.7685833384594,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       }
       }
      },
      {
       "id": "check-hub-body",
       "label": "Check after editing inside a function",
       "sergeant": {
-       "median": 0.12454414150000001,
+       "median": 0.240173747,
        "work": {
         "reused": 50247,
         "ran": 5
        }
       },
       "plain": {
-       "median": 4.2428763545,
-       "ratio": 34.171493868082074,
+       "median": 9.373816839500002,
+       "ratio": 37.9461058376339,
        "work": null
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 21.969966788,
+        "ratio": 90.50363438858516,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "nx": {
+        "median": 56.8746927435,
+        "ratio": 238.10515168746392,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "moon": {
+        "median": 31.0901741,
+        "ratio": 130.45415432467655,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "bazel": {
+        "median": 25.5691576115,
+        "ratio": 106.63077316515515,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       }
       }
      },
      {
       "id": "check-leaf",
       "label": "Check after editing a leaf file",
       "sergeant": {
-       "median": 0.1143792495,
+       "median": 0.240561434,
        "work": {
         "reused": 50247,
         "ran": 5
        }
       },
       "plain": {
-       "median": 4.06870621,
-       "ratio": 36.95977436564716,
+       "median": 9.3578449695,
+       "ratio": 39.16357585848619,
        "work": null
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 0.41949508199999996,
+        "ratio": 1.7285496389203,
+        "work": {
+         "reused": 249,
+         "ran": 1
+        }
+       },
+       "nx": {
+        "median": 1.101094334,
+        "ratio": 4.592341535559946,
+        "work": {
+         "reused": 249,
+         "ran": 1
+        }
+       },
+       "moon": {
+        "median": 6.9782861665,
+        "ratio": 28.883256655852467,
+        "work": {
+         "reused": 249,
+         "ran": 1
+        }
+       },
+       "bazel": {
+        "median": 0.5198376595,
+        "ratio": 2.1446652042457712,
+        "work": {
+         "reused": 249,
+         "ran": 1
+        }
+       }
       }
      },
      {
       "id": "check-leaf-daemon",
       "label": "The same, daemon running",
       "sergeant": {
-       "median": 0.060130913999999994,
+       "median": 0.247195255,
        "work": {
         "reused": 50247,
         "ran": 5
        }
       },
       "plain": {
-       "median": 3.8608630935,
-       "ratio": 63.01596870505845,
+       "median": 8.837318731,
+       "ratio": 34.57811059567691,
        "work": null
       },
       "rivals": {
@@ -1559,7 +1984,7 @@ window.BENCHMARKS = {
       "id": "check-fresh",
       "label": "Check in a fresh checkout, cache shared",
       "sergeant": {
-       "median": 0.11223023900000001,
+       "median": 0.268642264,
        "work": {
         "reused": 50252,
         "ran": 0
@@ -1567,67 +1992,137 @@ window.BENCHMARKS = {
       },
       "plain": null,
       "rivals": {
-       "turbo": null,
+       "turbo": {
+        "median": 0.4443580325,
+        "ratio": 1.668833855447418,
+        "work": {
+         "reused": 250,
+         "ran": 0
+        }
+       },
        "nx": null,
        "moon": null,
-       "bazel": null
+       "bazel": {
+        "median": 9.295238876500001,
+        "ratio": 34.43838507471098,
+        "work": {
+         "reused": 250,
+         "ran": 0
+        }
+       }
       }
      },
      {
       "id": "test-cold",
       "label": "Test, cold",
       "sergeant": {
-       "median": 0.3281401105,
+       "median": 0.8871960305,
        "work": {
         "reused": 0,
         "ran": 2000
        }
       },
       "plain": {
-       "median": 0.71597472,
-       "ratio": 2.191827082670333,
+       "median": 1.5325027814999999,
+       "ratio": 1.726596722547453,
        "work": {
         "reused": 0,
         "ran": 2000
        }
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 4.5255811779999995,
+        "ratio": 5.076278499975736,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "nx": {
+        "median": 36.3419641485,
+        "ratio": 41.02192694555708,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "moon": {
+        "median": 15.551032987,
+        "ratio": 17.708482491534376,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "bazel": {
+        "median": 35.516743604,
+        "ratio": 39.91455664456256,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       }
       }
      },
      {
       "id": "test-warm",
       "label": "Test, nothing changed",
       "sergeant": {
-       "median": 0.052696051499999993,
+       "median": 0.1488189815,
        "work": {
         "reused": 2000,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.6586681475,
-       "ratio": 13.095803840352524,
+       "median": 1.5551957205,
+       "ratio": 10.505334068718488,
        "work": {
         "reused": 0,
         "ran": 2000
        }
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 0.22990577499999998,
+        "ratio": 1.8715782786399342,
+        "work": {
+         "reused": 250,
+         "ran": 0
+        }
+       },
+       "nx": {
+        "median": 0.835588388,
+        "ratio": 5.657865384910019,
+        "work": {
+         "reused": 250,
+         "ran": 0
+        }
+       },
+       "moon": {
+        "median": 7.094594947499999,
+        "ratio": 48.69653242235581,
+        "work": {
+         "reused": 250,
+         "ran": 0
+        }
+       },
+       "bazel": {
+        "median": 0.568593871,
+        "ratio": 4.007235350101731,
+        "work": {
+         "reused": 250,
+         "ran": 0
+        }
+       }
       }
      },
      {
       "id": "test-fresh",
       "label": "Test in a fresh checkout, cache shared",
       "sergeant": {
-       "median": 0.072601691,
+       "median": 0.2227335555,
        "work": {
         "reused": 2000,
         "ran": 0
@@ -1635,60 +2130,130 @@ window.BENCHMARKS = {
       },
       "plain": null,
       "rivals": {
-       "turbo": null,
+       "turbo": {
+        "median": 0.5459847840000001,
+        "ratio": 2.470935394931317,
+        "work": {
+         "reused": 250,
+         "ran": 0
+        }
+       },
        "nx": null,
        "moon": null,
-       "bazel": null
+       "bazel": {
+        "median": 23.9390699975,
+        "ratio": 107.10989449735634,
+        "work": {
+         "reused": 250,
+         "ran": 0
+        }
+       }
       }
      },
      {
       "id": "test-hub",
       "label": "Test after editing a shared file",
       "sergeant": {
-       "median": 0.264547129,
+       "median": 0.578327629,
        "work": {
         "reused": 1315,
         "ran": 685
        }
       },
       "plain": {
-       "median": 0.6667217155,
-       "ratio": 2.489311868010968,
+       "median": 1.9740410425000001,
+       "ratio": 3.059503081271645,
        "work": {
         "reused": 0,
         "ran": 2000
        }
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 4.7001022485,
+        "ratio": 8.020518802632955,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "nx": {
+        "median": 36.5716880175,
+        "ratio": 63.39811030679082,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "moon": {
+        "median": 16.5512614545,
+        "ratio": 29.094926272753124,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       },
+       "bazel": {
+        "median": 16.838607771,
+        "ratio": 28.51035083790248,
+        "work": {
+         "reused": 0,
+         "ran": 250
+        }
+       }
       }
      },
      {
       "id": "test-leaf",
       "label": "Test after editing a leaf file",
       "sergeant": {
-       "median": 0.05290928,
+       "median": 0.1186271055,
        "work": {
         "reused": 2000,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.7177972745,
-       "ratio": 13.560348182499295,
+       "median": 1.5410399524999998,
+       "ratio": 12.970646656003911,
        "work": {
         "reused": 0,
         "ran": 2000
        }
       },
       "rivals": {
-       "turbo": null,
-       "nx": null,
-       "moon": null,
-       "bazel": null
+       "turbo": {
+        "median": 0.29753426,
+        "ratio": 2.5135766220150133,
+        "work": {
+         "reused": 249,
+         "ran": 1
+        }
+       },
+       "nx": {
+        "median": 1.0340829230000002,
+        "ratio": 8.509364376948383,
+        "work": {
+         "reused": 249,
+         "ran": 1
+        }
+       },
+       "moon": {
+        "median": 7.083933076,
+        "ratio": 59.68350421082813,
+        "work": {
+         "reused": 249,
+         "ran": 1
+        }
+       },
+       "bazel": {
+        "median": 0.6808534305,
+        "ratio": 5.477617501813832,
+        "work": {
+         "reused": 249,
+         "ran": 1
+        }
+       }
       }
      }
     ]
