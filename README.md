@@ -20,12 +20,12 @@ package in your monorepo, and only redoes the work that an edit actually affects
   <img alt="Sergeant, Turborepo, Nx, Moon and Bazel after editing inside a shared function in a 10,050-file TypeScript repo" src="assets/bench-headline.png">
 </picture>
 
-<sub>Measured on 4 Linux vCPUs with each tool’s cache warm. Sergeant is not faster everywhere: see
+<sub>Sergeant v0.18.2, measured on 4 Linux vCPUs with each tool’s cache warm. Sergeant is not faster everywhere: see
 [Benchmarks](#benchmarks) for every situation, including the ones it loses.</sub>
 
 **Contents:** [What a build system does](#what-a-build-system-does) ·
 [Quick start](#quick-start) · [A monorepo at a glance](#a-monorepo-at-a-glance) ·
-[How it compares](#how-it-compares) · [Benchmarks](#benchmarks) ·
+[Existing repos](#bringing-in-an-existing-repo) · [How it compares](#how-it-compares) · [Benchmarks](#benchmarks) ·
 [Languages and plugins](#languages-and-plugins) · [CI](#ci)
 
 ## What a build system does
@@ -108,107 +108,12 @@ windows-x64 = { url = "https://github.com/Braden1996/sergeant-releases/releases/
 
 ### Your first run
 
-Start a new workspace with two libraries, where `orders` imports `shared`. In an existing
-repo, run `sgt init` instead: it writes `sergeant.jsonc` from the workspaces you already have.
+Start a new Bun workspace called `shop` with two libraries, where `orders` imports `shared`.
+In an existing repo, run `sgt init` instead: it writes `sergeant.jsonc` from the workspaces you
+already have.
 
-```console
-$ sgt new library shared
-ok: made libraries/shared, code other units import
-$ sgt new library orders
-ok: made libraries/orders, code other units import
-$ sgt add shared --to orders
-ok: added @demo/shared workspace:* to libraries/orders
-```
-
-`sgt check` runs every static check, and `sgt test` runs every test file:
-
-```console
-$ sgt check
-ok: fmt, lint, decl, types and boundaries on 19 files
-$ sgt test
-ok: test on 3 files, 3 run and 0 already passed
-```
-
-Run it again and nothing has changed, so every result is replayed:
-
-```console
-$ sgt test
-ok: test on 3 files, 0 run and 3 already passed
-```
-
-Now edit `libraries/orders/src/orders.ts`. Only the one test that imports it runs:
-
-```console
-$ sgt test
-ok: test on 3 files, 1 run and 2 already passed
-```
-
-When you want to know why something did or didn't rerun, `sgt explain` lists everything a
-result's key is made from. Add `--since main` to see which of those inputs changed:
-
-```console
-$ sgt explain test libraries/orders/src/orders.test.ts
-test libraries/orders/src/orders.test.ts
-key     a9bd26eda079
-result  kept, with 0 problem(s), from a run of 96 ms
-made from
-  …
-  runner            bun 1.4.4                            the program that runs it, by its version
-  …
-  path              libraries/orders/src/orders.test.ts
-  reach             70145d291977                         the declarations it can run, in the files listed below
-  …
-  packages          750601827c4a                         the installed packages those files import, as the lockfile has them
-  …
-files
-  libraries/orders/src/orders.test.ts  a49dc0b92b44
-  libraries/orders/src/orders.ts       c8e174d588dd
-  libraries/shared/src/shared.ts       9802d560ff6f
-```
-
-Checks catch structural mistakes too. If `runtimes/api` declares `@demo/shared` but never
-imports it, `sgt check` fails and names the fix:
-
-```console
-$ sgt check
-runtimes/api/package.json:9:5 boundaries/unused declares `@demo/shared`, which no file in `runtimes/api` imports. Run `sgt remove @demo/shared --from runtimes/api`
-1 problem in 1 file
-```
-
-Other commands you'll use early on: `sgt build`, `sgt fmt` and `sgt fix` to apply fixes,
-`sgt graph units` to see what Sergeant found, and `sgt doctor` to find missing tools and
-mismatched dependencies (`sgt doctor --fix` repairs what it can).
-
-## A monorepo at a glance
-
-This is what the quick start above leaves behind, plus a Bun service. Sergeant calls each
-package a **unit**: a **library** is code other units import, and a **runtime** is
-something that runs, like a server or a web app.
-
-```text
-.
-├── sergeant.jsonc          where the units are, which plugins run
-├── pnpm-workspace.yaml     package manager workspace, kept in step by `sgt install`
-├── pnpm-lock.yaml
-├── mise.toml               tool versions (optional)
-├── libraries/
-│   ├── shared/
-│   │   ├── package.json    name, dependencies, exports
-│   │   ├── tsconfig.json
-│   │   └── src/
-│   │       ├── shared.ts
-│   │       └── shared.test.ts
-│   └── orders/
-│       ├── package.json    depends on "@demo/shared": "workspace:*"
-│       └── src/…
-└── runtimes/
-    └── api/
-        ├── package.json
-        ├── sergeant.jsonc  optional: kind, extra inputs, tasks for this unit
-        └── src/main.ts
-```
-
-The root `sergeant.jsonc` says where units live. Every folder a glob matches is a unit:
+Create `shop/sergeant.jsonc` (this is the whole file; [A monorepo at a glance](#a-monorepo-at-a-glance)
+explains it):
 
 ```jsonc
 {
@@ -217,9 +122,126 @@ The root `sergeant.jsonc` says where units live. Every folder a glob matches is 
   "workspace": {
     "libraries": ["libraries/*"],
     "runtimes": ["runtimes/*"],
+    "manager": "bun",
   },
 }
 ```
+
+Then, inside `shop/`, make the two libraries, give them Bun's types, and let `orders` depend on
+`shared`:
+
+```console
+$ sgt new library shared
+ok: made libraries/shared, code other units import
+$ sgt new library orders
+ok: made libraries/orders, code other units import
+$ sgt add @types/bun --dev --to shared
+ok: added @types/bun ^1.4.5 to libraries/shared
+$ sgt add @types/bun --dev --to orders
+ok: added @types/bun ^1.4.5 to libraries/orders
+$ sgt add shared --to orders
+ok: added @shop/shared workspace:* to libraries/orders
+```
+
+Write a function in `libraries/orders/src/orders.ts` that imports `greet` from
+`@shop/shared/shared.ts`, and a test beside it.
+
+`sgt check` runs every static check, and `sgt test` runs every test file:
+
+```console
+$ sgt check
+ok: fmt, lint, decl, types and boundaries on 14 files
+$ sgt test
+ok: test on 2 files, 2 run and 0 already passed
+```
+
+Run it again and nothing has changed, so every result is replayed:
+
+```console
+$ sgt test
+ok: test on 2 files, 0 run and 2 already passed
+```
+
+Now edit `libraries/orders/src/orders.ts`. Only the one test that imports it runs:
+
+```console
+$ sgt test
+ok: test on 2 files, 1 run and 1 already passed
+```
+
+When you want to know why something did or didn't rerun, `sgt explain` lists everything a
+result's key is made from. Add `--since main` to see which of those inputs changed:
+
+```console
+$ sgt explain test libraries/orders/src/orders.test.ts
+test libraries/orders/src/orders.test.ts
+key     c2a1cbfca4ec
+result  kept, with 0 problem(s), from a run of 76 ms
+made from
+  …
+  runner            bun 1.4.4                            the program that runs it, by its version
+  …
+  path              libraries/orders/src/orders.test.ts
+  reach             713304911c14                         the declarations it can run, in the files listed below
+  …
+  packages          750601827c4a                         the installed packages those files import, as the lockfile has them
+  …
+files
+  libraries/orders/src/orders.test.ts  319e32b3dd61
+  libraries/orders/src/orders.ts       d36247adc3f8
+  libraries/shared/src/shared.ts       024e0f7876dc
+```
+
+Checks catch structural mistakes too. Add a service with `sgt new service api`, and
+make it depend on `shared` without importing it. `sgt check` fails and names the fix:
+
+```console
+$ sgt check
+runtimes/api/package.json:9:5 boundaries/unused declares `@shop/shared`, which no file in `runtimes/api` imports. Run `sgt remove @shop/shared --from runtimes/api`
+  rerun: sgt boundaries runtimes/api/package.json
+```
+
+Other commands you'll use early on: `sgt build`, `sgt fmt` and `sgt fix` to apply fixes,
+`sgt graph units` to see what Sergeant found, and `sgt doctor` to find missing tools and
+mismatched dependencies (`sgt doctor --fix` repairs what it can).
+
+## A monorepo at a glance
+
+This is what the quick start above leaves behind, with the `api` service. Sergeant calls each
+package a **unit**: a **library** is code other units import, and a **runtime** is
+something that runs, like a server or a web app.
+
+```text
+.
+├── sergeant.jsonc          where the units are, which plugins run
+├── package.json            Bun workspaces and a version catalog, kept in step by `sgt add`
+├── bun.lock
+├── .gitignore              node_modules/ and .sergeant/
+├── libraries/
+│   ├── shared/
+│   │   ├── package.json    name, dependencies, exports
+│   │   ├── tsconfig.json
+│   │   └── src/
+│   │       ├── shared.ts
+│   │       └── shared.test.ts
+│   └── orders/
+│       ├── package.json    depends on "@shop/shared": "workspace:*"
+│       └── src/…
+└── runtimes/
+    └── api/
+        ├── package.json
+        ├── sergeant.jsonc  optional: kind, visibility, tags, tasks for this unit
+        └── src/
+            ├── main.ts
+            └── handle.ts
+```
+
+The root `sergeant.jsonc` from the quick start says where units live, under `workspace`. Every
+folder a glob matches is a unit: `libraries` for code other units import, `runtimes` for things
+that run, and `packages` for units Sergeant should classify itself. `manager` names the
+package manager (Bun here; pnpm, npm and Yarn also work). This `workspace` form is what
+`sgt init` and `sgt new` write. Older configs with top-level `packages` and `manager` keys still
+load.
 
 A unit needs no Sergeant config of its own. Its `package.json` (or `Cargo.toml`, or
 `woof.toml`) is enough. Add a `sergeant.jsonc` beside it only to say something Sergeant can't
@@ -233,6 +255,115 @@ Commit your source, manifests and lockfiles. `.sergeant/` is rebuilt by Sergeant
 to `.gitignore`. The [language playbooks](docs/languages.md) give the full set of root files
 for TypeScript with Bun, Luau, Rust, Astro, and mixed workspaces.
 
+## Bringing in an existing repo
+
+Run `sgt init` at the root. It writes `sergeant.jsonc` from the workspaces your package manager
+already knows, and `sgt graph units` shows what it found. Then run `sgt doctor`, which lists
+missing tools and dependency mismatches (`sgt doctor --fix` repairs what it can), and
+`sgt check`. Three things decide how much work Sergeant can save you and how much the move
+costs.
+
+### Explicit types decide what an edit reruns
+
+When you edit a file, Sergeant reruns that file's checks. Whether it also reruns every file
+that imports it depends on whether the file's **exported types** changed. Each file's type
+checks are cached twice: once under the exact bytes of everything it imports, and once under
+just the declarations those imports export (what `tsc --declaration` would write for them).
+If every export states its type, an edit inside a function body changes no declaration, so
+only the edited file is rechecked. That is the 4-of-40,201 result in the chart at the top.
+
+If an export's type is inferred from its code, the declaration *is* that code, and editing the
+body reruns everything downstream. So Sergeant's TypeScript presets turn on
+[`isolatedDeclarations`](https://www.typescriptlang.org/tsconfig/#isolatedDeclarations), which
+makes the compiler insist on explicit types for exports, and `sgt check` reports each missing
+one:
+
+```console
+libraries/shared/src/shared.ts:2:14 decl/TS9010 Variable must have an explicit type annotation.
+  rerun: sgt decl libraries/shared/src/shared.ts
+```
+
+In an existing codebase this is usually the biggest one-off cost: a pass that adds return and
+variable types to exported functions and constants. Repos with their own `tsconfig.json` (one
+that doesn't extend `@sgt-build/tsconfig/*`) keep their settings. Their body edits then rerun
+downstream checks wherever an export's type is inferred.
+
+### Vitest suites
+
+Tests run on Bun by default, because Bun starts faster. Vitest is supported in two ways:
+
+- **Keep your Vitest setup for a whole unit.** A unit with a `vitest.config.ts` at its root
+  has every `*.test.ts` run by Vitest on Node, with that config's `environment`, `setupFiles`,
+  plugins and aliases. Sergeant still picks which files run and where the report goes, and
+  turns coverage off. The config and every setup file it names are inputs of every test in the
+  unit, so editing them reruns the unit's tests and nothing else.
+- **Move test by test.** Leave a test on Bun, or rename it to `*.node.test.ts` to run it with
+  Vitest on Node. Use Vitest for tests that need it: `vi.mock` hoisted above imports,
+  `expectTypeOf`, Node-only modules, or a DOM. For a DOM, add
+  `// @vitest-environment happy-dom` (or `jsdom`) to the test file, and set
+  `{ "platform": "browser" }` in the unit's `sergeant.jsonc` so the code is typed against the
+  DOM.
+
+**Reuse is per test file.** A Vitest file's pass is stored under the files it imports, so an
+edit reruns only the test files that can reach it. Bun tests can go finer: when the code they
+load sticks to plain declarations, they are kept per declaration, and an edit to a function a
+test never calls doesn't rerun it. All of a unit's Vitest tests share one Vitest process, which
+keeps each file isolated from the others. You need Vitest 3.1 or newer, installed in the unit.
+
+**`vi.mock` and the lint preset.** Sergeant runs `vi.mock` tests as they are. The `base` preset
+in `@sgt-build/oxlint-config`, which the [playbooks](docs/languages.md) use, includes
+`anti-slop/no-module-mocking`. That rule reports `vi.mock`, `vi.doMock`, `jest.mock` and Bun's
+`mock.module` as errors and suggests passing dependencies in instead. In a suite that leans on
+module mocks, turn it off, for tests only or everywhere, in `oxlint.config.ts`:
+
+```ts
+import { base, compose } from "@sgt-build/oxlint-config";
+import { defineConfig } from "oxlint";
+
+export default defineConfig(
+  compose(base, {
+    overrides: [{ files: ["**/*.test.ts", "**/*.test.tsx"], rules: { "anti-slop/no-module-mocking": "off" } }],
+  }),
+);
+```
+
+### Dependency rules
+
+`sgt check` enforces the structure of the repo along with the code. With no configuration it
+already reports:
+- an import cycle;
+- a dependency a unit declares but never imports, or imports without declaring;
+- a test file imported by non-test code;
+- `src/internal/` reached from outside its unit;
+- browser and server code importing each other.
+
+On top of that, the root `sergeant.jsonc` can set rules under `boundaries`:
+
+```jsonc
+{
+  "boundaries": {
+    // Lower layers can't import higher ones.
+    "layers": [["@shop/shared"], ["@shop/orders"]],
+    // Units tagged `domain:<name>` can only import across domains through a shared one.
+    "domains": { "isolate": true, "shared": ["core"] },
+    // `shared` must not reach the filesystem or network, even through its own imports.
+    "rules": [{ "from": "@shop/shared", "forbidTransitive": ["capability:fs", "capability:net"] }],
+  },
+}
+```
+
+Each unit's own `sergeant.jsonc` can set `visibility` (who may import it: `public`, `subtree`,
+`internal`, or a list of units) and `tags` such as `domain:billing`. A broken rule fails the
+check and says why:
+
+```console
+libraries/orders/src/orders.ts:1:23 boundaries/domain is in `libraries/orders` (domain [checkout]) and imports `libraries/shared` (domain [billing]). Cross-domain imports must go through shared domains [core] or an explicit allowlist
+```
+
+Rules can also ban specific packages (`forbidExternal`, with a suggested replacement), cap the
+number of third-party dependencies, or ban cycles between units. The schema at
+`.sergeant/schema.json` documents every option, and editors read it for completion.
+
 ## How it compares
 
 The short version: Sergeant reruns the least work after an edit and has the most checks built
@@ -242,7 +373,7 @@ documentation.
 
 | | Sergeant | [Turborepo](https://turborepo.dev) | [Nx](https://nx.dev) | [Moon](https://moonrepo.dev) | [Bazel](https://bazel.build) |
 | --- | --- | --- | --- | --- | --- |
-| **What reruns after an edit** | Only the checks and tests that reach the changed file through imports | Every task in the changed package and its dependents ([docs](https://turborepo.dev/docs/crafting-your-repository/caching)) | Every task in the changed project and its dependents ([docs](https://nx.dev/docs/concepts/how-caching-works)) | Every task in the changed project and its dependents | Every action whose declared inputs changed, as fine as your `BUILD` files are |
+| **What reruns after an edit** | Only the checks and tests that reach the changed file through imports | Every task in the changed package and its dependents, unless you narrow inputs per task ([docs](https://turborepo.dev/docs/crafting-your-repository/caching)) | Every task in the changed project and its dependents, unless you narrow inputs per task ([docs](https://nx.dev/docs/concepts/how-caching-works)) | Every task in the changed project and its dependents, unless you narrow inputs per task | Every action whose declared inputs changed, as fine as your `BUILD` files are |
 | **What you write to set it up** | One `sergeant.jsonc`; checks and tests are found for you | `turbo.json` tasks that wrap `package.json` scripts | `nx.json`, plus project config or inference plugins | `.moon/workspace.yml` and a `moon.yml` per project | A `BUILD` file for every target, with rules per language |
 | **Built-in checks** | Format, lint, types, declarations, dependency rules and spelling; secrets, Actions and Markdown linting through plugins | Runs your scripts | Runs your scripts and plugin executors | Runs your scripts | Runs your rules |
 | **Languages** | TypeScript and JavaScript (Bun, Node, Vitest, Vite, Astro, WXT and more), Rust, Luau | JavaScript and TypeScript workspaces | JavaScript and TypeScript first, others through plugins | Many, through toolchain plugins | Any, through rules |
@@ -251,7 +382,7 @@ documentation.
 | **Sandboxed runs** | On Linux: namespaces and Landlock, on by default in CI. Not on macOS or Windows | No | Nx Cloud add-on ([docs](https://nx.dev/docs/features/ci-features/sandboxing)) | No | Yes, by default on Linux and macOS ([docs](https://bazel.build/docs/sandboxing)) |
 | **"Why did this rerun?"** | `sgt explain --since main`, input by input | `--dry` and `--summarize` list hashes and inputs ([docs](https://turborepo.dev/docs/reference/run)) | Task hash details ([docs](https://nx.dev/docs/concepts/how-caching-works)) | `moon query hash-diff` ([docs](https://moonrepo.dev/docs/commands/query/hash-diff)) | `--explain` and execution logs ([docs](https://bazel.build/docs/user-manual)) |
 | **Coding agents** | `sgt mcp` serves every command as an MCP tool | Agent skill, `AGENTS.md` guidance, `turbo docs` ([docs](https://turborepo.dev/docs/guides/ai)) | MCP server, mostly for Nx Cloud and docs ([docs](https://nx.dev/docs/reference/nx-mcp)) | `moon mcp` ([docs](https://moonrepo.dev/docs/commands/mcp)) | Not built in |
-| **Dependency rules** | Built into `sgt check`: layers and unused dependencies | `turbo boundaries`, experimental ([docs](https://turborepo.dev/docs/reference/boundaries)) | ESLint or Oxlint rule, or Conformance ([docs](https://nx.dev/docs/features/enforce-module-boundaries)) | Tag and layer constraints ([docs](https://moonrepo.dev/docs/config/workspace#constraints)) | Target `visibility` ([docs](https://bazel.build/concepts/visibility)) |
+| **Dependency rules** | Built into `sgt check`: layers, unit visibility, domain isolation, bans on reaching the filesystem or network, unused dependencies ([below](#dependency-rules)) | `turbo boundaries`, experimental ([docs](https://turborepo.dev/docs/reference/boundaries)) | ESLint or Oxlint rule, or Conformance ([docs](https://nx.dev/docs/features/enforce-module-boundaries)) | Tag and layer constraints ([docs](https://moonrepo.dev/docs/config/workspace#constraints)) | Target `visibility` ([docs](https://bazel.build/concepts/visibility)) |
 | **Code generators** | `sgt new library`, `service` or `web` | `turbo gen` ([docs](https://turborepo.dev/docs/reference/generate)) | Generators from every plugin | `moon generate` with templates ([docs](https://moonrepo.dev/docs/guides/codegen)) | Not built in |
 | **Windows** | Yes, x86-64, without sandboxing | Yes | Yes | Yes | Yes |
 | **Maturity** | New (v0.18), one maintainer, small community | Mature, backed by Vercel | Mature, backed by Nx (Nrwl) | Established, smaller team | Mature, backed by Google, large ecosystem |
@@ -407,11 +538,21 @@ what each tool reruns after an edit.
 
 </details>
 
-**Read these with care.** We wrote the harness, and its fixture suits Sergeant: many small
-TypeScript files and cheap checks. Moon's "nothing changed" and leaf-edit times are probably
-too slow, because of how the harness has to declare Moon's inputs. The Linux comparison was measured 2026-11-30 at `2c5dbc1`. [How the benchmarks are measured](docs/benchmarks/README.md) covers the method and
-these caveats, and the raw timings are in [`rivals.json`](docs/benchmarks/rivals.json),
-[`results.json`](docs/benchmarks/results.json), and [`windows.json`](docs/benchmarks/windows.json).
+### Benchmark methodology
+
+The [sgt-bench](https://github.com/Braden1996/sergeant/tree/main/packages/tools/sgt_bench) harness generates two TypeScript monorepos from a fixed seed. The 25-unit workspace has 1,005 files and 200 tests. The 250-unit workspace has 10,050 files and 2,000 tests. Each arm passes on a clean fixture and fails on a deliberately broken one before timing begins.
+
+Sergeant runs its standard checks and tests. The direct arms use OXC, declaration checks, incremental TSRS 7.1.0-beta.tsrs1, and Bun 1.4.4 with test isolation. Turborepo, Nx, Moon, and Bazel run those tools as cached tasks per package with dependencies declared. Cold runs start with empty caches. Fresh checkouts use a cache populated by another checkout. The harness records that scenario for Sergeant, Turborepo, and Bazel.
+
+Each scenario runs six times in varied arm order. Tables report elapsed-time medians. Ratios are paired by round and summarized on the log scale. The raw results include the individual samples, work counts, and tool fingerprints. All runs used local caches.
+
+| Run | Environment | Recorded timings |
+| --- | --- | --- |
+| Linux, build systems | OrbStack Linux VM on Apple M5, 4 vCPUs, 2026-11-30, Sergeant v0.18.2 at 2c5dbc1. Turborepo 2.11.11, Nx 24.0.6, Moon 2.6.5, Bazel 9.3.2. | [rivals.json](docs/benchmarks/rivals.json) |
+| Linux, direct tools | Same Linux environment and source revision. | [results.json](docs/benchmarks/results.json) |
+| Windows, direct tools | Windows 11 Pro 25H2, AMD Ryzen 9 9950X3D, 32 threads, 2026-11-30, Sergeant v0.18.2 at 4ce49a2. | [windows.json](docs/benchmarks/windows.json) |
+
+The fixture favors many small TypeScript files and cheap checks. Moon's unchanged-run and leaf-edit times reflect the harness hashing the sources of every reachable package. Treat those rows as upper bounds for this configuration. Compare arms within a run because the hardware and workload differ across environments.
 
 ## Languages and plugins
 
