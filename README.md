@@ -63,7 +63,7 @@ it can't read anything the key doesn't cover, and the result is stored.
 Linux and macOS (x86-64 or arm64):
 
 ```sh
-curl -fsSL https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/install.sh | SGT_VERSION=v0.18.2 sh
+curl -fsSL https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/install.sh | SGT_VERSION=v0.18.3 sh
 export PATH="$HOME/.local/bin:$PATH"
 sgt --version
 ```
@@ -74,8 +74,8 @@ sgt --version
 Windows, x86-64:
 
 ```powershell
-$env:SGT_VERSION = 'v0.18.2'
-irm https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/install.ps1 | iex
+$env:SGT_VERSION = 'v0.18.3'
+irm https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/install.ps1 | iex
 $env:Path = "$env:LOCALAPPDATA\sergeant\bin;$env:Path"
 sgt --version
 ```
@@ -93,7 +93,7 @@ bun = "1.4.4"
 node = "24.14.0"
 
 [tools."http:sgt"]
-version = "0.18.2"
+version = "0.18.3"
 checksum_url = "https://github.com/Braden1996/sergeant-releases/releases/download/v{{ version }}/SHA256SUMS"
 
 [tools."http:sgt".platforms]
@@ -506,35 +506,35 @@ what each tool reruns after an edit.
 | Test after editing a shared file | **112 ms** | 58 of 200 | 62 ms | 0.55× |
 | Test after editing a leaf file | **10 ms** | 0 of 200 | 63 ms | 6.10× |
 
-**Windows, 32 threads, 10,050 files** (Sergeant 0.18.2)
+**Windows, 32 threads, 10,050 files** (Sergeant 0.18.3)
 
 | Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |
 | --- | ---: | ---: | ---: | ---: |
-| Check, cold | **3.75 s** | 50,252 of 50,252 | 1.51 s | 0.37× |
-| Check, nothing changed | **1.55 s** | 0 of 50,252 | 17.57 s | 10.2× |
-| Check after editing a shared file | **3.17 s** | 7,156 of 50,252 | 13.28 s | 5.12× |
-| Check after editing inside a function | **758 ms** | 5 of 50,252 | 8.65 s | 11.4× |
-| Check after editing a leaf file | **653 ms** | 5 of 50,252 | 7.49 s | 10.8× |
-| The same, daemon running | **139 ms** | 5 of 50,252 | 7.80 s | 56.8× |
-| Test, cold | **648 ms** | 2,000 of 2,000 | 2.12 s | 3.31× |
-| Test, nothing changed | **183 ms** | 0 of 2,000 | 2.37 s | 11.4× |
-| Test after editing a shared file | **538 ms** | 685 of 2,000 | 2.01 s | 3.63× |
-| Test after editing a leaf file | **173 ms** | 0 of 2,000 | 2.00 s | 11.5× |
+| Check, cold | **1.81 s** | 50,252 of 50,252 | 725 ms | 0.42× |
+| Check, nothing changed | **638 ms** | 0 of 50,252 | 8.25 s | 13.2× |
+| Check after editing a shared file | **1.81 s** | 7,156 of 50,252 | 10.30 s | 5.33× |
+| Check after editing inside a function | **725 ms** | 5 of 50,252 | 9.55 s | 13.4× |
+| Check after editing a leaf file | **718 ms** | 5 of 50,252 | 9.92 s | 13.6× |
+| The same, daemon running | **209 ms** | 5 of 50,252 | 9.61 s | 46.6× |
+| Test, cold | **714 ms** | 2,000 of 2,000 | 2.07 s | 2.93× |
+| Test, nothing changed | **202 ms** | 0 of 2,000 | 1.99 s | 9.97× |
+| Test after editing a shared file | **621 ms** | 685 of 2,000 | 1.94 s | 3.07× |
+| Test after editing a leaf file | **185 ms** | 0 of 2,000 | 1.90 s | 10.5× |
 
-**Windows, 32 threads, 1,005 files** (Sergeant 0.18.2)
+**Windows, 32 threads, 1,005 files** (Sergeant 0.18.3)
 
 | Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |
 | --- | ---: | ---: | ---: | ---: |
-| Check, cold | **1.63 s** | 5,027 of 5,027 | 681 ms | 0.36× |
-| Check, nothing changed | **423 ms** | 0 of 5,027 | 751 ms | 1.78× |
-| Check after editing a shared file | **1.44 s** | 691 of 5,027 | 1.43 s | 0.82× |
-| Check after editing inside a function | **521 ms** | 5 of 5,027 | 553 ms | 1.35× |
-| Check after editing a leaf file | **445 ms** | 5 of 5,027 | 570 ms | 1.25× |
-| The same, daemon running | **356 ms** | 5 of 5,027 | 427 ms | 1.46× |
-| Test, cold | **2.78 s** | 200 of 200 | 1.77 s | 0.64× |
-| Test, nothing changed | **1.00 s** | 0 of 200 | 2.07 s | 2.06× |
-| Test after editing a shared file | **1.68 s** | 58 of 200 | 2.11 s | 1.37× |
-| Test after editing a leaf file | **282 ms** | 0 of 200 | 1.05 s | 4.08× |
+| Check, cold | **255 ms** | 5,027 of 5,027 | 187 ms | 0.71× |
+| Check, nothing changed | **100 ms** | 0 of 5,027 | 184 ms | 1.82× |
+| Check after editing a shared file | **238 ms** | 691 of 5,027 | 225 ms | 0.95× |
+| Check after editing inside a function | **117 ms** | 5 of 5,027 | 187 ms | 1.69× |
+| Check after editing a leaf file | **134 ms** | 5 of 5,027 | 182 ms | 1.39× |
+| The same, daemon running | **54 ms** | 5 of 5,027 | 178 ms | 3.27× |
+| Test, cold | **257 ms** | 200 of 200 | 214 ms | 0.83× |
+| Test, nothing changed | **56 ms** | 0 of 200 | 222 ms | 4.07× |
+| Test after editing a shared file | **232 ms** | 58 of 200 | 210 ms | 0.88× |
+| Test after editing a leaf file | **55 ms** | 0 of 200 | 300 ms | 4.96× |
 
 </details>
 
@@ -550,9 +550,22 @@ Each scenario runs six times in varied arm order. Tables report elapsed-time med
 | --- | --- | --- |
 | Linux, build systems | OrbStack Linux VM on Apple M5, 4 vCPUs, 2026-11-30, Sergeant v0.18.2 at 2c5dbc1. Turborepo 2.11.11, Nx 24.0.6, Moon 2.6.5, Bazel 9.3.2. | [rivals.json](docs/benchmarks/rivals.json) |
 | Linux, direct tools | Same Linux environment and source revision. | [results.json](docs/benchmarks/results.json) |
-| Windows, direct tools | Windows 11 Pro 25H2, AMD Ryzen 9 9950X3D, 32 threads, 2026-11-30, Sergeant v0.18.2 at 4ce49a2. | [windows.json](docs/benchmarks/windows.json) |
+| Windows, direct tools | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor          , 32 threads, 2026-12-01, Sergeant v0.18.3 at 553e7ff. | [windows.json](docs/benchmarks/windows.json) |
 
 The fixture favors many small TypeScript files and cheap checks. Moon's unchanged-run and leaf-edit times reflect the harness hashing the sources of every reachable package. Treat those rows as upper bounds for this configuration. Compare arms within a run because the hardware and workload differ across environments.
+
+### Rebuilding the benchmark charts
+
+The chart inputs are the JSON runs above. After refreshing them, regenerate the charts and
+print the matching Markdown tables from the same inputs.
+
+```sh
+cd assets
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm build bench-headline bench-check bench-test bench-direct
+node data.mjs --tables
+```
 
 ## Languages and plugins
 
@@ -605,8 +618,8 @@ jobs:
       - uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.2
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.2
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.3
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.3
 ```
 
 To share results between CI runs and laptops, set `SGT_REMOTE_CACHE` to an HTTP cache such as
