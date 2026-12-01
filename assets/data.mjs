@@ -92,8 +92,7 @@ export const DATA = {
   rivalNames: Object.fromEntries(RIVALS),
   linux: about(linux, linuxMachine(linux)),
   linuxDirect: about(linuxDirect, linuxMachine(linuxDirect)),
-  // windows.json does not name the processor; the run's notes do.
-  windows: about(windows, "AMD Ryzen 9 9950X3D, 32 threads, Windows 11"),
+  windows: about(windows, [windows.machine.cpu, windows.machine.cores + " threads", "Windows 11"].join(", ")),
 };
 
 const banner =
