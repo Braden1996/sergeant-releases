@@ -63,7 +63,7 @@ it can't read anything the key doesn't cover, and the result is stored.
 Linux and macOS (x86-64 or arm64):
 
 ```sh
-curl -fsSL https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/install.sh | SGT_VERSION=v0.18.3 sh
+curl -fsSL https://github.com/Braden1996/sergeant-releases/releases/latest/download/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 sgt --version
 ```
@@ -74,8 +74,7 @@ sgt --version
 Windows, x86-64:
 
 ```powershell
-$env:SGT_VERSION = 'v0.18.3'
-irm https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/install.ps1 | iex
+irm https://github.com/Braden1996/sergeant-releases/releases/latest/download/install.ps1 | iex
 $env:Path = "$env:LOCALAPPDATA\sergeant\bin;$env:Path"
 sgt --version
 ```
@@ -93,7 +92,7 @@ bun = "1.4.4"
 node = "24.14.0"
 
 [tools."http:sgt"]
-version = "0.18.3"
+version = "0.18.2"
 checksum_url = "https://github.com/Braden1996/sergeant-releases/releases/download/v{{ version }}/SHA256SUMS"
 
 [tools."http:sgt".platforms]
@@ -618,8 +617,8 @@ jobs:
       - uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.3
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.3
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.2
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.2
 ```
 
 To share results between CI runs and laptops, set `SGT_REMOTE_CACHE` to an HTTP cache such as
