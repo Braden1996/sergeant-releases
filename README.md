@@ -92,7 +92,7 @@ bun = "1.4.4"
 node = "24.14.0"
 
 [tools."http:sgt"]
-version = "0.18.2"
+version = "0.18.4"
 checksum_url = "https://github.com/Braden1996/sergeant-releases/releases/download/v{{ version }}/SHA256SUMS"
 
 [tools."http:sgt".platforms]
@@ -292,10 +292,13 @@ downstream checks wherever an export's type is inferred.
 Tests run on Bun by default, because Bun starts faster. Vitest is supported in two ways:
 
 - **Keep your Vitest setup for a whole unit.** A unit with a `vitest.config.ts` at its root
-  has every `*.test.ts` run by Vitest on Node, with that config's `environment`, `setupFiles`,
-  plugins and aliases. Sergeant still picks which files run and where the report goes, and
-  turns coverage off. The config and every setup file it names are inputs of every test in the
-  unit, so editing them reruns the unit's tests and nothing else.
+  has every `*.test.ts` run by Vitest on Node, with that config's `environment`, `pool` and
+  `poolOptions` (including `vmMemoryLimit`, `forks`, `threads`, and worker limits),
+  `setupFiles`, plugins, and aliases. Sergeant merges your config and only overrides which
+  files run (`include`, `dir`), where the report goes (`reporters`, `outputFile`), `watch: false`,
+  `fsModuleCache: false`, and disables coverage (`coverage.enabled: false`); `pool` and
+  `poolOptions` are preserved. The config and every setup file it names are inputs of every
+  test in the unit, so editing them reruns the unit's tests and nothing else.
 - **Move test by test.** Leave a test on Bun, or rename it to `*.node.test.ts` to run it with
   Vitest on Node. Use Vitest for tests that need it: `vi.mock` hoisted above imports,
   `expectTypeOf`, Node-only modules, or a DOM. For a DOM, add
@@ -303,11 +306,14 @@ Tests run on Bun by default, because Bun starts faster. Vitest is supported in t
   `{ "platform": "browser" }` in the unit's `sergeant.jsonc` so the code is typed against the
   DOM.
 
-**Reuse is per test file.** A Vitest file's pass is stored under the files it imports, so an
-edit reruns only the test files that can reach it. Bun tests can go finer: when the code they
-load sticks to plain declarations, they are kept per declaration, and an edit to a function a
-test never calls doesn't rerun it. All of a unit's Vitest tests share one Vitest process, which
-keeps each file isolated from the others. You need Vitest 3.1 or newer, installed in the unit.
+**Reuse granularity.** Closed Vitest Node tests (pure workspace imports plus `vitest`) get
+**per-declaration (symbol-level) reuse** and surgical per-test lockfile package hashing, just
+like Bun tests—an edit to an unused export doesn't rerun them. Vitest Node tests with external
+runtime imports or opaque patterns (such as barrel `export *` or `vi.mock`), and Vitest
+browser tests, fall back to per-file runtime closures (where barrel files widen reruns). All
+of a unit's Vitest tests share one Vitest process, which keeps each file isolated from the
+others while respecting your `pool` and `poolOptions`. You need Vitest 3.1 or newer, installed
+in the unit.
 
 **`vi.mock` and the lint preset.** Sergeant runs `vi.mock` tests as they are. The `base` preset
 in `@sgt-build/oxlint-config`, which the [playbooks](docs/languages.md) use, includes
@@ -463,13 +469,18 @@ Sergeant was faster.
 </details>
 
 **Against no build system at all.** If you run the formatter, linter, type checker and test
-runner yourself, each command invokes its tools again. Sergeant can reuse results when their inputs match.
-Cold runs include the work of filling the cache. The tables show the cost of cold runs and
-what each tool reruns after an edit.
+runner yourself, each command invokes its tools again. **Where Sergeant is slower:** Sergeant
+loses to running the direct tools on cold checks (0.40× on 10,050-file Linux and 0.58× on
+1,005-file Linux; 0.87× on 10,050-file Windows), on cold Bun tests for the 1,005-file repo
+(0.72× Linux, 0.89× Windows), on Windows 1,005-file Bun tests after editing a shared file
+(0.95×), and on Vitest cold or wide shared-edit runs (0.36× cold and 0.56× after a shared
+edit, because Sergeant starts one isolated Vitest process per affected unit). On warm runs,
+leaf edits, function-body edits, and shared-cache checkouts, Sergeant reuses prior results
+and finishes in a fraction of the time.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/bench-direct-dark.png">
-  <img alt="Sergeant and the direct tools on Linux and Windows, comparing cold, unchanged, and edited runs" src="assets/bench-direct.png">
+  <img alt="Sergeant vs direct tools on Linux and Windows: Sergeant loses cold checks (0.40x Linux 10k, 0.58x Linux 1k, 0.87x Windows 10k) and 1,005-file cold/shared-edit Bun tests (0.72x Linux cold, 0.89x Windows cold, 0.95x Windows shared edit), and wins unchanged, leaf-edit, body-edit, and 10k test rows" src="assets/bench-direct.png">
 </picture>
 
 <details>
@@ -505,66 +516,64 @@ what each tool reruns after an edit.
 | Test after editing a shared file | **141 ms** | 58 of 200 | 166 ms | 1.18× |
 | Test after editing a leaf file | **30 ms** | 0 of 200 | 167 ms | 5.49× |
 
-**Windows, 32 threads, 10,050 files** (Sergeant 0.18.3)
+**Windows, 32 threads, 10,050 files** (Sergeant 0.18.4)
 
 | Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |
 | --- | ---: | ---: | ---: | ---: |
-| Check, cold | **1.81 s** | 50,252 of 50,252 | 725 ms | 0.42× |
-| Check, nothing changed | **638 ms** | 0 of 50,252 | 8.25 s | 13.2× |
-| Check after editing a shared file | **1.81 s** | 7,156 of 50,252 | 10.30 s | 5.33× |
-| Check after editing inside a function | **725 ms** | 5 of 50,252 | 9.55 s | 13.4× |
-| Check after editing a leaf file | **718 ms** | 5 of 50,252 | 9.92 s | 13.6× |
-| The same, daemon running | **209 ms** | 5 of 50,252 | 9.61 s | 46.6× |
-| Test, cold | **714 ms** | 2,000 of 2,000 | 2.07 s | 2.93× |
-| Test, nothing changed | **202 ms** | 0 of 2,000 | 1.99 s | 9.97× |
-| Test after editing a shared file | **621 ms** | 685 of 2,000 | 1.94 s | 3.07× |
-| Test after editing a leaf file | **185 ms** | 0 of 2,000 | 1.90 s | 10.5× |
+| Check, cold | **956 ms** | 50,252 of 50,252 | 837 ms | 0.87× |
+| Check, nothing changed | **801 ms** | 0 of 50,252 | 9.85 s | 11.9× |
+| Check after editing a shared file | **939 ms** | 7,156 of 50,252 | 8.04 s | 8.53× |
+| Check after editing inside a function | **996 ms** | 5 of 50,252 | 9.07 s | 9.24× |
+| Check after editing a leaf file | **744 ms** | 5 of 50,252 | 6.84 s | 9.29× |
+| The same, daemon running | **170 ms** | 5 of 50,252 | 7.21 s | 43.0× |
+| Test, cold | **598 ms** | 2,000 of 2,000 | 1.72 s | 2.82× |
+| Test, nothing changed | **174 ms** | 0 of 2,000 | 1.60 s | 9.13× |
+| Test after editing a shared file | **576 ms** | 685 of 2,000 | 1.89 s | 3.31× |
+| Test after editing a leaf file | **182 ms** | 0 of 2,000 | 1.68 s | 9.17× |
 
-**Windows, 32 threads, 1,005 files** (Sergeant 0.18.3)
+**Windows, 32 threads, 1,005 files** (Sergeant 0.18.4)
 
 | Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |
 | --- | ---: | ---: | ---: | ---: |
-| Check, cold | **255 ms** | 5,027 of 5,027 | 187 ms | 0.71× |
-| Check, nothing changed | **100 ms** | 0 of 5,027 | 184 ms | 1.82× |
-| Check after editing a shared file | **238 ms** | 691 of 5,027 | 225 ms | 0.95× |
-| Check after editing inside a function | **117 ms** | 5 of 5,027 | 187 ms | 1.69× |
-| Check after editing a leaf file | **134 ms** | 5 of 5,027 | 182 ms | 1.39× |
-| The same, daemon running | **54 ms** | 5 of 5,027 | 178 ms | 3.27× |
-| Test, cold | **257 ms** | 200 of 200 | 214 ms | 0.83× |
-| Test, nothing changed | **56 ms** | 0 of 200 | 222 ms | 4.07× |
-| Test after editing a shared file | **232 ms** | 58 of 200 | 210 ms | 0.88× |
-| Test after editing a leaf file | **55 ms** | 0 of 200 | 300 ms | 4.96× |
+| Check, cold | **162 ms** | 5,027 of 5,027 | 188 ms | 1.11× |
+| Check, nothing changed | **104 ms** | 0 of 5,027 | 189 ms | 1.81× |
+| Check after editing a shared file | **139 ms** | 691 of 5,027 | 191 ms | 1.38× |
+| Check after editing inside a function | **109 ms** | 5 of 5,027 | 172 ms | 1.58× |
+| Check after editing a leaf file | **124 ms** | 5 of 5,027 | 166 ms | 1.35× |
+| The same, daemon running | **46 ms** | 5 of 5,027 | 165 ms | 3.56× |
+| Test, cold | **235 ms** | 200 of 200 | 209 ms | 0.89× |
+| Test, nothing changed | **60 ms** | 0 of 200 | 214 ms | 3.55× |
+| Test after editing a shared file | **221 ms** | 58 of 200 | 215 ms | 0.95× |
+| Test after editing a leaf file | **53 ms** | 0 of 200 | 210 ms | 3.97× |
+
+**Windows, 32 threads, 1,006 files — Vitest 3.2.4** (Sergeant 0.18.4, 200 `*.node.test.ts` files, 5 rounds)
+
+| Situation | Sergeant | Work Sergeant redid | `vitest run` directly | Direct / Sergeant |
+| --- | ---: | ---: | ---: | ---: |
+| Test, cold | **17.46 s** | 200 of 200 | 6.29 s | 0.36× |
+| Test, nothing changed | **63 ms** | 0 of 200 | 6.38 s | 101.6× |
+| Test in a fresh checkout, cache shared | **79 ms** | 0 of 200 | — | — |
+| Test after editing a shared file | **11.76 s** | 58 of 200 | 6.62 s | 0.56× |
+| Test after editing a leaf file | **54 ms** | 0 of 200 | 6.77 s | 124.4× |
 
 </details>
 
 ### Benchmark methodology
 
-The [sgt-bench](https://github.com/Braden1996/sergeant/tree/main/packages/tools/sgt_bench) harness generates two TypeScript monorepos from a fixed seed. The 25-unit workspace has 1,005 files and 200 tests. The 250-unit workspace has 10,050 files and 2,000 tests. Each arm passes on a clean fixture and fails on a deliberately broken one before timing begins.
+We wrote the harness, and its fixture suits Sergeant: a generated TypeScript monorepo from a fixed seed with clean unit boundaries, many small files, and isolated declarations. The [sgt-bench](https://github.com/Braden1996/sergeant/tree/main/packages/tools/sgt_bench) harness (in the private source repo) generates a 25-unit workspace with 1,005 files and 200 tests and a 250-unit workspace with 10,050 files and 2,000 tests. Each arm passes on a clean fixture and fails on a deliberately broken one before timing begins.
 
-Sergeant runs its standard checks and tests. The direct arms use OXC, declaration checks, incremental TSRS 7.1.0-beta.tsrs1, and Bun 1.4.4 with test isolation. Turborepo, Nx, Moon, and Bazel run those tools as cached tasks per package with dependencies declared. Cold runs start with empty caches. Fresh checkouts use a cache populated by another checkout. The harness records that scenario for Sergeant, Turborepo, and Bazel.
+Sergeant runs its standard checks and tests. The direct arms use OXC, declaration checks, incremental TSRS 7.1.0-beta.tsrs1, and Bun 1.4.4 with test isolation (plus Vitest 3.2.4 via `--runner vitest`). Turborepo, Nx, Moon, and Bazel run those tools as cached tasks per package with dependencies declared. Cold runs start with empty caches. Fresh checkouts use a cache populated by another checkout. The harness records that scenario for Sergeant, Turborepo, and Bazel.
 
-Each scenario runs six times in varied arm order. Tables report elapsed-time medians. Ratios are paired by round and summarized on the log scale. The raw results include the individual samples, work counts, and tool fingerprints. All runs used local caches.
+Each Bun scenario runs six times (Vitest runs five times) in varied arm order. Tables report elapsed-time medians. Ratios are paired by round and summarized on the log scale. The raw results include the individual samples, work counts, and tool fingerprints. All runs used local caches.
 
 | Run | Environment | Recorded timings |
 | --- | --- | --- |
 | Linux, build systems | Intel(R) Xeon(R) 6975P-C, 2 CPUs, 2026-12-01, Sergeant v0.18.3 at 553e7ff. Bazel 9.3.2, Moon 2.6.5, Nx 24.0.6, Turborepo 2.11.11. | [rivals.json](docs/benchmarks/rivals.json) |
 | Linux, direct tools | Intel(R) Xeon(R) 6975P-C, 2 CPUs, 2026-12-01, Sergeant v0.18.3 at 553e7ff. | [results.json](docs/benchmarks/results.json) |
-| Windows, direct tools | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor          , 32 threads, 2026-12-01, Sergeant v0.18.3 at 553e7ff. | [windows.json](docs/benchmarks/windows.json) |
+| Windows, direct tools (Bun) | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor, 32 threads, 2026-12-01, Sergeant v0.18.4. | [windows.json](docs/benchmarks/windows.json) |
+| Windows, direct tools (Vitest) | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor, 32 threads, 2026-12-01, Sergeant v0.18.4, Vitest 3.2.4. | [vitest-windows.json](docs/benchmarks/vitest-windows.json) |
 
-The fixture favors many small TypeScript files and cheap checks. Moon's unchanged-run and leaf-edit times reflect the harness hashing the sources of every reachable package. Treat those rows as upper bounds for this configuration. Compare arms within a run because the hardware and workload differ across environments.
-
-### Rebuilding the benchmark charts
-
-The chart inputs are the JSON runs above. After refreshing them, regenerate the charts and
-print the matching Markdown tables from the same inputs.
-
-```sh
-cd assets
-pnpm install --frozen-lockfile
-pnpm exec playwright install chromium
-pnpm build bench-headline bench-check bench-test bench-direct
-node data.mjs --tables
-```
+Moon's unchanged-run and leaf-edit times reflect the harness hashing the sources of every reachable package; treat those rows as upper bounds for this configuration. Compare arms within a run because the hardware and workload differ across environments. Instructions for rebuilding the charts from these JSON runs live in [docs/benchmarks/README.md](docs/benchmarks/README.md).
 
 ## Languages and plugins
 
@@ -617,8 +626,8 @@ jobs:
       - uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.2
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.2
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.4
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.4
 ```
 
 To share results between CI runs and laptops, set `SGT_REMOTE_CACHE` to an HTTP cache such as

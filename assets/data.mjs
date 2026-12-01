@@ -92,7 +92,7 @@ export const DATA = {
   rivalNames: Object.fromEntries(RIVALS),
   linux: about(linux, linuxMachine(linux)),
   linuxDirect: about(linuxDirect, linuxMachine(linuxDirect)),
-  windows: about(windows, [windows.machine.cpu, windows.machine.cores + " threads", "Windows 11"].join(", ")),
+  windows: about(windows, [windows.machine.cpu.trim(), windows.machine.cores + " threads", "Windows 11"].join(", ")),
 };
 
 const banner =
