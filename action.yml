@@ -1,9 +1,9 @@
 # Installs Sergeant (`sgt`) across Linux, macOS, and Windows from the public releases repository,
 # with optional toolchain bootstrapping (`mise`, Luau tools) and Linux userns sealing setup.
 #
-#   - uses: Braden1996/sergeant-releases@v0.18.4
+#   - uses: Braden1996/sergeant-releases@v0.18.5
 #     with:
-#       version: v0.18.4
+#       version: v0.18.5
 #       seal-sysctl: true
 #       luau-tools: true
 name: Setup Sergeant
@@ -11,7 +11,7 @@ description: Install sgt and optionally configure sealing, Luau tools, and mise 
 
 inputs:
   version:
-    description: Sergeant release tag to install (e.g. `v0.18.4`), or `latest`.
+    description: Sergeant release tag to install (e.g. `v0.18.5`), or `latest`.
     required: false
     default: latest
   repository:

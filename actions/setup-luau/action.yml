@@ -7,7 +7,7 @@ inputs:
     default: 'true'
   woof-version:
     description: Woof release tag.
-    default: v0.3.0
+    default: v0.3.5
   luau-ast:
     description: Install luau-ast from Luau 0.748 for starlight-luau.
     default: 'false'

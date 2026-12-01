@@ -92,7 +92,7 @@ bun = "1.4.4"
 node = "24.14.0"
 
 [tools."http:sgt"]
-version = "0.18.4"
+version = "0.18.5"
 checksum_url = "https://github.com/Braden1996/sergeant-releases/releases/download/v{{ version }}/SHA256SUMS"
 
 [tools."http:sgt".platforms]
@@ -473,8 +473,10 @@ runner yourself, each command invokes its tools again. **Where Sergeant is slowe
 loses to running the direct tools on cold checks (0.40× on 10,050-file Linux and 0.58× on
 1,005-file Linux; 0.87× on 10,050-file Windows), on cold Bun tests for the 1,005-file repo
 (0.72× Linux, 0.89× Windows), on Windows 1,005-file Bun tests after editing a shared file
-(0.95×), and on Vitest cold or wide shared-edit runs (0.36× cold and 0.56× after a shared
-edit, because Sergeant starts one isolated Vitest process per affected unit). On warm runs,
+(0.95×), and on cold Vitest runs (0.89×, where all 200 test files run in one Vitest process
+after staging the view). After a shared edit on Vitest (58 of 200 files rerun), single-process
+Vitest execution (using Vitest `projects` when units have their own configs or scoped aliases)
+beats plain `vitest run` at 1.83× (4.20 s vs 7.70 s). On warm runs,
 leaf edits, function-body edits, and shared-cache checkouts, Sergeant reuses prior results
 and finishes in a fraction of the time.
 
@@ -546,15 +548,15 @@ and finishes in a fraction of the time.
 | Test after editing a shared file | **221 ms** | 58 of 200 | 215 ms | 0.95× |
 | Test after editing a leaf file | **53 ms** | 0 of 200 | 210 ms | 3.97× |
 
-**Windows, 32 threads, 1,006 files — Vitest 3.2.4** (Sergeant 0.18.4, 200 `*.node.test.ts` files, 5 rounds)
+**Windows, 32 threads, 1,006 files — Vitest 3.2.4** (Sergeant 0.18.5, 200 `*.node.test.ts` files, 5 rounds)
 
 | Situation | Sergeant | Work Sergeant redid | `vitest run` directly | Direct / Sergeant |
 | --- | ---: | ---: | ---: | ---: |
-| Test, cold | **17.46 s** | 200 of 200 | 6.29 s | 0.36× |
-| Test, nothing changed | **63 ms** | 0 of 200 | 6.38 s | 101.6× |
-| Test in a fresh checkout, cache shared | **79 ms** | 0 of 200 | — | — |
-| Test after editing a shared file | **11.76 s** | 58 of 200 | 6.62 s | 0.56× |
-| Test after editing a leaf file | **54 ms** | 0 of 200 | 6.77 s | 124.4× |
+| Test, cold | **7.66 s** | 200 of 200 | 6.79 s | 0.89× |
+| Test, nothing changed | **58 ms** | 0 of 200 | 6.71 s | 115.7× |
+| Test in a fresh checkout, cache shared | **137 ms** | 0 of 200 | — | — |
+| Test after editing a shared file | **4.20 s** | 58 of 200 | 7.70 s | 1.83× |
+| Test after editing a leaf file | **68 ms** | 0 of 200 | 10.13 s | 149.0× |
 
 </details>
 
@@ -571,7 +573,7 @@ Each Bun scenario runs six times (Vitest runs five times) in varied arm order. T
 | Linux, build systems | Intel(R) Xeon(R) 6975P-C, 2 CPUs, 2026-12-01, Sergeant v0.18.3 at 553e7ff. Bazel 9.3.2, Moon 2.6.5, Nx 24.0.6, Turborepo 2.11.11. | [rivals.json](docs/benchmarks/rivals.json) |
 | Linux, direct tools | Intel(R) Xeon(R) 6975P-C, 2 CPUs, 2026-12-01, Sergeant v0.18.3 at 553e7ff. | [results.json](docs/benchmarks/results.json) |
 | Windows, direct tools (Bun) | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor, 32 threads, 2026-12-01, Sergeant v0.18.4. | [windows.json](docs/benchmarks/windows.json) |
-| Windows, direct tools (Vitest) | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor, 32 threads, 2026-12-01, Sergeant v0.18.4, Vitest 3.2.4. | [vitest-windows.json](docs/benchmarks/vitest-windows.json) |
+| Windows, direct tools (Vitest) | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor, 32 threads, 2026-12-01, Sergeant v0.18.5, Vitest 3.2.4. | [vitest-windows.json](docs/benchmarks/vitest-windows.json) |
 
 Moon's unchanged-run and leaf-edit times reflect the harness hashing the sources of every reachable package; treat those rows as upper bounds for this configuration. Compare arms within a run because the hardware and workload differ across environments. Instructions for rebuilding the charts from these JSON runs live in [docs/benchmarks/README.md](docs/benchmarks/README.md).
 
@@ -626,8 +628,8 @@ jobs:
       - uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.4
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.4
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.5
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.5
 ```
 
 To share results between CI runs and laptops, set `SGT_REMOTE_CACHE` to an HTTP cache such as

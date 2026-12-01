@@ -120,7 +120,7 @@ Merge these entries into the mise tool table in the [README](../README.md#instal
 
 ```toml
 [tools]
-"github:Braden1996/woof" = "0.3.0"
+"github:Braden1996/woof" = "0.3.5"
 "github:lune-org/lune" = "0.11.1"
 "github:JohnnyMorganz/luau-lsp" = "1.70.1"
 "github:seaofvoices/darklua" = "0.17.1"
