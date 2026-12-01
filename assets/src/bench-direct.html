@@ -14,14 +14,17 @@
 <script src="benchmarks.js"></script>
 <script src="chart.js"></script>
 <script>
-  const { linux, windows } = window.BENCHMARKS;
+  const { linuxDirect: linux, windows } = window.BENCHMARKS;
   const fmt = (n) => n.toLocaleString("en-US");
-  const runs = [["Linux · 2 CPUs", linux], ["Windows · 32 threads", windows]];
+  const runs = [[`Linux · ${linux.cores} CPUs`, linux], [`Windows · ${windows.cores} threads`, windows]];
   const big = (run) => run.sizes.find((s) => s.files === 10050);
   const ids = ["check-cold", "check-warm", "check-hub", "check-hub-body", "check-leaf", "check-leaf-daemon", "test-cold", "test-warm", "test-hub", "test-leaf"];
   document.getElementById("sub").textContent =
     `${fmt(big(linux).files)} TypeScript files, ${fmt(big(linux).tests)} test files. Direct: OXC, declarations and incremental tsrs for checks; bun test --isolate for tests. Log scale. Lower is better.`;
-  const scale = Chart.log(0.05, 20);
+  const longest = Math.max(...runs.flatMap(([, run]) => big(run).rows
+    .filter((row) => ids.includes(row.id))
+    .flatMap((row) => [row.sergeant.median, row.plain.median])));
+  const scale = Chart.log(0.05, Math.max(20, longest));
   const ticks = [0.1, 1, 10];
   let html = runs.map(([name]) => `<div class="colhead">${name}</div>`).join("");
   for (const id of ids) {
@@ -41,8 +44,8 @@
   }
   document.getElementById("cols").innerHTML = html;
   document.getElementById("foot").textContent =
-    `Medians of ${linux.rounds} rounds. Linux: ${linux.machine}, ${linux.date}, Sergeant ${linux.version} (${linux.commit}). ` +
-    `Windows: ${windows.machine}, ${windows.date}, Sergeant ${windows.version} (${windows.commit}), which also runs a spellcheck on every file. ` +
+    `Medians of ${linux.rounds} rounds. Linux: ${linux.machine}, ${linux.date}, Sergeant at ${linux.commit}. ` +
+    `Windows: ${windows.machine}, ${windows.date}, Sergeant at ${windows.commit}. ` +
     `"Direct" runs every check or test each time; Sergeant reuses results whose inputs did not change.`;
   Chart.ready();
 </script>

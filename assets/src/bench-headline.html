@@ -18,7 +18,7 @@
   const row = big.rows.find((r) => r.id === "check-hub-body");
   const fmt = (n) => n.toLocaleString("en-US");
   document.getElementById("sub").textContent =
-    `${fmt(big.files)} TypeScript files in ${big.units} packages, measured with Sergeant ${linux.version}. Format, lint, declarations and type checks. Lower is better.`;
+    `${fmt(big.files)} TypeScript files in ${big.units} packages. Format, lint, declarations and type checks. Lower is better.`;
   const bars = [
     { name: "Sergeant", seconds: row.sergeant.median, me: true, note: `reran ${fmt(row.sergeant.work.ran)} of ${fmt(row.sergeant.work.ran + row.sergeant.work.reused)} file checks`, noteKind: "win" },
     ...Object.entries(rivalNames).map(([id, name]) => {
@@ -32,7 +32,7 @@
   document.getElementById("chart").innerHTML = Chart.panel({ bars, scale, ticks, width: 820, nameWidth: 96 });
   const v = linux.versions;
   document.getElementById("foot").textContent =
-    `Median of ${linux.rounds} rounds, measured ${linux.date} on ${linux.machine} with Sergeant ${linux.version} (${linux.commit}), not the current release. ` +
+    `Median of ${linux.rounds} rounds, measured ${linux.date} on ${linux.machine} (Sergeant at ${linux.commit}). ` +
     `Turborepo ${v.turbo}, Nx ${v.nx}, Moon ${v.moon}, Bazel ${v.bazel}, each running the same per-package tasks with ${linux.checker}. ` +
     `Package-level tools rerun every package that depends on the edited one; Sergeant reruns only the files whose inputs changed.`;
   Chart.ready();

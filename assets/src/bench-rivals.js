@@ -34,7 +34,7 @@ for (const id of ids) {
 document.getElementById("cols").innerHTML = html;
 const v = linux.versions;
 document.getElementById("foot").textContent =
-  `Median of ${linux.rounds} rounds, measured ${linux.date} on ${linux.machine} with Sergeant ${linux.version} (${linux.commit}). ` +
+  `Median of ${linux.rounds} rounds, measured ${linux.date} on ${linux.machine} (Sergeant at ${linux.commit}). ` +
   `Turborepo ${v.turbo}, Nx ${v.nx}, Moon ${v.moon}, Bazel ${v.bazel}, each given one cached task per package; ` +
   `${linux.checker} and Bun ${linux.bun}. The harness has no fresh-checkout arm for Nx or Moon. ` +
   `Moon's "nothing changed" and leaf-edit times reflect how the harness lists every reachable package's sources as task inputs.`;
