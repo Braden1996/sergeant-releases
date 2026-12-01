@@ -63,7 +63,7 @@ it can't read anything the key doesn't cover, and the result is stored.
 Linux and macOS (x86-64 or arm64):
 
 ```sh
-curl -fsSL https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/install.sh | SGT_VERSION=v0.18.2 sh
+curl -fsSL https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/install.sh | SGT_VERSION=v0.18.3 sh
 export PATH="$HOME/.local/bin:$PATH"
 sgt --version
 ```
@@ -74,8 +74,8 @@ sgt --version
 Windows, x86-64:
 
 ```powershell
-$env:SGT_VERSION = 'v0.18.2'
-irm https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.2/install.ps1 | iex
+$env:SGT_VERSION = 'v0.18.3'
+irm https://github.com/Braden1996/sergeant-releases/releases/download/v0.18.3/install.ps1 | iex
 $env:Path = "$env:LOCALAPPDATA\sergeant\bin;$env:Path"
 sgt --version
 ```
@@ -93,7 +93,7 @@ bun = "1.4.4"
 node = "24.14.0"
 
 [tools."http:sgt"]
-version = "0.18.2"
+version = "0.18.3"
 checksum_url = "https://github.com/Braden1996/sergeant-releases/releases/download/v{{ version }}/SHA256SUMS"
 
 [tools."http:sgt".platforms]
@@ -554,6 +554,19 @@ Each scenario runs six times in varied arm order. Tables report elapsed-time med
 
 The fixture favors many small TypeScript files and cheap checks. Moon's unchanged-run and leaf-edit times reflect the harness hashing the sources of every reachable package. Treat those rows as upper bounds for this configuration. Compare arms within a run because the hardware and workload differ across environments.
 
+### Rebuilding the benchmark charts
+
+The chart inputs are the JSON runs above. After refreshing them, regenerate the charts and
+print the matching Markdown tables from the same inputs.
+
+```sh
+cd assets
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm build bench-headline bench-check bench-test bench-direct
+node data.mjs --tables
+```
+
 ## Languages and plugins
 
 List plugins in `"plugins"` in the root `sergeant.jsonc`, and install the tools for the tasks
@@ -605,8 +618,8 @@ jobs:
       - uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.2
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.2
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.3
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.3
 ```
 
 To share results between CI runs and laptops, set `SGT_REMOTE_CACHE` to an HTTP cache such as
