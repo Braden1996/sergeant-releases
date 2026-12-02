@@ -92,7 +92,7 @@ bun = "1.4.4"
 node = "24.14.0"
 
 [tools."http:sgt"]
-version = "0.18.5"
+version = "0.18.8"
 checksum_url = "https://github.com/Braden1996/sergeant-releases/releases/download/v{{ version }}/SHA256SUMS"
 
 [tools."http:sgt".platforms]
@@ -470,83 +470,83 @@ Sergeant was faster.
 
 **Against no build system at all.** If you run the formatter, linter, type checker and test
 runner yourself, each command invokes its tools again. **Where Sergeant is slower:** Sergeant
-loses to running the direct tools on cold checks (0.40× on 10,050-file Linux and 0.58× on
-1,005-file Linux; 0.87× on 10,050-file Windows), on cold Bun tests for the 1,005-file repo
-(0.72× Linux, 0.89× Windows), on Windows 1,005-file Bun tests after editing a shared file
-(0.95×), and on cold Vitest runs (0.89×, where all 200 test files run in one Vitest process
-after staging the view). After a shared edit on Vitest (58 of 200 files rerun), single-process
-Vitest execution (using Vitest `projects` when units have their own configs or scoped aliases)
-beats plain `vitest run` at 1.83× (4.20 s vs 7.70 s). On warm runs,
-leaf edits, function-body edits, and shared-cache checkouts, Sergeant reuses prior results
-and finishes in a fraction of the time.
+beats the direct tools on both Windows cold checks (1.11× on 10,050 files, 1.23× on 1,005
+files) and on 10,050-file cold Bun tests (2.79× Linux, 3.50× Windows), but trails on Linux
+cold checks (0.70× on 10,050 files, 301 ms vs 217 ms; 0.96× on 1,005 files, 134 ms vs 135 ms),
+1,005-file Linux shared-edit Bun tests (0.68×), 1,005-file Windows cold Bun tests (0.67×), and
+cold Vitest runs (0.89×, where all 200 test files run in one Vitest process after staging the
+view). After a shared edit on Vitest (58 of 200 files rerun), single-process Vitest execution
+(using Vitest `projects` when units have their own configs or scoped aliases) beats plain
+`vitest run` at 1.83× (4.20 s vs 7.70 s). On warm runs, leaf edits, function-body edits, and
+shared-cache checkouts, Sergeant reuses prior results and finishes in a fraction of the time.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/bench-direct-dark.png">
-  <img alt="Sergeant vs direct tools on Linux and Windows: Sergeant loses cold checks (0.40x Linux 10k, 0.58x Linux 1k, 0.87x Windows 10k) and 1,005-file cold/shared-edit Bun tests (0.72x Linux cold, 0.89x Windows cold, 0.95x Windows shared edit), and wins unchanged, leaf-edit, body-edit, and 10k test rows" src="assets/bench-direct.png">
+  <img alt="Sergeant vs direct tools on Linux and Windows (v0.18.8, 10,050 files): Sergeant beats direct tools on every Windows row including cold check (1.11x) and cold test (3.50x), and on every Linux row except cold check (301 ms vs 217 ms)" src="assets/bench-direct.png">
 </picture>
 
 <details>
 <summary>Tables: against the tools run directly, Linux and Windows</summary>
 
-**Linux, 2 CPUs, 10,050 files**
+**Linux, 10 vCPUs (Apple Silicon OrbStack), 10,050 files** (Sergeant 0.18.8)
 
 | Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |
 | --- | ---: | ---: | ---: | ---: |
-| Check, cold | **4.04 s** | 50,252 of 50,252 | 1.63 s | 0.40× |
-| Check, nothing changed | **207 ms** | 0 of 50,252 | 9.23 s | 42.6× |
-| Check after editing a shared file | **3.10 s** | 7,156 of 50,252 | 10.02 s | 3.25× |
-| Check after editing inside a function | **240 ms** | 5 of 50,252 | 9.37 s | 37.9× |
-| Check after editing a leaf file | **241 ms** | 5 of 50,252 | 9.36 s | 39.2× |
-| The same, daemon running | **247 ms** | 5 of 50,252 | 8.84 s | 34.6× |
-| Test, cold | **887 ms** | 2,000 of 2,000 | 1.53 s | 1.73× |
-| Test, nothing changed | **149 ms** | 0 of 2,000 | 1.56 s | 10.5× |
-| Test after editing a shared file | **578 ms** | 685 of 2,000 | 1.97 s | 3.06× |
-| Test after editing a leaf file | **119 ms** | 0 of 2,000 | 1.54 s | 13.0× |
+| Check, cold | **301 ms** | 50,252 of 50,252 | 217 ms | 0.70× |
+| Check, nothing changed | **79 ms** | 0 of 50,252 | 3.71 s | 47.5× |
+| Check after editing a shared file | **192 ms** | 7,156 of 50,252 | 3.86 s | 20.3× |
+| Check after editing inside a function | **92 ms** | 5 of 50,252 | 3.70 s | 40.6× |
+| Check after editing a leaf file | **92 ms** | 5 of 50,252 | 3.77 s | 40.7× |
+| The same, daemon running | **190 ms** | 10,054 of 50,252 | 3.84 s | 20.4× |
+| Test, cold | **225 ms** | 2,000 of 2,000 | 624 ms | 2.79× |
+| Test, nothing changed | **50 ms** | 0 of 2,000 | 646 ms | 12.8× |
+| Test after editing a shared file | **265 ms** | 685 of 2,000 | 609 ms | 2.29× |
+| Test after editing a leaf file | **47 ms** | 0 of 2,000 | 604 ms | 12.9× |
 
-**Linux, 2 CPUs, 1,005 files**
-
-| Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |
-| --- | ---: | ---: | ---: | ---: |
-| Check, cold | **382 ms** | 5,027 of 5,027 | 228 ms | 0.58× |
-| Check, nothing changed | **48 ms** | 0 of 5,027 | 262 ms | 5.48× |
-| Check after editing a shared file | **299 ms** | 691 of 5,027 | 341 ms | 1.14× |
-| Check after editing inside a function | **61 ms** | 5 of 5,027 | 280 ms | 4.68× |
-| Check after editing a leaf file | **82 ms** | 5 of 5,027 | 269 ms | 3.27× |
-| The same, daemon running | **82 ms** | 5 of 5,027 | 270 ms | 3.28× |
-| Test, cold | **238 ms** | 200 of 200 | 172 ms | 0.72× |
-| Test, nothing changed | **30 ms** | 0 of 200 | 168 ms | 5.72× |
-| Test after editing a shared file | **141 ms** | 58 of 200 | 166 ms | 1.18× |
-| Test after editing a leaf file | **30 ms** | 0 of 200 | 167 ms | 5.49× |
-
-**Windows, 32 threads, 10,050 files** (Sergeant 0.18.4)
+**Linux, 10 vCPUs (Apple Silicon OrbStack), 1,005 files** (Sergeant 0.18.8)
 
 | Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |
 | --- | ---: | ---: | ---: | ---: |
-| Check, cold | **956 ms** | 50,252 of 50,252 | 837 ms | 0.87× |
-| Check, nothing changed | **801 ms** | 0 of 50,252 | 9.85 s | 11.9× |
-| Check after editing a shared file | **939 ms** | 7,156 of 50,252 | 8.04 s | 8.53× |
-| Check after editing inside a function | **996 ms** | 5 of 50,252 | 9.07 s | 9.24× |
-| Check after editing a leaf file | **744 ms** | 5 of 50,252 | 6.84 s | 9.29× |
-| The same, daemon running | **170 ms** | 5 of 50,252 | 7.21 s | 43.0× |
-| Test, cold | **598 ms** | 2,000 of 2,000 | 1.72 s | 2.82× |
-| Test, nothing changed | **174 ms** | 0 of 2,000 | 1.60 s | 9.13× |
-| Test after editing a shared file | **576 ms** | 685 of 2,000 | 1.89 s | 3.31× |
-| Test after editing a leaf file | **182 ms** | 0 of 2,000 | 1.68 s | 9.17× |
+| Check, cold | **134 ms** | 5,027 of 5,027 | 135 ms | 0.96× |
+| Check, nothing changed | **56 ms** | 0 of 5,027 | 166 ms | 2.88× |
+| Check after editing a shared file | **139 ms** | 691 of 5,027 | 232 ms | 1.91× |
+| Check after editing inside a function | **80 ms** | 5 of 5,027 | 196 ms | 2.41× |
+| Check after editing a leaf file | **57 ms** | 5 of 5,027 | 155 ms | 2.60× |
+| The same, daemon running | **63 ms** | 1,009 of 5,027 | 100 ms | 1.51× |
+| Test, cold | **191 ms** | 200 of 200 | 186 ms | 1.00× |
+| Test, nothing changed | **35 ms** | 0 of 200 | 196 ms | 5.53× |
+| Test after editing a shared file | **158 ms** | 58 of 200 | 118 ms | 0.68× |
+| Test after editing a leaf file | **13 ms** | 0 of 200 | 62 ms | 4.81× |
 
-**Windows, 32 threads, 1,005 files** (Sergeant 0.18.4)
+**Windows, 32 threads, 10,050 files** (Sergeant 0.18.8)
 
 | Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |
 | --- | ---: | ---: | ---: | ---: |
-| Check, cold | **162 ms** | 5,027 of 5,027 | 188 ms | 1.11× |
-| Check, nothing changed | **104 ms** | 0 of 5,027 | 189 ms | 1.81× |
-| Check after editing a shared file | **139 ms** | 691 of 5,027 | 191 ms | 1.38× |
-| Check after editing inside a function | **109 ms** | 5 of 5,027 | 172 ms | 1.58× |
-| Check after editing a leaf file | **124 ms** | 5 of 5,027 | 166 ms | 1.35× |
-| The same, daemon running | **46 ms** | 5 of 5,027 | 165 ms | 3.56× |
-| Test, cold | **235 ms** | 200 of 200 | 209 ms | 0.89× |
-| Test, nothing changed | **60 ms** | 0 of 200 | 214 ms | 3.55× |
-| Test after editing a shared file | **221 ms** | 58 of 200 | 215 ms | 0.95× |
-| Test after editing a leaf file | **53 ms** | 0 of 200 | 210 ms | 3.97× |
+| Check, cold | **476 ms** | 50,252 of 50,252 | 560 ms | 1.11× |
+| Check, nothing changed | **460 ms** | 0 of 50,252 | 5.34 s | 11.9× |
+| Check after editing a shared file | **695 ms** | 7,156 of 50,252 | 5.73 s | 8.17× |
+| Check after editing inside a function | **500 ms** | 5 of 50,252 | 5.46 s | 10.8× |
+| Check after editing a leaf file | **492 ms** | 5 of 50,252 | 5.26 s | 10.9× |
+| The same, daemon running | **436 ms** | 10,054 of 50,252 | 6.84 s | 14.2× |
+| Test, cold | **583 ms** | 2,000 of 2,000 | 2.06 s | 3.50× |
+| Test, nothing changed | **189 ms** | 0 of 2,000 | 2.09 s | 11.3× |
+| Test after editing a shared file | **546 ms** | 685 of 2,000 | 2.21 s | 3.97× |
+| Test after editing a leaf file | **171 ms** | 0 of 2,000 | 1.93 s | 11.5× |
+
+**Windows, 32 threads, 1,005 files** (Sergeant 0.18.8)
+
+| Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |
+| --- | ---: | ---: | ---: | ---: |
+| Check, cold | **122 ms** | 5,027 of 5,027 | 149 ms | 1.23× |
+| Check, nothing changed | **81 ms** | 0 of 5,027 | 158 ms | 1.96× |
+| Check after editing a shared file | **127 ms** | 691 of 5,027 | 188 ms | 1.48× |
+| Check after editing inside a function | **89 ms** | 5 of 5,027 | 163 ms | 1.79× |
+| Check after editing a leaf file | **101 ms** | 5 of 5,027 | 150 ms | 1.49× |
+| The same, daemon running | **117 ms** | 1,009 of 5,027 | 156 ms | 1.33× |
+| Test, cold | **404 ms** | 200 of 200 | 267 ms | 0.67× |
+| Test, nothing changed | **42 ms** | 0 of 200 | 179 ms | 4.24× |
+| Test after editing a shared file | **163 ms** | 58 of 200 | 186 ms | 1.15× |
+| Test after editing a leaf file | **44 ms** | 0 of 200 | 181 ms | 4.10× |
 
 **Windows, 32 threads, 1,006 files — Vitest 3.2.4** (Sergeant 0.18.5, 200 `*.node.test.ts` files, 5 rounds)
 
@@ -571,8 +571,8 @@ Each Bun scenario runs six times (Vitest runs five times) in varied arm order. T
 | Run | Environment | Recorded timings |
 | --- | --- | --- |
 | Linux, build systems | Intel(R) Xeon(R) 6975P-C, 2 CPUs, 2026-12-01, Sergeant v0.18.3 at 553e7ff. Bazel 9.3.2, Moon 2.6.5, Nx 24.0.6, Turborepo 2.11.11. | [rivals.json](docs/benchmarks/rivals.json) |
-| Linux, direct tools | Intel(R) Xeon(R) 6975P-C, 2 CPUs, 2026-12-01, Sergeant v0.18.3 at 553e7ff. | [results.json](docs/benchmarks/results.json) |
-| Windows, direct tools (Bun) | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor, 32 threads, 2026-12-01, Sergeant v0.18.4. | [windows.json](docs/benchmarks/windows.json) |
+| Linux, direct tools | Apple Silicon, 10 vCPUs, Linux VM in OrbStack, 2026-12-02, Sergeant v0.18.8 at dc0323f. | [results.json](docs/benchmarks/results.json) |
+| Windows, direct tools (Bun) | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor, 32 threads, 2026-12-02, Sergeant v0.18.8 at dc0323f. | [windows.json](docs/benchmarks/windows.json) |
 | Windows, direct tools (Vitest) | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor, 32 threads, 2026-12-01, Sergeant v0.18.5, Vitest 3.2.4. | [vitest-windows.json](docs/benchmarks/vitest-windows.json) |
 
 Moon's unchanged-run and leaf-edit times reflect the harness hashing the sources of every reachable package; treat those rows as upper bounds for this configuration. Compare arms within a run because the hardware and workload differ across environments. Instructions for rebuilding the charts from these JSON runs live in [docs/benchmarks/README.md](docs/benchmarks/README.md).
@@ -628,8 +628,8 @@ jobs:
       - uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.5
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.5
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.8
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.8
 ```
 
 To share results between CI runs and laptops, set `SGT_REMOTE_CACHE` to an HTTP cache such as
