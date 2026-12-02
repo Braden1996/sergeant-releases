@@ -288,6 +288,11 @@
             "type": "boolean",
             "description": "Whether to cache task results (defaults to true for isolated tasks, false for live/watch)."
           },
+          "buildVersion": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Owner-declared version of the programs this action runs from `${<unit>:build}`. When set, the key holds this version and the declared `inputs` in place of the built bytes, so an edit elsewhere in the program's crate graph replays the cached result. Bump it when the program's behaviour on these inputs changes."
+          },
           "check": {
             "type": "boolean",
             "description": "When true, runs this task automatically as a verification gate during `sgt check`."
@@ -399,6 +404,11 @@
             "type": "boolean",
             "description": "Whether to cache task results (defaults to true for isolated tasks, false for live/watch)."
           },
+          "buildVersion": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Owner-declared version of the programs this action runs from `${<unit>:build}`. When set, the key holds this version and the declared `inputs` in place of the built bytes, so an edit elsewhere in the program's crate graph replays the cached result. Bump it when the program's behaviour on these inputs changes."
+          },
           "check": {
             "type": "boolean",
             "description": "When true, runs this task automatically as a verification gate during `sgt check`."
@@ -509,6 +519,11 @@
           "cache": {
             "type": "boolean",
             "description": "Whether to cache task results (defaults to true for isolated tasks, false for live/watch)."
+          },
+          "buildVersion": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Owner-declared version of the programs this action runs from `${<unit>:build}`. When set, the key holds this version and the declared `inputs` in place of the built bytes, so an edit elsewhere in the program's crate graph replays the cached result. Bump it when the program's behaviour on these inputs changes."
           },
           "check": {
             "type": "boolean",
