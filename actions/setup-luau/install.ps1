@@ -59,7 +59,7 @@ if ($env:SGT_WOOF -eq 'true') {
 
 Install-ZipBinary 'lune-org/lune' 'v0.11.1' "lune-0.11.1-$platform-$arch.zip" 'lune'
 Install-ZipBinary 'JohnnyMorganz/luau-lsp' '1.70.1' $lspAsset 'luau-lsp'
-Install-ZipBinary 'seaofvoices/darklua' 'v0.17.1' "darklua-$platform-$arch.zip" 'darklua'
+Install-ZipBinary 'seaofvoices/darklua' 'v0.19.0' "darklua-$platform-$arch.zip" 'darklua'
 
 function Get-PinnedSource($repository, $commit, $directory) {
   git init --quiet $directory
