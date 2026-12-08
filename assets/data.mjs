@@ -19,6 +19,7 @@ const windows = JSON.parse(await readFile(join(runs, "windows.json"), "utf8"));
 
 export const SITUATIONS = {
   "check-cold": "Check, cold",
+  "types-cold": "Types alone, cold",
   "check-warm": "Check, nothing changed",
   "check-hub": "Check after editing a shared file",
   "check-hub-body": "Check after editing inside a function",
@@ -60,9 +61,10 @@ function size(run, s) {
     tests: s.tests,
     rows: s.rows.map((row) => ({
       id: row.id,
-      label: SITUATIONS[row.id],
+      label: SITUATIONS[row.id] ?? row.id,
       sergeant: { median: row.sergeant.median, work: row.sergeant.work },
       plain: arm(row.sergeant, row.plain),
+      compiler: arm(row.sergeant, row.compiler),
       rivals: Object.fromEntries(RIVALS.map(([id]) => [id, arm(row.sergeant, row.rivals?.[id])])),
     })),
   };
@@ -121,10 +123,18 @@ function rivalsTable(s) {
 }
 
 function plainTable(s) {
-  const head = "| Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |\n| --- | ---: | ---: | ---: | ---: |";
+  const hasCompiler = s.rows.some((r) => r.compiler);
+  const head = hasCompiler
+    ? "| Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant | `tsgo`, types only | `tsgo` / Sergeant |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |"
+    : "| Situation | Sergeant | Work Sergeant redid | Tools run directly | Direct / Sergeant |\n| --- | ---: | ---: | ---: | ---: |";
   const rows = s.rows
     .filter((r) => r.plain)
-    .map((r) => `| ${r.label} | **${time(r.sergeant.median)}** | ${work(r.sergeant.work)} | ${time(r.plain.median)} | ${times(r.plain.ratio)} |`);
+    .map((r) => {
+      const base = `| ${r.label} | **${time(r.sergeant.median)}** | ${work(r.sergeant.work)} | ${time(r.plain.median)} | ${times(r.plain.ratio)} |`;
+      if (!hasCompiler) return base;
+      const comp = r.compiler ? ` ${time(r.compiler.median)} | ${times(r.compiler.ratio)} |` : " — | — |";
+      return base + comp;
+    });
   return [head, ...rows].join("\n");
 }
 

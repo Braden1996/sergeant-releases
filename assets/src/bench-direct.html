@@ -20,7 +20,7 @@
   const big = (run) => run.sizes.find((s) => s.files === 10050);
   const ids = ["check-cold", "check-warm", "check-hub", "check-hub-body", "check-leaf", "check-leaf-daemon", "test-cold", "test-warm", "test-hub", "test-leaf"];
   document.getElementById("sub").textContent =
-    `${fmt(big(linux).files)} TypeScript files, ${fmt(big(linux).tests)} test files. Direct: OXC, declarations and incremental tsrs for checks; bun test --isolate for tests. Log scale. Lower is better.`;
+    `${fmt(big(linux).files)} TypeScript files, ${fmt(big(linux).tests)} test files. Direct: typos, OXC, declarations and fresh tsrs for checks; bun test --isolate for tests. Log scale. Lower is better.`;
   const longest = Math.max(...runs.flatMap(([, run]) => big(run).rows
     .filter((row) => ids.includes(row.id))
     .flatMap((row) => [row.sergeant.median, row.plain.median])));
