@@ -2,7 +2,7 @@
 
 Sergeant ships composable GitHub Actions from this repository. These examples were in the README until v0.18.1.
 
-These examples use the `v0.18.8` release ref for Sergeant's actions. Replace it with the commit SHA behind that tag if your organization requires SHA pins. The root `Braden1996/sergeant-releases@v0.18.8` setup action is still available for existing workflows.
+These examples use the `v0.22.0` release ref for Sergeant's actions. Replace it with the commit SHA behind that tag if your organization requires SHA pins. The root `Braden1996/sergeant-releases@v0.22.0` setup action is still available for existing workflows.
 
 ## `.github/workflows/ci.yml`
 
@@ -23,15 +23,15 @@ jobs:
       - uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.8
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.18.8
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.22.0
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.22.0
 ```
 
 All four gates are enabled by default. Set `install`, `check`, `test`, or `build` to `false` to skip that command. Use `working-directory` for a nested workspace and `extra-args: --jobs 4` to pass global CLI arguments. For a separate sealed Linux job, enable `seal-sysctl: true` and `github-cache: true` on `setup` to use the Actions cache. Run tests and builds in that job with `--sealed` so Sergeant can write their results.
 
 ## `.github/workflows/pages.yml`
 
-Set your repository's Pages source to **GitHub Actions**. The example assumes a Bun-managed docs workspace. If your site uses `starlight-luau`, add `actions/setup-luau@v0.18.8` from this repository before the build, with `woof: false` and `luau-ast: true`.
+Set your repository's Pages source to **GitHub Actions**. The example assumes a Bun-managed docs workspace. If your site uses `starlight-luau`, add `actions/setup-luau@v0.22.0` from this repository before the build, with `woof: false` and `luau-ast: true`.
 
 ```yaml
 name: Pages
@@ -63,10 +63,10 @@ jobs:
         with:
           bun-version-file: package.json
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.18.8
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.22.0
       - run: sgt --no-daemon install --frozen
       - id: pages
-        uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.18.8
+        uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.22.0
         with:
           unit: runtimes/docs
           deploy: true
@@ -103,7 +103,7 @@ jobs:
           bun-version: '1.4.4'
       - run: bun install --frozen-lockfile
       - run: bun run build
-      - uses: Braden1996/sergeant-releases/actions/release-npm@v0.18.8
+      - uses: Braden1996/sergeant-releases/actions/release-npm@v0.22.0
 ```
 
 Keep the build step for a package whose tarball includes compiled sources. The action installs the packed tarball in a temporary directory and imports it with Node. Set `smoke-import` if consumers use an export subpath. Set `publish: false` for a GitHub-only release.
@@ -111,8 +111,8 @@ Keep the build step for a package whose tarball includes compiled sources. The a
 For a Woof package, use `contents: write` and substitute the following steps after checkout. The runner needs Python 3.11 or newer to read TOML. Set `working-directory` for a member package and adjust `changelog` relative to that directory. Set `archive-path` if `woof pack` puts the archive outside the package root or `dist/`.
 
 ```yaml
-- uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.8
-- uses: Braden1996/sergeant-releases/actions/release-woof@v0.18.8
+- uses: Braden1996/sergeant-releases/actions/setup-luau@v0.22.0
+- uses: Braden1996/sergeant-releases/actions/release-woof@v0.22.0
 ```
 
 Generate any extra Lua 5.1 bundle before the release action and pass its path in `extra-artifacts`, one file per line. Both release helpers create the GitHub release for the tag, so choose one helper per tag.
@@ -132,7 +132,7 @@ jobs:
   title:
     runs-on: ubuntu-24.04
     steps:
-      - uses: Braden1996/sergeant-releases/actions/pr-title@v0.18.8
+      - uses: Braden1996/sergeant-releases/actions/pr-title@v0.22.0
         with:
           scopes: api, docs, web
 ```
