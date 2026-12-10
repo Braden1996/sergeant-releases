@@ -92,7 +92,7 @@ bun = "1.4.4"
 node = "24.14.0"
 
 [tools."http:sgt"]
-version = "0.22.1"
+version = "0.23.0"
 checksum_url = "https://github.com/Braden1996/sergeant-releases/releases/download/v{{ version }}/SHA256SUMS"
 
 [tools."http:sgt".platforms]
@@ -634,8 +634,8 @@ jobs:
       - uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.22.1
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.22.1
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.23.0
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.23.0
 ```
 
 To share results between CI runs and laptops, set `SGT_REMOTE_CACHE` to an HTTP cache such as
