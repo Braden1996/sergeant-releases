@@ -578,8 +578,8 @@ Each Bun scenario runs six times (Vitest runs five times) in varied arm order. T
 | Run | Environment | Recorded timings |
 | --- | --- | --- |
 | Linux, build systems | Intel(R) Xeon(R) 6975P-C, 2 CPUs, Linux, 2026-12-08, Sergeant at `b1aacc4`. Bazel 9.3.2, Moon 2.6.5, Nx 24.0.6, Turborepo 2.11.11. | [rivals.json](docs/benchmarks/rivals.json) |
-| Linux, direct tools | Intel(R) Xeon(R) 6975P-C, 2 CPUs, Linux, 2026-12-08, Sergeant at `b1aacc4`. `tsgo` 7.0.0-dev.20260707.2. | [results.json](docs/benchmarks/results.json) |
-| Windows, direct tools (Bun) | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor, 32 threads, 2026-12-08, Sergeant at `23e5950`. `tsgo` 7.0.0-dev.20260707.2. | [windows.json](docs/benchmarks/windows.json) |
+| Linux, direct tools | AMD EPYC 9V74 80-Core Processor, 2 CPUs, Linux, 2026-12-10, Sergeant at `96284ac`. `tsgo` 7.0.0-dev.20260707.2. | [results.json](docs/benchmarks/results.json) |
+| Windows, direct tools (Bun) | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor, 32 threads, 2026-12-10, Sergeant at `96284ac`. `tsgo` 7.0.0-dev.20260707.2. | [windows.json](docs/benchmarks/windows.json) |
 | Windows, direct tools (Vitest) | Windows 11, AMD Ryzen 9 9950X3D 16-Core Processor, 32 threads, 2026-12-01, Sergeant v0.18.5, Vitest 3.2.4. | [vitest-windows.json](docs/benchmarks/vitest-windows.json) |
 
 Moon's unchanged-run and leaf-edit times reflect the harness hashing the sources of every reachable package; treat those rows as upper bounds for this configuration. Compare arms within a run because the hardware and workload differ across environments. Instructions for rebuilding the charts from these JSON runs live in [docs/benchmarks/README.md](docs/benchmarks/README.md).
