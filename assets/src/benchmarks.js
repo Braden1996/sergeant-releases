@@ -1948,8 +1948,8 @@ window.BENCHMARKS = {
   ]
  },
  "windows": {
-  "date": "2026-12-10",
-  "commit": "96284ac",
+  "date": "2026-12-11",
+  "commit": "d8ad6f2",
   "machine": "AMD Ryzen 9 9950X3D 16-Core Processor, 32 threads, Windows 11",
   "cores": 32,
   "checker": "tsrs 7.1.0-beta.tsrs1",
@@ -1966,20 +1966,20 @@ window.BENCHMARKS = {
       "id": "check-cold",
       "label": "Check, cold",
       "sergeant": {
-       "median": 0.1334785,
+       "median": 0.13877394999999998,
        "work": {
         "reused": 0,
         "ran": 5027
        }
       },
       "plain": {
-       "median": 0.1438825,
-       "ratio": 1.060724138648446,
+       "median": 0.15053650000000002,
+       "ratio": 1.095978644875466,
        "work": null
       },
       "compiler": {
-       "median": 0.13964870000000001,
-       "ratio": 1.0501750100075462,
+       "median": 0.1436171,
+       "ratio": 1.0485299635387455,
        "work": null
       },
       "rivals": {
@@ -1993,20 +1993,20 @@ window.BENCHMARKS = {
       "id": "types-cold",
       "label": "Types alone, cold",
       "sergeant": {
-       "median": 0.14890405,
+       "median": 0.1571067,
        "work": {
         "reused": 0,
         "ran": 1005
        }
       },
       "plain": {
-       "median": 0.13592175,
-       "ratio": 0.916683926116082,
+       "median": 0.1439161,
+       "ratio": 0.9060135722269218,
        "work": null
       },
       "compiler": {
-       "median": 0.13644725,
-       "ratio": 0.908780874392716,
+       "median": 0.14731460000000002,
+       "ratio": 0.9351712892746005,
        "work": null
       },
       "rivals": {
@@ -2020,20 +2020,20 @@ window.BENCHMARKS = {
       "id": "check-warm",
       "label": "Check, nothing changed",
       "sergeant": {
-       "median": 0.045437649999999996,
+       "median": 0.0421772,
        "work": {
         "reused": 5027,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.16261655,
-       "ratio": 3.553500220457163,
+       "median": 0.14655865,
+       "ratio": 3.442758833233925,
        "work": null
       },
       "compiler": {
-       "median": 0.14407995,
-       "ratio": 3.156538823282647,
+       "median": 0.13180615,
+       "ratio": 3.1609826538836137,
        "work": null
       },
       "rivals": {
@@ -2047,20 +2047,20 @@ window.BENCHMARKS = {
       "id": "check-hub",
       "label": "Check after editing a shared file",
       "sergeant": {
-       "median": 0.0854275,
+       "median": 0.0866658,
        "work": {
         "reused": 5022,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.14372685000000002,
-       "ratio": 1.67856486769585,
+       "median": 0.1437447,
+       "ratio": 1.686495336602629,
        "work": null
       },
       "compiler": {
-       "median": 0.1765143,
-       "ratio": 2.042780933108343,
+       "median": 0.17905664999999998,
+       "ratio": 2.1048041995619893,
        "work": null
       },
       "rivals": {
@@ -2074,20 +2074,20 @@ window.BENCHMARKS = {
       "id": "check-hub-body",
       "label": "Check after editing inside a function",
       "sergeant": {
-       "median": 0.08183965,
+       "median": 0.08649015,
        "work": {
         "reused": 5022,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.13947075,
-       "ratio": 1.700528521977786,
+       "median": 0.14518625000000002,
+       "ratio": 1.6763588502916362,
        "work": null
       },
       "compiler": {
-       "median": 0.15187975,
-       "ratio": 1.8825020227819074,
+       "median": 0.15691685,
+       "ratio": 1.8142674463326132,
        "work": null
       },
       "rivals": {
@@ -2101,20 +2101,20 @@ window.BENCHMARKS = {
       "id": "check-leaf",
       "label": "Check after editing a leaf file",
       "sergeant": {
-       "median": 0.09562504999999999,
+       "median": 0.10004375,
        "work": {
         "reused": 5022,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.1426561,
-       "ratio": 1.52068762323632,
+       "median": 0.1455615,
+       "ratio": 1.453476228592327,
        "work": null
       },
       "compiler": {
-       "median": 0.15945725,
-       "ratio": 1.6614036753765173,
+       "median": 0.16605845,
+       "ratio": 1.6611536748188735,
        "work": null
       },
       "rivals": {
@@ -2128,20 +2128,20 @@ window.BENCHMARKS = {
       "id": "check-leaf-daemon",
       "label": "The same, daemon running",
       "sergeant": {
-       "median": 0.06651504999999999,
+       "median": 0.0710146,
        "work": {
         "reused": 5022,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.1392953,
-       "ratio": 2.1973675095006113,
+       "median": 0.14409945000000002,
+       "ratio": 2.0989718561250696,
        "work": null
       },
       "compiler": {
-       "median": 0.15939535,
-       "ratio": 2.4580870359902898,
+       "median": 0.1683579,
+       "ratio": 2.493395250449435,
        "work": null
       },
       "rivals": {
@@ -2155,7 +2155,7 @@ window.BENCHMARKS = {
       "id": "check-fresh",
       "label": "Check in a fresh checkout, cache shared",
       "sergeant": {
-       "median": 0.0410073,
+       "median": 0.0446451,
        "work": {
         "reused": 5027,
         "ran": 0
@@ -2174,15 +2174,15 @@ window.BENCHMARKS = {
       "id": "test-cold",
       "label": "Test, cold",
       "sergeant": {
-       "median": 0.17504625000000001,
+       "median": 0.1852375,
        "work": {
         "reused": 0,
         "ran": 200
        }
       },
       "plain": {
-       "median": 0.18212299999999998,
-       "ratio": 1.0366694613430525,
+       "median": 0.1895502,
+       "ratio": 1.0072773133028368,
        "work": {
         "reused": 0,
         "ran": 200
@@ -2200,15 +2200,15 @@ window.BENCHMARKS = {
       "id": "test-warm",
       "label": "Test, nothing changed",
       "sergeant": {
-       "median": 0.0434566,
+       "median": 0.0466737,
        "work": {
         "reused": 200,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.1727053,
-       "ratio": 3.932586783648617,
+       "median": 0.18026185,
+       "ratio": 3.8516590933124606,
        "work": {
         "reused": 0,
         "ran": 200
@@ -2226,7 +2226,7 @@ window.BENCHMARKS = {
       "id": "test-fresh",
       "label": "Test in a fresh checkout, cache shared",
       "sergeant": {
-       "median": 0.04742565,
+       "median": 0.050789299999999996,
        "work": {
         "reused": 200,
         "ran": 0
@@ -2245,15 +2245,15 @@ window.BENCHMARKS = {
       "id": "test-hub",
       "label": "Test after editing a shared file",
       "sergeant": {
-       "median": 0.1331802,
+       "median": 0.13867915,
        "work": {
         "reused": 142,
         "ran": 58
        }
       },
       "plain": {
-       "median": 0.17705765,
-       "ratio": 1.3205011063951724,
+       "median": 0.1853649,
+       "ratio": 1.3128242050672605,
        "work": {
         "reused": 0,
         "ran": 200
@@ -2271,15 +2271,15 @@ window.BENCHMARKS = {
       "id": "test-leaf",
       "label": "Test after editing a leaf file",
       "sergeant": {
-       "median": 0.0438121,
+       "median": 0.045033699999999996,
        "work": {
         "reused": 200,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.1728271,
-       "ratio": 3.9447453698956605,
+       "median": 0.18070609999999998,
+       "ratio": 4.005932686228325,
        "work": {
         "reused": 0,
         "ran": 200
@@ -2304,20 +2304,20 @@ window.BENCHMARKS = {
       "id": "check-cold",
       "label": "Check, cold",
       "sergeant": {
-       "median": 0.67757215,
+       "median": 0.69376145,
        "work": {
         "reused": 0,
         "ran": 50252
        }
       },
       "plain": {
-       "median": 0.5018755500000001,
-       "ratio": 0.7507364210412995,
+       "median": 0.5439243,
+       "ratio": 0.7830593708927651,
        "work": null
       },
       "compiler": {
-       "median": 0.6693910000000001,
-       "ratio": 0.9913265590941669,
+       "median": 0.67995095,
+       "ratio": 0.9779474268829005,
        "work": null
       },
       "rivals": {
@@ -2331,20 +2331,20 @@ window.BENCHMARKS = {
       "id": "types-cold",
       "label": "Types alone, cold",
       "sergeant": {
-       "median": 0.8793694000000001,
+       "median": 0.9250817499999999,
        "work": {
         "reused": 0,
         "ran": 10050
        }
       },
       "plain": {
-       "median": 0.48451465,
-       "ratio": 0.5503332409537154,
+       "median": 0.510286,
+       "ratio": 0.5412187402951423,
        "work": null
       },
       "compiler": {
-       "median": 0.65590445,
-       "ratio": 0.7441370536558574,
+       "median": 0.6782834499999999,
+       "ratio": 0.7304819209343738,
        "work": null
       },
       "rivals": {
@@ -2358,20 +2358,20 @@ window.BENCHMARKS = {
       "id": "check-warm",
       "label": "Check, nothing changed",
       "sergeant": {
-       "median": 0.12252775,
+       "median": 0.12921805,
        "work": {
         "reused": 50252,
         "ran": 0
        }
       },
       "plain": {
-       "median": 0.49540170000000006,
-       "ratio": 4.051698867751421,
+       "median": 0.5264985,
+       "ratio": 4.075210524627194,
        "work": null
       },
       "compiler": {
-       "median": 0.6187088000000001,
-       "ratio": 5.000396732816903,
+       "median": 0.6380764,
+       "ratio": 4.954355279426587,
        "work": null
       },
       "rivals": {
@@ -2385,20 +2385,20 @@ window.BENCHMARKS = {
       "id": "check-hub",
       "label": "Check after editing a shared file",
       "sergeant": {
-       "median": 0.2649173,
+       "median": 0.27552885000000005,
        "work": {
         "reused": 50247,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.5189608,
-       "ratio": 1.964786821734287,
+       "median": 0.52348965,
+       "ratio": 1.8877007171714344,
        "work": null
       },
       "compiler": {
-       "median": 1.08782375,
-       "ratio": 4.14294601608358,
+       "median": 1.1270516499999998,
+       "ratio": 4.080424417718276,
        "work": null
       },
       "rivals": {
@@ -2412,20 +2412,20 @@ window.BENCHMARKS = {
       "id": "check-hub-body",
       "label": "Check after editing inside a function",
       "sergeant": {
-       "median": 0.26588795,
+       "median": 0.27796350000000003,
        "work": {
         "reused": 50247,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.5076151499999999,
-       "ratio": 1.9112262670201952,
+       "median": 0.526856,
+       "ratio": 1.9002324278103806,
        "work": null
       },
       "compiler": {
-       "median": 0.7897592499999999,
-       "ratio": 2.965356636044813,
+       "median": 0.8156662,
+       "ratio": 2.9698968652501505,
        "work": null
       },
       "rivals": {
@@ -2439,20 +2439,20 @@ window.BENCHMARKS = {
       "id": "check-leaf",
       "label": "Check after editing a leaf file",
       "sergeant": {
-       "median": 0.2707777,
+       "median": 0.27768775,
        "work": {
         "reused": 50247,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.5078809,
-       "ratio": 1.8919861698083174,
+       "median": 0.5353725,
+       "ratio": 1.9249484412623437,
        "work": null
       },
       "compiler": {
-       "median": 0.92093325,
-       "ratio": 3.4208154855880237,
+       "median": 0.9759515999999999,
+       "ratio": 3.495710443056197,
        "work": null
       },
       "rivals": {
@@ -2466,20 +2466,20 @@ window.BENCHMARKS = {
       "id": "check-leaf-daemon",
       "label": "The same, daemon running",
       "sergeant": {
-       "median": 0.13594879999999998,
+       "median": 0.1762492,
        "work": {
         "reused": 50247,
         "ran": 5
        }
       },
       "plain": {
-       "median": 0.5052616999999999,
-       "ratio": 3.7269551274635155,
+       "median": 0.5329139,
+       "ratio": 2.9735867736412036,
        "work": null
       },
       "compiler": {
-       "median": 0.93535205,
-       "ratio": 6.9059233041916155,
+       "median": 0.95812975,
+       "ratio": 5.406027109373489,
        "work": null
       },
       "rivals": {
@@ -2493,7 +2493,7 @@ window.BENCHMARKS = {
       "id": "check-fresh",
       "label": "Check in a fresh checkout, cache shared",
       "sergeant": {
-       "median": 0.13566185,
+       "median": 0.13908605,
        "work": {
         "reused": 50252,
         "ran": 0
@@ -2512,15 +2512,15 @@ window.BENCHMARKS = {
       "id": "test-cold",
       "label": "Test, cold",
       "sergeant": {
-       "median": 0.43034695,
+       "median": 0.44982955,
        "work": {
         "reused": 0,
         "ran": 2000
        }
       },
       "plain": {
-       "median": 1.60697575,
-       "ratio": 3.6477234774041776,
+       "median": 1.68050725,
+       "ratio": 3.7122598887905585,
        "work": {
         "reused": 0,
         "ran": 2000
@@ -2538,15 +2538,15 @@ window.BENCHMARKS = {
       "id": "test-warm",
       "label": "Test, nothing changed",
       "sergeant": {
-       "median": 0.1301714,
+       "median": 0.1321053,
        "work": {
         "reused": 2000,
         "ran": 0
        }
       },
       "plain": {
-       "median": 1.553112,
-       "ratio": 12.018314131690053,
+       "median": 1.58690255,
+       "ratio": 12.001299834682897,
        "work": {
         "reused": 0,
         "ran": 2000
@@ -2564,7 +2564,7 @@ window.BENCHMARKS = {
       "id": "test-fresh",
       "label": "Test in a fresh checkout, cache shared",
       "sergeant": {
-       "median": 0.1531444,
+       "median": 0.1589722,
        "work": {
         "reused": 2000,
         "ran": 0
@@ -2583,15 +2583,15 @@ window.BENCHMARKS = {
       "id": "test-hub",
       "label": "Test after editing a shared file",
       "sergeant": {
-       "median": 0.37380444999999995,
+       "median": 0.4074914,
        "work": {
         "reused": 1315,
         "ran": 685
        }
       },
       "plain": {
-       "median": 1.6204302,
-       "ratio": 4.352804131558829,
+       "median": 1.70909945,
+       "ratio": 4.208542020513776,
        "work": {
         "reused": 0,
         "ran": 2000
@@ -2609,15 +2609,15 @@ window.BENCHMARKS = {
       "id": "test-leaf",
       "label": "Test after editing a leaf file",
       "sergeant": {
-       "median": 0.1278432,
+       "median": 0.13659215000000002,
        "work": {
         "reused": 2000,
         "ran": 0
        }
       },
       "plain": {
-       "median": 1.5722870000000002,
-       "ratio": 12.30481384018457,
+       "median": 1.65841,
+       "ratio": 12.008318143736194,
        "work": {
         "reused": 0,
         "ran": 2000
