@@ -635,8 +635,8 @@ jobs:
       - uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.25.0
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.25.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.25.1
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.25.1
 ```
 
 To share results between CI runs and laptops, set `SGT_REMOTE_CACHE` to an HTTP cache such as
