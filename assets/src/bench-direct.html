@@ -24,7 +24,7 @@
   const longest = Math.max(...runs.flatMap(([, run]) => big(run).rows
     .filter((row) => ids.includes(row.id))
     .flatMap((row) => [row.sergeant.median, row.plain.median])));
-  const scale = Chart.log(0.05, Math.max(20, longest));
+  const scale = Chart.log(0.01, Math.max(20, longest));
   const ticks = [0.1, 1, 10];
   let html = runs.map(([name]) => `<div class="colhead">${name}</div>`).join("");
   for (const id of ids) {

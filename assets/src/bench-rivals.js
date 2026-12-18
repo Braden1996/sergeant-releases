@@ -10,8 +10,8 @@ document.getElementById("title").textContent = verb === "check"
   : "sgt test against other build systems";
 document.getElementById("sub").textContent =
   "Two generated TypeScript monorepos. Log scale: each gridline is ten times the one before. Lower is better.";
-const scale = Chart.log(0.02, 120);
-const ticks = [0.1, 1, 10, 100];
+const scale = Chart.log(0.005, 120);
+const ticks = [0.01, 0.1, 1, 10, 100];
 let html = linux.sizes
   .map((s) => `<div class="colhead">${fmt(s.files)} files · ${s.units} packages · ${fmt(s.tests)} test files</div>`)
   .join("");

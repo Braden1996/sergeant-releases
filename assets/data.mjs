@@ -16,6 +16,26 @@ const linuxDirect = await readFile(join(runs, "results.json"), "utf8").then(JSON
   throw error;
 });
 const windows = JSON.parse(await readFile(join(runs, "windows.json"), "utf8"));
+const vitest = JSON.parse(await readFile(join(runs, "vitest-windows.json"), "utf8"));
+if (process.argv.includes("--release")) {
+  for (const run of [linux, linuxDirect, windows, vitest]) {
+    if (!/^[0-9a-f]{40}$/.test(run.commit) || run.commit !== linux.commit ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(run.date) || run.sizes.length !== 2 ||
+        run.rounds < 6 || run.cold_rounds < 6) {
+      throw new Error("Expected two sizes and six rounds from the same release commit in all four runs");
+    }
+    for (const { rows } of run.sizes) {
+      for (const row of rows) {
+        const count = row.id.endsWith("-cold") ? run.cold_rounds : run.rounds;
+        for (const sample of [row.sergeant, row.plain, row.compiler, ...Object.values(row.rivals ?? {})]) {
+          if (sample && (sample.seconds.length !== count || sample.seconds.some((s) => !(s > 0)) || !(sample.median > 0))) {
+            throw new Error(`Invalid timing for ${run.commit} ${row.id}`);
+          }
+        }
+      }
+    }
+  }
+}
 
 export const SITUATIONS = {
   "check-cold": "Check, cold",
@@ -148,5 +168,10 @@ if (process.argv.includes("--tables")) {
       }
       console.log(`\n<!-- ${name} direct ${s.files} -->\n#### ${title}\n\n${plainTable(s)}`);
     }
+  }
+  for (const fixture of vitest.sizes) {
+    const s = size(vitest, fixture);
+    const rows = s.rows.filter((row) => row.id.startsWith("test-"));
+    console.log(`\n<!-- windows vitest ${s.files} -->\n#### ${count(s.files)} files in ${s.units} units, ${count(s.tests)} Vitest files\n\n${plainTable({ rows })}`);
   }
 }

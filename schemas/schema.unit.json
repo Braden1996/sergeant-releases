@@ -68,6 +68,13 @@
         "type": "string"
       }
     },
+    "writes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Folders of the unit, from its root, that its build generates files into, such as `src/content/docs/api`. A sealed build may write there."
+    },
     "reads": {
       "type": "array",
       "items": {

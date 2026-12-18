@@ -4,7 +4,10 @@ description: Install a SHA-256-verified Sergeant release and optionally configur
 inputs:
   version:
     description: Sergeant release tag or latest.
-    default: latest
+    default: v0.27.0
+  use-path:
+    description: Use a preinstalled sgt from PATH. Check its version against the requested tag.
+    default: 'false'
   repository:
     description: GitHub repository serving Sergeant releases.
     default: Braden1996/sergeant-releases
@@ -30,8 +33,22 @@ runs:
           exit 1
         fi
 
+    - name: Verify the preinstalled Sergeant
+      if: inputs.use-path == 'true'
+      shell: bash
+      env:
+        SGT_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        actual="$(sgt --version)"
+        echo "$actual"
+        if [[ "$SGT_VERSION" != latest && "$actual" != "sgt ${SGT_VERSION#v}" ]]; then
+          echo "Expected Sergeant $SGT_VERSION on PATH." >&2
+          exit 1
+        fi
+
     - name: Install Sergeant on Linux or macOS
-      if: runner.os != 'Windows'
+      if: runner.os != 'Windows' && inputs.use-path != 'true'
       shell: bash
       env:
         SGT_VERSION: ${{ inputs.version }}
@@ -42,7 +59,7 @@ runs:
         printf '%s\n' "$SGT_INSTALL" >> "$GITHUB_PATH"
 
     - name: Install Sergeant on Windows
-      if: runner.os == 'Windows'
+      if: runner.os == 'Windows' && inputs.use-path != 'true'
       shell: pwsh
       env:
         SGT_VERSION: ${{ inputs.version }}

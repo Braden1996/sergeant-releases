@@ -6,7 +6,7 @@ This directory holds the recorded benchmark runs rendered into the top-level
 - `rivals.json` — Linux comparison against Turborepo, Nx, Moon, and Bazel
 - `results.json` — Linux comparison against the direct tools (OXC, declarations, TSRS, Bun)
 - `windows.json` — Windows comparison against the direct tools (Bun)
-- `vitest-windows.json` — Windows comparison against direct `vitest run` on 200 `*.node.test.ts` files
+- `vitest-windows.json` — Windows comparison against direct `vitest run` on 200 and 2,000 test files
 
 ## Rebuilding the benchmark charts
 
@@ -18,5 +18,5 @@ cd assets
 pnpm install --frozen-lockfile
 pnpm exec playwright install chromium
 pnpm build bench-headline bench-check bench-test bench-direct
-node data.mjs --tables
+node data.mjs --release --tables
 ```

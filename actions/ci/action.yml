@@ -2,6 +2,12 @@ name: Sergeant CI
 description: Run the frozen install, check, test, and build with Sergeant.
 
 inputs:
+  profile:
+    description: Run this profile after installation. The profile controls the check, test and build steps.
+    default: ''
+  since:
+    description: Base revision available in the checkout for an affected profile.
+    default: ''
   install:
     description: Run the frozen dependency install.
     default: 'true'
@@ -28,6 +34,8 @@ runs:
       shell: bash
       working-directory: ${{ inputs.working-directory }}
       env:
+        SGT_CI_PROFILE: ${{ inputs.profile }}
+        SGT_CI_SINCE: ${{ inputs.since }}
         SGT_CI_INSTALL: ${{ inputs.install }}
         SGT_CI_CHECK: ${{ inputs.check }}
         SGT_CI_TEST: ${{ inputs.test }}
@@ -37,7 +45,16 @@ runs:
         set -euo pipefail
         extra_args="${SGT_CI_EXTRA_ARGS:-}"
         read -r -a args <<< "${extra_args//$'\n'/ }"
+        if [[ -n "${SGT_CI_SINCE:-}" && -z "${SGT_CI_PROFILE:-}" ]]; then
+          echo "The since input requires a profile." >&2
+          exit 1
+        fi
         if [[ "$SGT_CI_INSTALL" == true ]]; then sgt --no-daemon ${args[@]+"${args[@]}"} install --frozen; fi
+        if [[ -n "${SGT_CI_PROFILE:-}" ]]; then
+          plan=(ci run "--profile=$SGT_CI_PROFILE")
+          if [[ -n "${SGT_CI_SINCE:-}" ]]; then plan+=("--since=$SGT_CI_SINCE"); fi
+          exec sgt --no-daemon ${args[@]+"${args[@]}"} "${plan[@]}"
+        fi
         if [[ "$SGT_CI_CHECK" == true ]]; then sgt --no-daemon ${args[@]+"${args[@]}"} check; fi
         if [[ "$SGT_CI_TEST" == true ]]; then sgt --no-daemon ${args[@]+"${args[@]}"} test; fi
         if [[ "$SGT_CI_BUILD" == true ]]; then sgt --no-daemon ${args[@]+"${args[@]}"} build; fi
