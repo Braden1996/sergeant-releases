@@ -168,6 +168,165 @@
         }
       }
     },
+    "unused": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "entryExports": {
+          "enum": [
+            "auto",
+            "public",
+            "internal"
+          ]
+        },
+        "autoEntries": {
+          "type": "boolean"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ignore": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rules": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "files": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "exports": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "types": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "dependencies": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "units": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "testOnly": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "devOnly": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "declarations": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "members": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "reexports": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "publicItems": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "rustSymbols": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "features": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            },
+            "subsystems": {
+              "enum": [
+                "off",
+                "warn",
+                "error"
+              ]
+            }
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "rule",
+              "name",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rule": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
     "uncached": {
       "oneOf": [
         {
