@@ -4,7 +4,7 @@ description: Install a SHA-256-verified Sergeant release and optionally configur
 inputs:
   version:
     description: Sergeant release tag or latest.
-    default: v0.29.0
+    default: v0.29.1
   use-path:
     description: Use a preinstalled sgt from PATH. Check its version against the requested tag.
     default: 'false'
