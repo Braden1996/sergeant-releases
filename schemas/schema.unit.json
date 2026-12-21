@@ -396,9 +396,41 @@
           },
           "inputs": {
             "type": "array",
-            "description": "Input file globs hashed into the task cache key (prefix `!` to negate).",
+            "description": "Files to hash and stage. Prefix a glob with `!` to exclude earlier matches.",
             "items": {
-              "type": "string"
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "deps"
+                  ],
+                  "properties": {
+                    "deps": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "File or glob and all transitively imported workspace files."
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "project"
+                  ],
+                  "properties": {
+                    "project": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Workspace package name or root, including all files and their imports."
+                    }
+                  }
+                }
+              ]
             }
           },
           "outputs": {
@@ -470,7 +502,7 @@
               "live",
               "watch"
             ],
-            "description": "Execution mode: `isolated` (hermetic snapshot, cached), `live` (workspace cwd, uncached by default), or `watch` (continuous long-running process)."
+            "description": "Isolated tasks run in a snapshot. Live checks run directly in the workspace or unit, always uncached and without staged inputs or outputs. Watch mode is for continuous tasks only."
           },
           "lane": {
             "type": "string",
@@ -512,9 +544,41 @@
           },
           "inputs": {
             "type": "array",
-            "description": "Input file globs hashed into the task cache key (prefix `!` to negate).",
+            "description": "Files to hash and stage. Prefix a glob with `!` to exclude earlier matches.",
             "items": {
-              "type": "string"
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "deps"
+                  ],
+                  "properties": {
+                    "deps": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "File or glob and all transitively imported workspace files."
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "project"
+                  ],
+                  "properties": {
+                    "project": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Workspace package name or root, including all files and their imports."
+                    }
+                  }
+                }
+              ]
             }
           },
           "outputs": {
@@ -586,7 +650,7 @@
               "live",
               "watch"
             ],
-            "description": "Execution mode: `isolated` (hermetic snapshot, cached), `live` (workspace cwd, uncached by default), or `watch` (continuous long-running process)."
+            "description": "Isolated tasks run in a snapshot. Live checks run directly in the workspace or unit, always uncached and without staged inputs or outputs. Watch mode is for continuous tasks only."
           },
           "lane": {
             "type": "string",
@@ -628,9 +692,41 @@
           },
           "inputs": {
             "type": "array",
-            "description": "Input file globs hashed into the task cache key (prefix `!` to negate).",
+            "description": "Files to hash and stage. Prefix a glob with `!` to exclude earlier matches.",
             "items": {
-              "type": "string"
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "deps"
+                  ],
+                  "properties": {
+                    "deps": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "File or glob and all transitively imported workspace files."
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "project"
+                  ],
+                  "properties": {
+                    "project": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Workspace package name or root, including all files and their imports."
+                    }
+                  }
+                }
+              ]
             }
           },
           "outputs": {
@@ -702,7 +798,7 @@
               "live",
               "watch"
             ],
-            "description": "Execution mode: `isolated` (hermetic snapshot, cached), `live` (workspace cwd, uncached by default), or `watch` (continuous long-running process)."
+            "description": "Isolated tasks run in a snapshot. Live checks run directly in the workspace or unit, always uncached and without staged inputs or outputs. Watch mode is for continuous tasks only."
           },
           "lane": {
             "type": "string",

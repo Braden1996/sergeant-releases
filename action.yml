@@ -1,9 +1,9 @@
 # Installs Sergeant (`sgt`) across Linux, macOS, and Windows from the public releases repository,
 # with optional toolchain bootstrapping (`mise`, Luau tools) and Linux userns sealing setup.
 #
-#   - uses: Braden1996/sergeant-releases@v0.28.0
+#   - uses: Braden1996/sergeant-releases@v0.29.0
 #     with:
-#       version: v0.28.0
+#       version: v0.29.0
 #       seal-sysctl: true
 #       luau-tools: true
 name: Setup Sergeant
@@ -11,9 +11,9 @@ description: Install sgt and optionally configure sealing, Luau tools, and mise 
 
 inputs:
   version:
-    description: Sergeant release tag to install (e.g. `v0.28.0`), or `latest`.
+    description: Sergeant release tag to install (e.g. `v0.29.0`), or `latest`.
     required: false
-    default: v0.28.0
+    default: v0.29.0
   repository:
     description: GitHub repository serving Sergeant releases.
     required: false
@@ -72,6 +72,13 @@ runs:
         & (Join-Path $env:GITHUB_ACTION_PATH 'install.ps1')
         $bin = Join-Path $env:LOCALAPPDATA 'sergeant\bin'
         if (Test-Path $bin) { Add-Content -Path $env:GITHUB_PATH -Value $bin }
+
+    - name: Install locked Sergeant providers
+      shell: bash
+      run: |
+        if [ -f sergeant.lock ]; then
+          sgt providers install --frozen
+        fi
 
     - name: Enable unprivileged user namespaces on Linux
       if: runner.os == 'Linux' && inputs.seal-sysctl == 'true'
