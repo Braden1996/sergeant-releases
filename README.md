@@ -24,34 +24,45 @@
 
 # Sergeant
 
-Sergeant checks, tests and builds monorepos. A monorepo is one repository that holds many packages, such as a web app, a
-few services and the libraries they share.
+**Edit a shared file in a monorepo of 10,000 files, and see every type, lint and format problem in 135 ms.** In
+[our benchmark](docs/benchmarks/README.md), that is 13 times faster than Turborepo and 47 times faster than Nx.
 
-When you edit a file, Sergeant finds the code that uses it. It checks and tests only that code, and reuses its earlier
-results for everything else. You do not have to tell it which files depend on each other, because it reads your imports.
+Sergeant checks, tests and builds monorepos: repositories that hold many packages, such as a web app, a few services and
+the libraries they share. It reads your code, so it knows which files an edit can affect. It does that work and reuses
+everything else.
 
-```console
-$ sgt check
-ok: fmt, lint, decl, types and boundaries on 19 files
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/race-dark.svg">
+    <img alt="Time to check 10,050 TypeScript files in 250 packages after one edit to a shared file. Sergeant 135 ms, Turborepo 1.79 s, Bazel 3.64 s, moon 4.67 s, Nx 6.45 s." src="assets/race-light.svg" width="100%">
+  </picture>
+</p>
 
-$ sgt test        # after an edit to orders.ts
-ok: test on 3 files, 1 run and 2 already passed
-```
+One fast program, written in Rust, does the work of a task runner, a type checker, a linter, a formatter and an unused
+code finder. It works with TypeScript, JavaScript, Rust and Luau, and it is free to use.
 
-It works with TypeScript, JavaScript, Rust and Luau. It is one program, written in Rust, and it is free to use.
+**On this page:** [Why Sergeant](#why-sergeant) · [How it works](#how-it-works) · [Quick start](#quick-start) ·
+[What you get](#what-you-get) · [Speed](#speed) · [Other build systems](#other-build-systems) ·
+[Coding agents](#coding-agents) · [CI](#ci) · [Is it right for you?](#is-it-right-for-you) · [Questions](#questions)
 
-**On this page:** [The problem](#the-problem) · [Is it right for you?](#is-it-right-for-you) ·
-[Quick start](#quick-start) · [What you get](#what-you-get) · [Speed](#speed) ·
-[Other build systems](#other-build-systems) · [Coding agents](#coding-agents) · [CI](#ci) · [Questions](#questions)
+## Why Sergeant
 
-## The problem
+- **You stop waiting for work that you have already done.** Edit one file, and Sergeant checks that file and the files
+  that it can affect. Every other result is ready immediately.
+- **You do not describe your repository twice.** Your imports already say what depends on what. Sergeant reads them, so
+  you do not keep a list of source inputs for each task.
+- **You get one tool and one list of problems.** Types, lint rules, formatting and imports between packages come from
+  one command.
+- **Your team and your agents share the work.** When one Git worktree has a result, every other worktree on the computer
+  has it too. Add a shared cache, and CI and your team have it as well.
+- **You can trust a fast answer.** Tests run with only the files that Sergeant knows about, so a hidden dependency fails
+  instead of giving you an old result. `sgt log` tells you why each test ran.
 
-As a monorepo grows, checks get slow. A **build system** helps because it remembers results. If nothing that a task
-depends on has changed, the build system skips the task.
+## How it works
 
-Most build systems for TypeScript remember one result for each package. If you edit one file in a shared package, they run
-the tasks for that package again. By default, they also run the tasks for every package that depends on it. Most of that
-work gives the same answer as before.
+Most build systems for TypeScript remember one result for each package. Edit one file in a shared package, and by default
+they run the tasks again for that package and for every package that depends on it. Most of that work gives the same
+answer as before.
 
 Sergeant remembers a result for each file. In this example, only `cart.ts` and `checkout.ts` import `price.ts`:
 
@@ -62,27 +73,13 @@ Sergeant remembers a result for each file. In this example, only `cart.ts` and `
   </picture>
 </p>
 
-It can often do less than that. If you change the inside of a function but not its types, the files that import it cannot
-have a new type error. Sergeant then checks the types of one file. For this to work, the exported function must state its
-types.
+It often does even less. If you change the inside of a function but not its types, the files that import it cannot have a
+new type error, so Sergeant checks the types of one file. For this to work, the exported function must state its types.
+
+It can do this because the parser, type checker, linter and formatter are inside Sergeant. A build system that only starts
+other tools gets one answer for the whole package, so that is what it stores.
 
 [How Sergeant decides what to run](https://sergeant.build/docs/concepts/how-it-works/)
-
-## Is it right for you?
-
-Sergeant knows a few languages well and has strict defaults. It suits some repositories much better than others.
-
-| | Your repository |
-| --- | --- |
-| **Works well** | A TypeScript monorepo with shared packages that many others import<br>TypeScript together with Rust or Luau<br>Tests on Bun or Vitest, and packages from pnpm or Bun<br>Several people or coding agents who work at the same time |
-| **Works, with limits** | **Next.js apps.** Checks and tests are reused, but `next build` runs every time<br>**npm and Yarn workspaces.** A lockfile change runs more tests than it does with pnpm or Bun<br>**Older code.** You start with a list of known problems and reduce it over time<br>**macOS and Windows.** Results are reused on your machine, but only Linux can add test and build results to a shared cache |
-| **Choose something else** | Code that is mostly Python, Go, Java, C++ or .NET<br>One small app, where a full run already takes a few seconds<br>CI time that is mostly one large `next build` or bundle<br>A team that needs paid support, or a tool with a long history |
-
-Not sure? [Check your repository](https://sergeant.build/fit/) against the longer list.
-
-> [!NOTE]
-> Sergeant is early software with one maintainer. Releases are frequent, and settings can change between them. Pin the
-> version, and keep your current checks in CI until you trust the new ones.
 
 ## Quick start
 
@@ -179,29 +176,30 @@ browser extensions and World of Warcraft addons. See [all plugins](https://serge
 
 ## Speed
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/race-dark.svg">
-    <img alt="Time to check 10,050 TypeScript files in 250 packages after one edit to a shared file. Sergeant 135 ms, Turborepo 1.79 s, Bazel 3.64 s, moon 4.67 s, Nx 6.45 s." src="assets/race-light.svg" width="100%">
-  </picture>
-</p>
+We measured a workspace of 10,050 TypeScript files in 250 packages, on Linux.
 
-Sergeant is not faster at everything. In the same workspace:
+- **Sergeant was faster than Nx, moon and Bazel in every situation that we measured.**
+- **It was faster than Turborepo in 9 of 11 situations.** One was too close to call. Turborepo won the other, a check
+  after an edit to a file that nothing imports: 132 ms against 168 ms.
+- **It is fast before the cache helps.** The first check took 354 ms. Turborepo, the next fastest, took 1.82 s.
+- **It is fast in a new checkout.** With a cache that already held the results, a check took 54 ms and all 2,000 test
+  files took 102 ms.
 
-- **After an edit to a file that nothing imports,** Turborepo took 132 ms and Sergeant took 168 ms.
-- **On a first run with an empty cache,** the tools on their own took 187 ms and Sergeant took 285 ms.
+If you run the tools yourself, with no build system, the first check is about 0.1 s faster. Every check after that was
+faster with Sergeant.
 
-This is our own benchmark. The code is generated and has a layout that suits Sergeant. The other build systems keep one
-result per package, as they do by default. Use it to see the pattern, then measure your own repository.
-[Every result, the method and the raw timings](docs/benchmarks/README.md)
+This is our own benchmark, with generated code in a layout that suits Sergeant and each build system's usual result per
+package. [Every result, the method and the raw timings](docs/benchmarks/README.md) are public, so you can judge them for
+yourself.
 
 ## Other build systems
 
-These are all good tools. The main difference is what each one remembers.
+These are all good tools, but of the five, only Sergeant remembers a result for each file by default. That is why an edit to
+a shared file costs so little.
 
 | | Remembers a result for | Languages | Choose it when |
 | --- | --- | --- | --- |
-| **Sergeant** | One file | TypeScript, JavaScript, Rust, Luau | Checks and tests take most of your time, and shared packages cause most of the reruns |
+| **Sergeant** | One file | TypeScript, JavaScript, Rust, Luau | You want the fastest answer after each edit, from one tool that reads your imports |
 | [**Turborepo**](https://turborepo.dev) | One task in one package | Mainly TypeScript and JavaScript | You want your scripts cached as they are, or most of your CI time is `next build` |
 | [**Nx**](https://nx.dev) | One task in one project | TypeScript, JavaScript, Java, .NET, and more with plugins | You want code generators, or a hosted service that spreads CI over many machines |
 | [**moon**](https://moonrepo.dev) | One task in one project | Many | You want the build tool to install language versions for you |
@@ -258,6 +256,22 @@ jobs:
 To share results with developers too, use [your own cache server](https://sergeant.build/docs/guides/remote-cache/). For
 other CI services, and for slow runs that you want to split, read the
 [CI guide](https://sergeant.build/docs/guides/ci/).
+
+## Is it right for you?
+
+Sergeant knows a few languages very well. That makes it an excellent choice for some repositories and the wrong one for
+others.
+
+| | Your repository |
+| --- | --- |
+| **An excellent fit** | A TypeScript monorepo with shared packages that many others import<br>TypeScript together with Rust or Luau<br>Tests on Bun or Vitest, and packages from pnpm or Bun<br>Several people or coding agents who work at the same time<br>Older code: record the problems you have today, and stop only the new ones |
+| **A good fit, with limits** | **Next.js apps.** Checks and tests are reused, but `next build` runs every time<br>**npm and Yarn workspaces.** A lockfile change runs more tests than it does with pnpm or Bun<br>**macOS and Windows.** Results are reused on your machine, but only Linux can add test and build results to a shared cache |
+| **Choose something else** | Code that is mostly Python, Go, Java, C++ or .NET<br>One small app, where a full run already takes a few seconds<br>CI time that is mostly one large `next build` or bundle<br>A team that needs paid support, or a tool with a long history |
+
+Not sure? [Check your repository](https://sergeant.build/fit/) against the longer list.
+
+Sergeant is young, has one maintainer and improves quickly. Settings can change between releases, so pin the version. You
+can run it beside your current build system until you trust it.
 
 ## Questions
 
