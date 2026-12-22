@@ -29,7 +29,7 @@
 
 Sergeant checks, tests and builds monorepos: repositories that hold many packages, such as a web app, a few services and
 the libraries they share. It reads your code, so it knows which files an edit can affect. It does that work and reuses
-everything else.
+everything else. In return, it asks you to follow a few strict rules.
 
 <p align="center">
   <picture>
@@ -41,7 +41,8 @@ everything else.
 One fast program, written in Rust, does the work of a task runner, a type checker, a linter, a formatter and an unused
 code finder. It works with TypeScript, JavaScript, Rust and Luau, and it is free to use.
 
-**On this page:** [Why Sergeant](#why-sergeant) · [How it works](#how-it-works) · [Quick start](#quick-start) ·
+**On this page:** [Why Sergeant](#why-sergeant) · [How it works](#how-it-works) ·
+[Fast because it is strict](#fast-because-it-is-strict) · [Quick start](#quick-start) ·
 [What you get](#what-you-get) · [Speed](#speed) · [Other build systems](#other-build-systems) ·
 [Coding agents](#coding-agents) · [CI](#ci) · [Is it right for you?](#is-it-right-for-you) · [Questions](#questions)
 
@@ -74,12 +75,42 @@ Sergeant remembers a result for each file. In this example, only `cart.ts` and `
 </p>
 
 It often does even less. If you change the inside of a function but not its types, the files that import it cannot have a
-new type error, so Sergeant checks the types of one file. For this to work, the exported function must state its types.
+new type error, so Sergeant checks the types of one file.
 
 It can do this because the parser, type checker, linter and formatter are inside Sergeant. A build system that only starts
 other tools gets one answer for the whole package, so that is what it stores.
 
 [How Sergeant decides what to run](https://sergeant.build/docs/concepts/how-it-works/)
+
+## Fast because it is strict
+
+Sergeant has firm opinions about how code should be written, and much of its speed comes from them. A tool that accepts
+any code has to guess what an edit can affect, and a safe guess means more work. If your code follows a few rules,
+Sergeant knows what an edit can affect and safely skips the rest.
+
+| The rule | What it gives you |
+| --- | --- |
+| **State the types of what a library exports** | After an edit inside a function, the files that import it need no new type check |
+| **Import a name from the file that defines it.** Only a package's public entry points can re-export | An edit reaches the files that use it, not every file behind a shared index |
+| **Do not let files import each other in a circle** | One edit cannot pull in a whole ring of files |
+| **Write each import path in full,** with no computed names | Sergeant can follow every import, so it does not have to run extra tests to be safe |
+| **Do not do work when a file is imported,** such as a network call | A test can depend on the functions it uses, not on everything in the file |
+| **List every package that you import** | A new package version reruns the work that uses it |
+
+`sgt check` enforces these rules, and each message says what to change.
+
+**TypeScript is held to a high standard.** Every package must use `strict`, `noUncheckedIndexedAccess`,
+`exactOptionalPropertyTypes`, `noImplicitOverride` and `verbatimModuleSyntax`. Luau is checked in strict mode, and Rust has
+a strict preset that you can turn on.
+
+**Nobody can switch a check off quietly.** Sergeant reports `@ts-ignore` and `eslint-disable` as problems. If you need an
+exception, `sgt allow` records it in one file with a reason, where a reviewer can see it.
+
+This matters most when agents write the code. They write quickly and need an answer just as quickly. The rules catch more
+mistakes before a person has to read them.
+
+[The TypeScript rules](https://sergeant.build/docs/guides/typescript/) ·
+[The rules between packages](https://sergeant.build/docs/guides/boundaries/)
 
 ## Quick start
 
@@ -210,8 +241,10 @@ says where each one is better than Sergeant.
 
 ## Coding agents
 
-An agent runs checks after almost every edit, and people often run several agents at once. Sergeant helps in three ways:
+An agent runs checks after almost every edit, and people often run several agents at once. Sergeant helps in four ways:
 
+- **Strict rules.** An agent cannot hide a mistake with a comment such as `@ts-ignore`, because Sergeant reports the
+  comment.
 - **Shared results.** All Git worktrees on a computer use one cache. If one agent has tested some code, the next agent
   gets that result immediately.
 - **Short output.** Sergeant prints the first 50 problems and counts the rest. Each problem comes with the command that
@@ -266,7 +299,7 @@ others.
 | --- | --- |
 | **An excellent fit** | A TypeScript monorepo with shared packages that many others import<br>TypeScript together with Rust or Luau<br>Tests on Bun or Vitest, and packages from pnpm or Bun<br>Several people or coding agents who work at the same time<br>Older code: record the problems you have today, and stop only the new ones |
 | **A good fit, with limits** | **Next.js apps.** Checks and tests are reused, but `next build` runs every time<br>**npm and Yarn workspaces.** A lockfile change runs more tests than it does with pnpm or Bun<br>**macOS and Windows.** Results are reused on your machine, but only Linux can add test and build results to a shared cache |
-| **Choose something else** | Code that is mostly Python, Go, Java, C++ or .NET<br>One small app, where a full run already takes a few seconds<br>CI time that is mostly one large `next build` or bundle<br>A team that needs paid support, or a tool with a long history |
+| **Choose something else** | Code that is mostly Python, Go, Java, C++ or .NET<br>One small app, where a full run already takes a few seconds<br>CI time that is mostly one large `next build` or bundle<br>A team that wants to keep its own code structure and does not want strict rules<br>A team that needs paid support, or a tool with a long history |
 
 Not sure? [Check your repository](https://sergeant.build/fit/) against the longer list.
 
