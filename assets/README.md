@@ -1,25 +1,24 @@
-# README assets
+# README graphics
 
-The banner and diagrams in the README are rendered from the pages in `src/`, so they draw
-the same anywhere GitHub shows them and can be changed by editing HTML, not pixels.
+These scripts draw the pictures in the README as SVG, once for a light page and once for a dark one.
 
 ```sh
 cd assets
 pnpm install --frozen-lockfile
-pnpm exec playwright install chromium   # once, or set CHROMIUM to a Chromium you have
-pnpm build                              # every image; `pnpm build bench-check` for one
+pnpm build                       # this repository
+pnpm build ../../sergeant        # this repository, and docs/assets in a checkout of the source
 ```
 
-Each page is rendered twice, for a light and a dark GitHub, as `<name>.png` and
-`<name>-dark.png`, at twice its size. A page whose `<body>` has `data-variants="single"`
-is rendered once. Fonts come from `node_modules`, pinned by `pnpm-lock.yaml`.
-
-For the benchmark chart and table commands, see [Rebuilding the benchmark charts](../README.md#rebuilding-the-benchmark-charts).
+To change the look, edit `theme.json`. It holds the colours, the fonts, the name and the file of the mark.
+The build also puts the badge colours and the mark into the badge addresses in both READMEs.
 
 | Source | What it draws |
 | --- | --- |
-| `src/banner.html` | The banner. |
-| `src/granularity.html` | Package-level against file-level reruns for one edit. |
-| `src/how-it-works.html` | Edit, trace, key, then reuse or run sealed. |
-| `src/agents.html` | Many worktrees sharing one machine, with the measured result. |
-| `src/theme.css`, `src/diagram.js` | Colours, fonts, and the edges between boxes. |
+| `src/banner.mjs` | The banner. The blocks are files, and three example edits play in turn |
+| `src/reach.mjs` | What one edit checks again, by package and by file |
+| `src/race.mjs` | One benchmark, played at real speed from `docs/benchmarks/rivals.json` |
+| `src/buttons.mjs` | The links under the banner |
+| `src/draw.mjs` | Text, the mark and the frame that the others share |
+
+GitHub does not load fonts for a picture, so text is drawn as outlines. The movement stops for people who
+ask their system for less motion.
