@@ -1,6 +1,6 @@
 // The banner. Every block is a file and every square of blocks is a package. A file is edited, the
 // files that import it light up, and the rest stay as they were.
-import { mark, mono, picture, text, theme } from "./draw.mjs";
+import { heading, logo, mono, picture, text } from "./draw.mjs";
 
 const WIDE = 1280;
 const TALL = 440;
@@ -37,7 +37,7 @@ function faces(x, y, tall) {
   return [points([back, east, front, west]), points([west, front, down(front), down(west)]), points([front, east, down(east), down(front)])];
 }
 
-export function banner(colours) {
+export function banner(colours, scheme) {
   const cycle = SCENES.length * SECONDS;
   const lit = new Map();
   SCENES.forEach(({ files }, scene) =>
@@ -81,14 +81,16 @@ export function banner(colours) {
       .join("");
   }).join("");
 
-  const logo = mark(64, 58, 46);
-  const { wght, wdth, tracking } = theme.wordmark;
-  const word = text(theme.name, { x: 64 + logo.width + 15, y: 94, size: 39, wght, wdth, tracking, fill: colours.ink });
+  const beams = SCENES.map(({ files: [edited] }, scene) => {
+    const [x, y] = over(edited);
+    return `<path class="on e${scene}" fill="url(#beam)" d="M${n(x - 9)} ${n(y)}L${n(x - 2)} 0h4L${n(x + 9)} ${n(y)}z"/>`;
+  }).join("");
+
   const lines = ["The build system", "that reads your code"].map((line, index) =>
-    text(line, { x: 62, y: 206 + index * 68, size: 66, wght: 630, wdth: 106, tracking: -0.042, fill: colours.ink }),
+    heading(line, { x: 62, y: 212 + index * 72, size: 78, fill: colours.ink }),
   );
   const about = ["Edit one file, and Sergeant checks only the files", "that use it. For TypeScript, Rust and Luau."].map((line, index) =>
-    text(line, { x: 64, y: 326 + index * 32, size: 23, wght: 430, fill: colours.body }),
+    text(line, { x: 64, y: 338 + index * 32, size: 23, wght: 430, fill: colours.body }),
   );
   const labels = SCENES.map(({ name, files }, scene) => {
     const start = mono(name, { x: WIDE - 40, y: TALL - 56, size: 21, wght: 600, fill: colours.ink, anchor: "end" });
@@ -98,7 +100,7 @@ export function banner(colours) {
 
   const at = (seconds) => `${((seconds / cycle) * 100).toFixed(2)}%`;
   const style = `
-    .t{fill:${colours.blockTop}} .l{fill:${colours.blockLeft}} .r{fill:${colours.blockRight}}
+    .t{fill:${colours.blockTop};stroke:${colours.blockEdge};stroke-width:.8;stroke-linejoin:round} .l{fill:${colours.blockLeft}} .r{fill:${colours.blockRight}}
     .w{fill:none;stroke:${colours.wire};stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 1}
     .on,.w,.s{opacity:0} .e0,.i0,.w0,.s0{opacity:1}
     @media (prefers-reduced-motion:no-preference){
@@ -122,12 +124,13 @@ export function banner(colours) {
     <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop stop-color="${colours.glow}" stop-opacity=".34"/><stop offset="1" stop-color="${colours.glow}" stop-opacity="0"/></radialGradient>
     <linearGradient id="fade"><stop offset=".45" stop-color="${colours.back}"/><stop offset=".68" stop-color="${colours.back}" stop-opacity="0"/></linearGradient>
     <radialGradient id="foot" cx="1" cy="1" r="1"><stop offset=".3" stop-color="${colours.back}" stop-opacity=".94"/><stop offset="1" stop-color="${colours.back}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="190"><stop stop-color="${colours.accent}" stop-opacity=".12"/><stop offset="1" stop-color="${colours.accent}" stop-opacity=".8"/></linearGradient>
   </defs>`;
   const body = `${defs}<g clip-path="url(#card)"><rect width="${WIDE}" height="${TALL}" fill="url(#sky)"/>
     <ellipse cx="960" cy="210" rx="470" ry="290" fill="url(#glow)"/>
-    ${field.join("")}${wires}
+    ${field.join("")}${beams}${wires}
     <rect width="${WIDE}" height="${TALL}" fill="url(#fade)"/><rect x="${WIDE - 520}" y="${TALL - 190}" width="520" height="190" fill="url(#foot)"/>
-    ${logo.svg}${word.svg}${lines.map((line) => line.svg).join("")}${about.map((line) => line.svg).join("")}${labels}</g>
+    ${logo(scheme, 64, 54, 54)}${lines.map((line) => line.svg).join("")}${about.map((line) => line.svg).join("")}${labels}</g>
     <rect x=".75" y=".75" width="${WIDE - 1.5}" height="${TALL - 1.5}" rx="19.5" fill="none" stroke="${colours.line}" stroke-width="1.5"/>`;
   return picture(WIDE, TALL, "Sergeant. The build system that reads your code", body.replace(/\n\s+/g, ""), style);
 }

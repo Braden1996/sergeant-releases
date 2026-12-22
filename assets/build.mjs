@@ -7,7 +7,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { banner } from "./src/banner.mjs";
 import { buttons } from "./src/buttons.mjs";
-import { theme } from "./src/draw.mjs";
+import { shapes, theme } from "./src/draw.mjs";
 import { race } from "./src/race.mjs";
 import { reach } from "./src/reach.mjs";
 
@@ -18,14 +18,15 @@ const pictures = new Map();
 for (const scheme of ["light", "dark"]) {
   const colours = theme[scheme];
   const add = (name, svg) => pictures.set(`${name}-${scheme}.svg`, svg);
-  add("banner", banner(colours));
+  add("banner", banner(colours, scheme));
   add("reach", reach(colours));
   add("race", race(colours, run));
   for (const [name, svg] of buttons(colours)) add(`button-${name}`, svg);
 }
 
 /** The live badges come from shields.io, which takes their colours and logo from the address. */
-const mark = Buffer.from(await readFile(join(here, theme.mark))).toString("base64");
+const { box, paths } = shapes(theme.badge.mark);
+const mark = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">${paths}</svg>`).toString("base64");
 const badge = `labelColor=${theme.badge.label}&color=${theme.badge.value}&logo=${encodeURIComponent(`data:image/svg+xml;base64,${mark}`)}`;
 
 const other = process.argv[2];

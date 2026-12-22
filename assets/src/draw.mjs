@@ -58,19 +58,22 @@ export function text(string, { x = 0, y = 0, size = 20, wght = 450, wdth = 100, 
   return { svg: `<path fill="${fill}" d="${outline}"/>`, width, left, right: left + width };
 }
 
+export const heading = (string, options) => text(string, { ...theme.heading, ...options });
 export const mono = (string, options) => text(string, { family: "mono", ...options });
 
-/** The mark, `height` tall, with its top left corner at `x`, `y`. */
-export function mark(x, y, height) {
-  const source = readFileSync(join(here, "..", theme.mark), "utf8");
+/** The shapes of a brand file, without the metadata that comes with it. The original stays in `brand/`. */
+export function shapes(file) {
+  const source = readFileSync(join(here, "..", file), "utf8");
   const [, box] = source.match(/viewBox="([^"]+)"/);
-  const [left, top, wide, tall] = box.split(/\s+/).map(Number);
+  return { box, paths: [...source.matchAll(/<path[^>]*\/>/g)].map(([path]) => path).join("") };
+}
+
+/** The logo for `scheme`, `height` tall, with its top left corner at `x`, `y`. */
+export function logo(scheme, x, y, height) {
+  const { box, paths } = shapes(theme.logo[scheme]);
+  const [left, top, , tall] = box.split(/\s+/).map(Number);
   const scale = height / tall;
-  const inside = source.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
-  return {
-    svg: `<g transform="translate(${short(x - left * scale)} ${short(y - top * scale)}) scale(${scale.toFixed(4)})">${inside}</g>`,
-    width: wide * scale,
-  };
+  return `<g transform="translate(${short(x - left * scale)} ${short(y - top * scale)}) scale(${scale.toFixed(4)})">${paths}</g>`;
 }
 
 /** A whole picture. `title` is what a screen reader says if the page gives no other text. */

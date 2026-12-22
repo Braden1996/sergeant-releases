@@ -1,5 +1,5 @@
 // What one edit reruns, in nine files: by package on the left, and by file on the right.
-import { mono, picture, text } from "./draw.mjs";
+import { heading, mono, picture, text } from "./draw.mjs";
 
 const PACKAGES = [
   { name: "domain", files: ["price.ts", "address.ts", "customer.ts"] },
@@ -24,15 +24,17 @@ function panel(left, colours, { title, note, runs }) {
       const y = top + 22;
       const run = runs(file);
       count += run ? 1 : 0;
-      const [fill, edge, ink] = file === EDITED ? [colours.accent, colours.accent, colours.onAccent] : run ? [`${colours.accent}26`, colours.accent, colours.ink] : ["none", colours.line, colours.quiet];
+      // A file that the edit cannot affect, and that is checked all the same, takes the colour of wasted work.
+      const why = REACHED.has(file) ? colours.accent : colours.waste;
+      const [fill, edge, ink] = file === EDITED ? [colours.accent, colours.accent, colours.onAccent] : run ? [`${why}22`, why, colours.ink] : ["none", colours.line, colours.quiet];
       parts.push(`<rect x="${x}" y="${y}" width="${CHIP.width}" height="${CHIP.height}" rx="9" fill="${fill}" stroke="${edge}" stroke-width="1.5"/>`);
       parts.push(mono(file, { x: x + CHIP.width / 2, y: y + 27, size: 17, wght: run ? 600 : 430, fill: ink, anchor: "middle" }).svg);
     });
   });
-  const total = text(String(count), { x: left + 20, y: TALL - 30, size: 66, wght: 640, wdth: 108, tracking: -0.04, fill: colours.ink });
+  const total = heading(String(count), { x: left + 20, y: TALL - 30, size: 72, fill: colours.ink });
   return [
     `<rect x="${left + 0.75}" y=".75" width="${PANEL - 1.5}" height="${TALL - 1.5}" rx="16" fill="${colours.back}" stroke="${colours.line}" stroke-width="1.5"/>`,
-    text(title, { x: left + 20, y: 44, size: 25, wght: 620, wdth: 104, tracking: -0.02, fill: colours.ink }).svg,
+    heading(title, { x: left + 20, y: 46, size: 29, fill: colours.ink }).svg,
     ...parts,
     total.svg,
     text(count === 1 ? "file checked again" : "files checked again", { x: total.right + 14, y: TALL - 54, size: 20, wght: 600, fill: colours.ink }).svg,
