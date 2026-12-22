@@ -6,11 +6,11 @@ Sergeant checks, tests and builds TypeScript, Luau and Rust workspaces. It follo
 file by file to find the work an edit can affect. One command runs the built-in checks.
 Worktrees on the same machine share a cache, so a second checkout can reuse previous results.
 
-**New in v0.29.1**
+**New in v0.29.2**
 
-Sergeant now recognizes directly executed JavaScript and TypeScript scripts, Worker entries
-in nested Wrangler configs and local scripts loaded through URLs. Test helpers still need
-callers, but they no longer need production callers.
+The Windows build works again. In v0.29.0 and v0.29.1 the program that `sgt providers install`
+links crashed at startup. If a linked program crashes, `sgt` now says so. Cold TypeScript checks no longer stall, and a
+build output that the cache has dropped is built again.
 
 **Provider installation**
 
@@ -104,7 +104,7 @@ bun = "1.4.4"
 node = "24.14.0"
 
 [tools."http:sgt"]
-version = "0.29.1"
+version = "0.29.2"
 checksum_url = "https://github.com/Braden1996/sergeant-releases/releases/download/v{{ version }}/SHA256SUMS"
 
 [tools."http:sgt".platforms]
@@ -662,8 +662,8 @@ jobs:
       - uses: oven-sh/setup-bun@3d267786b128fe76c2f16a390aa2448b815359f3 # v2.1.2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.29.1
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.29.1
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.29.2
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.29.2
 ```
 
 To share results between CI runs and laptops, set `SGT_REMOTE_CACHE` to an HTTP cache such as
