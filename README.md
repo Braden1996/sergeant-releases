@@ -94,7 +94,7 @@ Sergeant knows what an edit can affect and safely skips the rest.
 | **Import a name from the file that defines it.** Only a package's public entry points can re-export | An edit reaches the files that use it, not every file behind a shared index |
 | **Do not let files import each other in a circle** | One edit cannot pull in a whole ring of files |
 | **Write each import path in full,** with no computed names | Sergeant can follow every import, so it does not have to run extra tests to be safe |
-| **Do not do work when a file is imported,** such as a network call | A test can depend on the functions it uses, not on everything in the file |
+| **Do not leave a bare statement at the top of a file,** such as `register(plugin)`. It runs each time the file is imported. The file that starts an app can have them, and so can a file named `*.effect.ts` | A test can depend on the functions it uses, not on everything in the file |
 | **List every package that you import** | A new package version reruns the work that uses it |
 
 `sgt check` enforces these rules, and each message says what to change.
