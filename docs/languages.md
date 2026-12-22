@@ -1,6 +1,6 @@
 # Setting up a workspace, language by language
 
-These playbooks were in the README until v0.18.1. Each one gives the root files a workspace of that kind needs. Start with the [quick start](../README.md#quick-start), then come here for the language you use.
+Each playbook gives the root files a workspace of that kind needs. Start with the [quick start](../README.md#quick-start), then come here for the language you use.
 
 Every root `sergeant.jsonc` here uses the `workspace` form that `sgt init` and `sgt new` write: `libraries` for code other units import, `runtimes` for things that run, `packages` for units Sergeant should classify itself, and `manager` for the package manager. Older configs with top-level `packages` and `manager` keys still load.
 
@@ -116,7 +116,7 @@ members = ["packages/*"]
 
 Run `woof install` at the root and commit `woof.lock`. Choose `luau:lib` and `target = "luau"` for a standalone library, `wow:addon` for a runtime addon with its own addon metadata, or enable `lune` for Lune tests and runtimes.
 
-Merge these entries into the mise tool table in the [README](../README.md#install) for local development. Install LuaJIT from your platform's package manager or use the `setup-luau` action from the [GitHub Actions cookbook](ci.md).
+Merge these entries into the mise tool table in the [install guide](https://sergeant.build/docs/install/) for local development. Install LuaJIT from your platform's package manager or use the `setup-luau` action from the [GitHub Actions cookbook](ci.md).
 
 ```toml
 [tools]

@@ -1,6 +1,6 @@
 # GitHub Actions cookbook
 
-Sergeant ships composable GitHub Actions from this repository. These examples were in the README until v0.18.1.
+Sergeant ships composable GitHub Actions from this repository.
 
 These examples use the `v0.29.2` release ref for Sergeant's actions. Replace it with the commit SHA behind that tag if your organization requires SHA pins. The root `Braden1996/sergeant-releases@v0.29.2` setup action is still available for existing workflows.
 
