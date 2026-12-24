@@ -1,24 +1,27 @@
-# README graphics
+# README pictures
 
-These scripts draw the pictures in the README as SVG, once for a light page and once for a dark one.
+These are the pictures of the two READMEs. They are drawn by the code of [sergeant.build](https://sergeant.build), so they
+have the same 3D scene, chart, colours and fonts as the site.
+
+You need a checkout of the source repository, with its packages installed:
 
 ```sh
 cd assets
 pnpm install --frozen-lockfile
-pnpm build                       # this repository
-pnpm build ../../sergeant        # this repository, and docs/assets in a checkout of the source
+pnpm build ../../sergeant                # every picture, here and in docs/assets of the checkout
+pnpm build ../../sergeant race agents    # only these
+STILL=1 pnpm build ../../sergeant        # without the two moving pictures, which take several minutes
 ```
 
-To change the look, edit `theme.json`. It holds the colours, the fonts and the shape of the
-buttons. The logo files are in `brand/`. To use a new brand, change those two and build again. The build also puts the badge colours and the mark into the badge addresses in both READMEs.
-
-| Source | What it draws |
+| File | What it holds |
 | --- | --- |
-| `src/banner.mjs` | The banner. The blocks are files, and three example edits play in turn |
-| `src/reach.mjs` | What one edit checks again, by package and by file |
-| `src/race.mjs` | One benchmark, played at real speed from `docs/benchmarks/rivals.json` |
-| `src/buttons.mjs` | The links under the banner |
-| `src/draw.mjs` | Text, the logo and the frame that the others share |
+| `src/numbers.json` | The measured times that the pictures show. Change them after a new benchmark, and change the `alt` texts and the tables with them |
+| `src/pictures.ts` | The words and the layout of each picture |
+| `src/scene.ts` | The views of the site's 3D scene |
+| `src/style.css` | The look of the frames, the windows and the buttons |
+| `build.mjs` | Opens each picture in Chromium, and saves it as WebP |
+| `brand/` | The logo, from the site |
 
-GitHub does not load fonts for a picture, so text is drawn as outlines. The movement stops for people who
-ask their system for less motion.
+Each picture has a version for a wide page and one for a phone. A picture that moves also has a still, which people see if
+they ask their system for less motion. The pictures are dark cards, so that one file works on a light page and on a dark
+one.

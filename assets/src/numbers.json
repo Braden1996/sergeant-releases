@@ -1,0 +1,11 @@
+{
+  "edit": { "packages": { "files": 2800, "seconds": 43.3 }, "sergeant": { "seconds": 0.344 } },
+  "race": [
+    { "name": "Sergeant", "says": "one result per file", "seconds": 0.344 },
+    { "name": "Turborepo", "says": "one task for everything", "seconds": 17.8 },
+    { "name": "Bazel", "says": "a task per package", "seconds": 37.9 },
+    { "name": "Turborepo", "says": "a task per package", "seconds": 43.3 },
+    { "name": "moon", "says": "a task per package", "seconds": 44.5 },
+    { "name": "Nx", "says": "a task per package", "seconds": 47.7 }
+  ]
+}

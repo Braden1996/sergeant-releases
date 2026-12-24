@@ -1,44 +1,94 @@
-// Draws every README graphic from theme.json, once for a light page and once for a dark one.
+// Draws the README pictures with the site's own code, as WebP, for a wide page and for a phone.
 //
-//   pnpm install --frozen-lockfile && pnpm build
-//   pnpm build ../../sergeant     also puts them in the source repository's docs/assets
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+//   pnpm install --frozen-lockfile
+//   pnpm build ../../sergeant              all pictures, here and in docs/assets of the source
+//   pnpm build ../../sergeant banner edit  only these
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { banner } from "./src/banner.mjs";
-import { buttons } from "./src/buttons.mjs";
-import { shapes, theme } from "./src/draw.mjs";
-import { race } from "./src/race.mjs";
-import { reach } from "./src/reach.mjs";
+import { build } from "esbuild";
+import { chromium } from "playwright";
+import sharp from "sharp";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const run = JSON.parse(await readFile(join(here, "..", "docs", "benchmarks", "rivals.json"), "utf8"));
+const [source = "../../sergeant", ...only] = process.argv.slice(2);
+const checkout = resolve(source);
+const packages = join(checkout, "packages");
+const work = join(here, "node_modules/.pictures");
+const FRAMES = 16;
 
-const pictures = new Map();
-for (const scheme of ["light", "dark"]) {
-  const colours = theme[scheme];
-  const add = (name, svg) => pictures.set(`${name}-${scheme}.svg`, svg);
-  add("banner", banner(colours, scheme));
-  add("reach", reach(colours));
-  add("race", race(colours, run));
-  for (const [name, svg] of buttons(colours)) add(`button-${name}`, svg);
+/** The pictures that the source repository shows too. */
+const SHARED = ["banner", "steps", "closing", "button-docs", "button-site"];
+const ALL = ["banner", "edit", "race", "inside", "steps", "rules", "agents", "closing", "button-start", "button-migrate", "button-docs", "button-site"];
+
+/** `@source/x` is a file of the source repository, and `@sgt/x` one of its packages. */
+const fromSource = {
+  name: "source",
+  setup(b) {
+    b.onResolve({ filter: /^@source\// }, ({ path }) => ({ path: join(packages, path.slice(8)) }));
+    // The site has the times of an earlier build. Here they are the ones in the tables of docs/benchmarks.
+    b.onResolve({ filter: /real-edit\.ts$/ }, () => ({ path: join(here, "src/real-edit.ts") }));
+    b.onResolve({ filter: /^@sgt\// }, async ({ path }) => {
+      const [, name, ...rest] = path.split("/");
+      const root = join(packages, "web", name);
+      const { exports } = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+      const at = exports[["." , ...rest].join("/")];
+      return { path: join(root, at) };
+    });
+  },
+};
+await rm(work, { recursive: true, force: true });
+await mkdir(work, { recursive: true });
+await build({ entryPoints: [join(here, "src/main.ts")], outfile: join(work, "main.js"), bundle: true, format: "esm", loader: { ".svg": "text" }, plugins: [fromSource], logLevel: "warning" });
+const fonts = join(packages, "web/baseline/src/styles/fonts");
+await copyFile(join(fonts, "atkinson-hyperlegible-next.woff2"), join(work, "words.woff2"));
+await copyFile(join(fonts, "fira-code.woff2"), join(work, "code.woff2"));
+await copyFile(join(here, "src/style.css"), join(work, "style.css"));
+await writeFile(join(work, "index.html"), `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css"><body></body><script type="module" src="main.js"></script>`);
+
+const browser = await chromium.launch({
+  args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"],
+});
+async function open(name, narrow, deviceScaleFactor) {
+  const page = await browser.newPage({ deviceScaleFactor, viewport: { width: 1000, height: 800 } });
+  page.on("pageerror", (error) => console.error(name, error.message));
+  await page.goto(`file://${work}/index.html?name=${name}${narrow ? "&narrow" : ""}`);
+  await page.waitForFunction("window.ready", undefined, { timeout: 120_000 });
+  return page;
 }
-
-/** The live badges come from shields.io, which takes their colours and logo from the address. */
-const { box, paths } = shapes(theme.badge.mark);
-const mark = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">${paths}</svg>`).toString("base64");
-const badge = `labelColor=${theme.badge.label}&color=${theme.badge.value}&logo=${encodeURIComponent(`data:image/svg+xml;base64,${mark}`)}`;
-
-const other = process.argv[2];
-const places = [{ readme: join(here, "..", "README.md"), images: here }];
-if (other !== undefined) {
-  places.push({ readme: resolve(other, "README.md"), images: resolve(other, "docs", "assets") });
+const save = async (name, bytes) => {
+  await writeFile(join(here, `${name}.webp`), bytes);
+  console.log(`${name}.webp`.padEnd(28), `${Math.round(bytes.length / 1024)} kB`);
+};
+for (const name of ALL.filter((one) => only.length === 0 || only.includes(one))) {
+  for (const narrow of name.startsWith("button") ? [false] : [false, true]) {
+    const page = await open(name, narrow, 2);
+    const shown = page.locator("body > *");
+    const shoot = () => shown.screenshot({ omitBackground: true, type: "png" });
+    const file = narrow ? `${name}-phone` : name;
+    const moves = await page.evaluate("window.moves");
+    await save(moves ? `${file}-still` : file, await sharp(await shoot()).webp({ quality: 86, alphaQuality: 90, effort: 5 }).toBuffer());
+    if (moves && !process.env.STILL) {
+      await page.close();
+      // A little smaller than the still, because it is many pictures.
+      const film = await open(name, narrow, 1.7);
+      const shoot = () => film.locator("body > *").screenshot({ omitBackground: true, type: "png" });
+      const frames = [];
+      for (let frame = 0; frame < moves.seconds * FRAMES; frame += 1) {
+        await film.evaluate((time) => window.step(time), frame / FRAMES);
+        frames.push(await shoot());
+      }
+      await save(file, await sharp(frames, { join: { animated: true } }).webp({ quality: 80, alphaQuality: 80, effort: 3, loop: 0, delay: frames.map(() => Math.round(1000 / FRAMES)) }).toBuffer());
+      await film.close();
+    } else {
+      await page.close();
+    }
+  }
 }
-for (const { readme, images } of places) {
-  await mkdir(images, { recursive: true });
-  const page = await readFile(readme, "utf8");
-  const shown = [...pictures].filter(([name]) => page.includes(`/${name}`));
-  for (const [name, svg] of shown) await writeFile(join(images, name), svg);
-  await writeFile(readme, page.replace(/labelColor=[^"\s)]*/g, () => badge));
-  console.log(`assets: ${shown.length} pictures in ${images}`);
+await browser.close();
+await mkdir(join(checkout, "docs/assets"), { recursive: true });
+for (const name of SHARED) {
+  for (const file of [name, `${name}-phone`, `${name}-still`, `${name}-phone-still`]) {
+    await copyFile(join(here, `${file}.webp`), join(checkout, "docs/assets", `${file}.webp`)).catch(() => {});
+  }
 }
