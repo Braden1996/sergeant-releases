@@ -123,10 +123,6 @@ too, and took 50.3 s for the edit in the chart.
 once, Bazel and Turborepo 4 times, moon 5 and Nx 7. We then broke the code in 399 random places, and Sergeant found every
 one that the plain tools found.
 
-> [!NOTE]
-> These times come from the code that will be the next release. Version 0.30.1, which you install today, is slower on this
-> project on Linux: the edit in the chart takes 2.4 s. [What changes in the next release](#today-and-next)
-
 We made and ran this benchmark ourselves. [Every result and the method](docs/benchmarks/real-repository.md) are public,
 with the cases where Sergeant is slower. There is also [a benchmark with 10,050 generated files](docs/benchmarks/README.md).
 
@@ -286,12 +282,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.30.1
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.31.0
         with:
-          version: v0.30.1
+          version: v0.31.0
           seal-sysctl: true     # allows the sandbox on Ubuntu 24.04
           github-cache: true    # shares results between runs
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.30.1
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.31.0
 ```
 
 To share results with developers too, use [your own cache server](https://sergeant.build/docs/guides/remote-cache/). The
@@ -336,24 +332,11 @@ The other build systems are good tools, and each one is the right answer for som
 
 This is how they work by default. Most of them can run less if you configure each task.
 
-## Today, and next
+## Alpha
 
 Sergeant is an **alpha** with one maintainer, and it improves quickly. Settings can change between releases, so
 [pin the version](https://sergeant.build/docs/install/#pin-the-version). You can run it beside your current build system until
 you trust it.
-
-**Version 0.30.1 is what you install today.** Everything on this page works in it, except what this list says.
-
-**The next release adds** what is already built and tested, but not published:
-
-- **More speed.** The times in [Speed](#speed) come from it. On Linux with pnpm, 0.30.1 needs about 2 seconds more for each
-  command in a project of that size. The next release also uses much less memory.
-- **pnpm 11 and later.** 0.30.1 cannot read the lockfile that these versions write.
-- **Vitest with open exports.** In 0.30.1, a test cannot import from a package that exports its files with `"./*"`.
-- **New commands.** `sgt impact` shows what an edit would run again, before you make it. `sgt context` gives an agent the
-  declarations that a file depends on. `sgt bisect` finds the commit that broke a test.
-- **Output for the reader.** You get colours and the code around a problem. An agent gets plain lines that it can act on.
-- **Native Expo apps.** `sgt run` builds and opens an app for iOS or Android.
 
 ## Questions
 

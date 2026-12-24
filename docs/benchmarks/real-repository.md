@@ -1,15 +1,10 @@
 # A real repository: the Vercel AI SDK
 
 This page has the results behind the first chart in the [README](../../README.md#speed). We made and ran this benchmark
-ourselves, on 23 December 2026.
+ourselves, on 23 December 2026, on the build that shipped as Sergeant 0.31.0.
 
 The code is the [Vercel AI SDK](https://github.com/vercel/ai) at commit `c8bde597`: 60 packages, about 3,300 files and 810
 test files. We moved a copy of it to Sergeant, and then made the same edits in both copies.
-
-> [!IMPORTANT]
-> Sergeant's times come from the code that will be the next release. Version 0.30.1 cannot run this repository as it is,
-> because it does not read a lockfile that pnpm 11 or later wrote. We changed the lockfile to try it: the edit to the
-> shared helper then took 2.4 s, against 0.34 s here. 0.30.1 cannot run the tests of this repository.
 
 ## Which code each system ran
 
