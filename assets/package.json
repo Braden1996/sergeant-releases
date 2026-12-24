@@ -1,14 +1,14 @@
 {
   "name": "sergeant-readme-assets",
   "private": true,
-  "description": "Draws the README graphics as SVG. See assets/README.md.",
+  "description": "Draws the README pictures. See assets/README.md.",
   "type": "module",
   "scripts": {
     "build": "node build.mjs"
   },
   "devDependencies": {
-    "@fontsource-variable/geist-mono": "5.3.1",
-    "@fontsource-variable/instrument-sans": "5.3.1",
-    "fontkit": "3.1.1"
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "sharp": "0.35.6"
   }
 }

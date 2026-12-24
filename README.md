@@ -1,272 +1,274 @@
 <p align="center">
-  <a href="https://sergeant.build">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-      <img alt="Sergeant. The build system that reads your code." src="assets/banner-light.svg" width="100%">
-    </picture>
-  </a>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/banner-phone-still.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-still.webp">
+    <source media="(max-width: 600px)" srcset="assets/banner-phone.webp">
+    <img alt="Sergeant. Check your whole monorepo in milliseconds. The build system for the agentic era." src="assets/banner.webp" width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-start-dark.svg"><img alt="Quick start" src="assets/button-start-light.svg" height="36"></picture></a>
-  <a href="https://sergeant.build/docs/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-docs-dark.svg"><img alt="Documentation" src="assets/button-docs-light.svg" height="36"></picture></a>
-  <a href="https://sergeant.build/compare/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-compare-dark.svg"><img alt="Compare" src="assets/button-compare-light.svg" height="36"></picture></a>
-  <a href="https://sergeant.build/benchmarks/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-benchmarks-dark.svg"><img alt="Benchmarks" src="assets/button-benchmarks-light.svg" height="36"></picture></a>
-  <a href="https://sergeant.build/migrate/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-migrate-dark.svg"><img alt="Migrate" src="assets/button-migrate-light.svg" height="36"></picture></a>
+  <a href="#quick-start"><img alt="Quick start" src="assets/button-start.webp" height="40"></a>
+  <a href="https://sergeant.build/#migrate"><img alt="Migrate with one prompt" src="assets/button-migrate.webp" height="40"></a>
+  <a href="https://sergeant.build/docs/"><img alt="Documentation" src="assets/button-docs.webp" height="40"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Braden1996/sergeant-releases/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Braden1996/sergeant-releases?style=flat-square&label=sergeant&labelColor=06201b&color=0f7355&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjcgNSA1MCA1NCI%2BPHBhdGggZmlsbD0iI2Y3ZmZkZiIgZD0iTTggNnYxM2wyNCAxM1YxOXoiLz48cGF0aCBmaWxsPSIjY2RlZWQzIiBkPSJNNTYgNnYxM0wzMiAzMlYxOXoiLz48cGF0aCBmaWxsPSIjOGZkY2MyIiBkPSJNOCAyMnYxM2wyNCAxM1YzNXoiLz48cGF0aCBmaWxsPSIjNWZiOTliIiBkPSJNNTYgMjJ2MTNMMzIgNDhWMzV6Ii8%2BPHBhdGggZmlsbD0iIzNkOTc3YSIgZD0iTTggMzh2N2wyNCAxM3YtN3oiLz48cGF0aCBmaWxsPSIjMmE3NzYwIiBkPSJNNTYgMzh2N0wzMiA1OHYtN3oiLz48L3N2Zz4%3D"></a>
-  <a href="https://github.com/Braden1996/sergeant-releases/releases"><img alt="Date of the latest release" src="https://img.shields.io/github/release-date/Braden1996/sergeant-releases?style=flat-square&label=released&labelColor=06201b&color=0f7355&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjcgNSA1MCA1NCI%2BPHBhdGggZmlsbD0iI2Y3ZmZkZiIgZD0iTTggNnYxM2wyNCAxM1YxOXoiLz48cGF0aCBmaWxsPSIjY2RlZWQzIiBkPSJNNTYgNnYxM0wzMiAzMlYxOXoiLz48cGF0aCBmaWxsPSIjOGZkY2MyIiBkPSJNOCAyMnYxM2wyNCAxM1YzNXoiLz48cGF0aCBmaWxsPSIjNWZiOTliIiBkPSJNNTYgMjJ2MTNMMzIgNDhWMzV6Ii8%2BPHBhdGggZmlsbD0iIzNkOTc3YSIgZD0iTTggMzh2N2wyNCAxM3YtN3oiLz48cGF0aCBmaWxsPSIjMmE3NzYwIiBkPSJNNTYgMzh2N0wzMiA1OHYtN3oiLz48L3N2Zz4%3D"></a>
-  <a href="https://sergeant.build/docs/install/"><img alt="Runs on Linux, macOS and Windows" src="https://img.shields.io/badge/runs_on-Linux_%7C_macOS_%7C_Windows-x?style=flat-square&labelColor=06201b&color=0f7355&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjcgNSA1MCA1NCI%2BPHBhdGggZmlsbD0iI2Y3ZmZkZiIgZD0iTTggNnYxM2wyNCAxM1YxOXoiLz48cGF0aCBmaWxsPSIjY2RlZWQzIiBkPSJNNTYgNnYxM0wzMiAzMlYxOXoiLz48cGF0aCBmaWxsPSIjOGZkY2MyIiBkPSJNOCAyMnYxM2wyNCAxM1YzNXoiLz48cGF0aCBmaWxsPSIjNWZiOTliIiBkPSJNNTYgMjJ2MTNMMzIgNDhWMzV6Ii8%2BPHBhdGggZmlsbD0iIzNkOTc3YSIgZD0iTTggMzh2N2wyNCAxM3YtN3oiLz48cGF0aCBmaWxsPSIjMmE3NzYwIiBkPSJNNTYgMzh2N0wzMiA1OHYtN3oiLz48L3N2Zz4%3D"></a>
-  <a href="https://www.npmjs.com/package/@sgt-build/tsconfig"><img alt="Version of the shared settings on npm" src="https://img.shields.io/npm/v/%40sgt-build%2Ftsconfig?style=flat-square&label=presets&labelColor=06201b&color=0f7355&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjcgNSA1MCA1NCI%2BPHBhdGggZmlsbD0iI2Y3ZmZkZiIgZD0iTTggNnYxM2wyNCAxM1YxOXoiLz48cGF0aCBmaWxsPSIjY2RlZWQzIiBkPSJNNTYgNnYxM0wzMiAzMlYxOXoiLz48cGF0aCBmaWxsPSIjOGZkY2MyIiBkPSJNOCAyMnYxM2wyNCAxM1YzNXoiLz48cGF0aCBmaWxsPSIjNWZiOTliIiBkPSJNNTYgMjJ2MTNMMzIgNDhWMzV6Ii8%2BPHBhdGggZmlsbD0iIzNkOTc3YSIgZD0iTTggMzh2N2wyNCAxM3YtN3oiLz48cGF0aCBmaWxsPSIjMmE3NzYwIiBkPSJNNTYgMzh2N0wzMiA1OHYtN3oiLz48L3N2Zz4%3D"></a>
+  <a href="https://github.com/Braden1996/sergeant-releases/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Braden1996/sergeant-releases?style=flat-square&label=sergeant&labelColor=06201b&color=0f7355&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSIjZWFmZmY1IiBkPSJNNS4wIDI4LjFMNC44IDI4LjdMNC43IDI5LjJMNC43IDI5LjdMNC45IDMwLjVMNS4yIDMwLjlMNS42IDMxLjNMNi4wIDMxLjZMNi41IDMxLjhMOTUuOCA2MC40TDk2LjQgNjAuNUw5Ni44IDYwLjVMOTcuMyA2MC41TDk3LjggNjAuM0w5OC4yIDYwLjBMOTguNiA1OS43TDk4LjkgNTkuM0w5OS4xIDU4LjhMOTkuMiA1OC4zTDk5LjYgNTYuMUw5OS44IDUzLjZMOTkuOSA1MC4wTDk5LjkgNDcuNUw5OS43IDQ1LjBMOTkuNSA0My42TDk5LjIgNDIuOUw5OC45IDQyLjVMOTguNSA0Mi4yTDk3LjcgNDEuOUw0NC43IDI0LjlMNDQuMiAyNC43TDQzLjggMjQuNEw0My4zIDIzLjhMNDMuMCAyMy4yTDQyLjkgMjIuN0w0Mi45IDIyLjJMNDMuMCAyMS43TDQzLjMgMjEuMEw0My42IDIwLjZMNDQuMCAyMC4zTDQ0LjQgMjAuMEw3My4yIDEwLjhMNzQuMCAxMC40TDc0LjUgOS45TDc0LjggOS41TDc1LjAgOS4wTDc1LjEgOC41TDc1LjEgOC4wTDc1LjAgNy41TDc0LjggNy4xTDc0LjUgNi42TDc0LjIgNi4zTDczLjcgNi4wTDcyLjUgNS4zTDcwLjMgNC4zTDY3LjkgMy4zTDY1LjYgMi41TDYzLjIgMS44TDYwLjkgMS4yTDU3LjIgMC41TDU0LjkgMC4yTDUyLjQgMC4wTDUwLjAgMC4wTDQ3LjUgMC4wTDQzLjggMC4zTDQxLjQgMC43TDM5LjAgMS4yTDM2LjcgMS44TDM0LjMgMi41TDMwLjggMy44TDI4LjYgNC43TDI2LjQgNS44TDI0LjMgNy4wTDIyLjIgOC40TDE5LjEgMTAuNkwxNy4zIDEyLjFMMTUuNSAxMy43TDEzLjggMTUuNEwxMi4xIDE3LjNMOS44IDIwLjJMOC40IDIyLjFMNy4xIDI0LjJMNS45IDI2LjNaTTAuMyA1NS44TDAuNSA1Ni41TDAuOSA1Ny4yTDEuNCA1Ny43TDIuMiA1OC4wTDU1LjIgNzUuMEw1NS45IDc1LjNMNTYuMyA3NS43TDU2LjYgNzYuMUw1Ni45IDc2LjhMNTcuMCA3Ny4yTDU3LjAgNzguMEw1Ni43IDc4LjdMNTYuNSA3OS4xTDU2LjEgNzkuNUw1NS41IDc5LjlMMjYuNyA4OS4xTDI2LjEgODkuM0wyNS43IDg5LjZMMjUuNCA5MC4wTDI1LjEgOTAuNEwyNC44IDkxLjFMMjQuOCA5MS42TDI0LjkgOTIuNEwyNS4xIDkyLjhMMjUuNCA5My4zTDI1LjkgOTMuOEwyNy40IDk0LjZMMzAuOCA5Ni4xTDM0LjMgOTcuNEwzNy44IDk4LjVMNDAuMiA5OS4wTDQyLjYgOTkuNEw0Ni4yIDk5LjhMNTAuMCAxMDAuMEw1Mi40IDk5LjlMNTQuOCA5OS43TDU4LjUgOTkuMkw2Mi4xIDk4LjRMNjQuNSA5Ny44TDY2LjcgOTcuMEw3MC4zIDk1LjZMNzMuNiA5NC4wTDc1LjYgOTIuOUw3Ny43IDkxLjZMODAuNyA4OS40TDgzLjUgODcuMEw4Ni4yIDg0LjRMODguNiA4MS42TDkwLjEgNzkuN0w5MS41IDc3LjhMOTIuOCA3NS43TDk0LjAgNzMuNkw5NC45IDcxLjhMOTUuMiA3MS4wTDk1LjIgNzAuNEw5NS4xIDY5LjlMOTQuOCA2OS4yTDk0LjUgNjguOEw5NC4xIDY4LjRMOTMuMyA2OC4xTDQuMSAzOS41TDMuNSAzOS40TDMuMCAzOS40TDIuNiAzOS41TDIuMSAzOS42TDEuNyAzOS45TDEuMyA0MC4yTDEuMCA0MC42TDAuOCA0MS4xTDAuNiA0MS42TDAuMiA0NS4xTDAuMCA0OC43TDAuMCA1Mi40WiIvPjwvc3ZnPg%3D%3D"></a>
+  <img alt="Alpha" src="https://img.shields.io/badge/status-alpha-x?style=flat-square&labelColor=06201b&color=0f7355">
+  <img alt="Runs on Linux, macOS and Windows" src="https://img.shields.io/badge/runs_on-Linux_%7C_macOS_%7C_Windows-x?style=flat-square&labelColor=06201b&color=0f7355">
+  <img alt="Free to use" src="https://img.shields.io/badge/price-free-x?style=flat-square&labelColor=06201b&color=0f7355">
 </p>
 
 # Sergeant
 
-**Edit a shared file in a monorepo of 10,000 files, and see every type, lint and format problem in 83 ms.** In
-[our benchmark](docs/benchmarks/README.md), that is 37 times faster than Turborepo (3.5 times faster than Turborepo with
-one root task) and 74 times faster than Nx.
+**Sergeant checks, tests and builds a repository that holds many packages.** It reads your code, so it knows what each
+file imports. After an edit, it does only the work that the edit can affect. Everything else is ready immediately.
 
-Sergeant checks, tests and builds monorepos: repositories that hold many packages, such as a web app, a few services and
-the libraries they share. It reads your code, so it knows which files an edit can affect. It does that work and reuses
-everything else. In return, it asks you to follow a few strict rules.
+It is one program, written in Rust, for TypeScript, JavaScript, Rust and Luau. It does the work of a task runner, a type
+checker, a linter and a formatter.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/race-dark.svg">
-    <img alt="Time to check 10,050 TypeScript files in 250 packages after one edit to a shared file. Sergeant 83 ms, Turborepo (root) 284 ms, Turborepo 3.14 s, Bazel 3.42 s, moon 6.08 s, Nx 6.42 s." src="assets/race-light.svg" width="100%">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/edit-phone-still.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/edit-still.webp">
+    <source media="(max-width: 600px)" srcset="assets/edit-phone.webp">
+    <img alt="The same edit in the same repository, twice. Most build systems see packages: 2,800 files are checked again, and the answer takes 43.3 seconds. Sergeant looks inside the file: 1 file is checked again, and the answer takes 344 milliseconds." src="assets/edit.webp" width="100%">
   </picture>
 </p>
 
-One fast program, written in Rust, does the work of a task runner, a type checker, a linter, a formatter and an unused
-code finder. It works with TypeScript, JavaScript, Rust and Luau, and it is free to use.
+<p align="center"><sub>One edit inside a shared helper of the Vercel AI SDK. The 43.3 s is Turborepo with a task for each package.
+<a href="#speed">How we measured</a></sub></p>
 
-**On this page:** [Why Sergeant](#why-sergeant) · [How it works](#how-it-works) ·
-[Fast because it is strict](#fast-because-it-is-strict) · [Quick start](#quick-start) ·
-[What you get](#what-you-get) · [Speed](#speed) · [Other build systems](#other-build-systems) ·
-[Coding agents](#coding-agents) · [CI](#ci) · [Is it right for you?](#is-it-right-for-you) · [Questions](#questions)
+## The problem
 
-## Why Sergeant
+A **monorepo** is one repository with many packages: a web app, a few services, and the libraries that they share. It
+makes code easy to reuse. It also makes each edit expensive, because a small change in a shared library could break
+anything that uses it.
 
-- **You stop waiting for work that you have already done.** Edit one file, and Sergeant checks that file and the files
-  that it can affect. Every other result is ready immediately.
-- **You do not describe your repository twice.** Your imports already say what depends on what. Sergeant reads them, so
-  you do not keep a list of source inputs for each task.
-- **You get one tool and one list of problems.** Types, lint rules, formatting and imports between packages come from
-  one command.
-- **Your team and your agents share the work.** When one Git worktree has a result, every other worktree on the computer
-  has it too. Add a shared cache, and CI and your team have it as well.
-- **You can trust a fast answer.** Tests run with only the files that Sergeant knows about, so a hidden dependency fails
-  instead of giving you an old result. `sgt log` tells you why each test ran.
+A **build system** makes this cheaper. It remembers the result of each check, and skips a check when nothing that it depends
+on has changed. How much it skips depends on how closely it looks:
 
-## How it works
+- **Most build systems for TypeScript look at packages.** They keep one result for each package. If one file changes, then by
+  default they check the whole package again, and every package that depends on it. Nearly all of that work gives the same
+  answer as before.
+- **So people stop asking.** They push the change and let CI find out. The answer comes ten minutes later, when they are
+  working on something else.
+- **Coding agents make it worse.** An agent checks its work after almost every edit. If you run five agents on one computer,
+  they also wait for each other.
 
-Most build systems for TypeScript remember one result for each package. Edit one file in a shared package, and by default
-they run the tasks again for that package and for every package that depends on it. Most of that work gives the same
-answer as before.
+Sergeant is for teams who feel this: product engineers in a TypeScript monorepo with shared packages, and anyone who
+gives real work to coding agents.
 
-Sergeant remembers a result for each file. In this example, only `cart.ts` and `checkout.ts` import `price.ts`:
+## How Sergeant solves it
+
+**It looks inside the file.** Here, someone edits the inside of `price`. The function still takes a number and returns a
+string, so no other file can have a new type error. Sergeant checks the types of one file and runs the tests that can
+reach it.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/reach-dark.svg">
-    <img alt="Three packages with nine files. After an edit to price.ts, a build system that keeps results per package checks all nine files again. Sergeant checks three: price.ts, cart.ts and checkout.ts." src="assets/reach-light.svg" width="100%">
+    <source media="(max-width: 600px)" srcset="assets/inside-phone.webp">
+    <img alt="An editor with price.ts. One line inside the function price is changed. Beside it, the file is drawn as a stack of glass sheets, one for each part of the file, and only the sheet named price is lit. One file is checked again." src="assets/inside.webp" width="100%">
   </picture>
 </p>
 
-It often does even less. If you change the inside of a function but not its types, the files that import it cannot have a
-new type error, so Sergeant checks the types of one file.
+Four ideas make this work, and each one depends on the one before it.
 
-It can do this because the parser, type checker, linter and formatter are inside Sergeant. A build system that only starts
-other tools gets one answer for the whole package, so that is what it stores.
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/steps-phone.webp">
+    <img alt="Four steps. 1: It reads your code, and makes a map of which file needs which. 2: Strict rules untangle it, so an edit can reach only a few files. 3: Every test gets a box of its own, with only the files that it can reach. 4: Nothing runs twice. Only the boxes that hold the edited file run again." src="assets/steps.webp" width="100%">
+  </picture>
+</p>
 
-[How Sergeant decides what to run](https://sergeant.build/docs/concepts/how-it-works/)
+1. **It reads your code.** The parser, the type checker, the linter and the formatter are inside Sergeant. It finds every
+   import by itself, so you do not keep a list of inputs for each task.
+2. **Strict rules untangle it.** A few rules keep the map simple. Then Sergeant can be certain about what an edit
+   reaches, and safely skip the rest.
+3. **Every test gets a box of its own.** A test runs with only the files that it can reach. If it opens another file, it
+   fails. No test can disturb another one, so they can run at the same time.
+4. **Nothing runs twice.** Sergeant knows everything that goes into a box. If nothing in it has changed, the last result
+   is still correct. This is also true in another worktree, or in CI with a shared cache.
+
+[How it works, in detail](https://sergeant.build/docs/concepts/how-it-works/)
+
+## Speed
+
+We moved a real project, the [Vercel AI SDK](https://github.com/vercel/ai), to Sergeant. It has 60 packages and about 3,300
+files. Then we made the same edits with five build systems.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/race-phone.webp">
+    <img alt="Time to check types, lint and formatting in the Vercel AI SDK after one edit to a helper that every provider uses. Sergeant 344 ms. Turborepo with one task for everything 17.8 s. Bazel 37.9 s. Turborepo with a task per package 43.3 s. moon 44.5 s. Nx 47.7 s." src="assets/race.webp" width="100%">
+  </picture>
+</p>
+
+| | Sergeant | The other four build systems |
+| --- | ---: | ---: |
+| First check, with an empty cache | **9.2 s** | 17.6 to 82 s |
+| Check, after an edit to one package | **0.36 s** | 1.9 to 17 s |
+| Check, after an edit inside a shared helper | **0.34 s** | 18 to 55 s |
+| Check, after a new field on a shared type | **4.5 s** | 17 to 54 s |
+| Tests, after a new field on a shared type | **0.35 s** | 137 to 201 s |
+| Tests, after an edit inside a shared helper | **121 s** | 152 to 202 s |
+| Check, when nothing changed | 0.20 s | **0.18 s** to 5.2 s |
+| All tests, with an empty cache | 183 s | **164 s** to 263 s |
+
+**It is not only the cleaner code.** Sergeant ran a copy of the project that follows its rules. Turborepo ran that same copy
+too, and took 50.3 s for the edit in the chart.
+
+**A fast answer must also be correct.** We tried 26 awkward changes that can fool a cache. Sergeant said "passed" by mistake
+once, Bazel and Turborepo 4 times, moon 5 and Nx 7. We then broke the code in 399 random places, and Sergeant found every
+one that the plain tools found.
+
+> [!NOTE]
+> These times come from the code that will be the next release. Version 0.30.1, which you install today, is slower on this
+> project on Linux: the edit in the chart takes 2.4 s. [What changes in the next release](#today-and-next)
+
+We made and ran this benchmark ourselves. [Every result and the method](docs/benchmarks/real-repository.md) are public,
+with the cases where Sergeant is slower. There is also [a benchmark with 10,050 generated files](docs/benchmarks/README.md).
 
 ## Fast because it is strict
 
-Sergeant has firm opinions about how code should be written, and much of its speed comes from them. A tool that accepts
-any code has to guess what an edit can affect, and a safe guess means more work. If your code follows a few rules,
-Sergeant knows what an edit can affect and safely skips the rest.
+Sergeant has firm opinions about code, and this is where the speed comes from. A tool that accepts any code must guess what an
+edit can affect, and a safe guess means more work.
+
+This is the same edit to `price.ts` in a small repository of 34 files. The only difference is how the other files import it:
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/rules-phone.webp">
+    <img alt="Two maps of the same repository of 34 files. When cart.ts imports price from the package's index file, an edit to price.ts reaches 20 files. When it imports price from pricing/price.ts, the edit reaches 4." src="assets/rules.webp" width="100%">
+  </picture>
+</p>
+
+`sgt check` enforces the rules, and each message says what to change:
 
 | The rule | What it gives you |
 | --- | --- |
-| **State the types of what a library exports** | After an edit inside a function, the files that import it need no new type check |
-| **Import a name from the file that defines it.** Only a package's public entry points can re-export | An edit reaches the files that use it, not every file behind a shared index |
-| **Do not let files import each other in a circle** | One edit cannot pull in a whole ring of files |
-| **Write each import path in full,** with no computed names | Sergeant can follow every import, so it does not have to run extra tests to be safe |
-| **Do not leave a bare statement at the top of a file,** such as `register(plugin)`. It runs each time the file is imported. The file that starts an app can have them, and so can a file named `*.effect.ts` | A test can depend on the functions it uses, not on everything in the file |
-| **List every package that you import** | A new package version reruns the work that uses it |
+| **Import a name from the file that defines it,** not from an `index.ts` that exports a whole folder | An edit reaches the files that use it, and no others |
+| **Write the type of every export** in a library | An edit inside a function stops at that file |
+| **No circular imports** | One edit cannot pull in a whole ring of files |
+| **Write each import path in full,** with no computed names | Sergeant can follow every import, so it never has to guess |
+| **No work while a file loads,** such as a network call at the top of a file. The file that starts an app can do this | A test depends on the code that it uses, and not on everything in the file |
+| **List every package that you import** | A new version runs the checks that use it again |
 
-`sgt check` enforces these rules, and each message says what to change.
-
-**TypeScript is held to a high standard.** Every package must use `strict`, `noUncheckedIndexedAccess`,
-`exactOptionalPropertyTypes`, `noImplicitOverride` and `verbatimModuleSyntax`. Luau is checked in strict mode, and Rust has
-a strict preset that you can turn on.
+**TypeScript is held to a high standard.** Every package uses `strict`, `noUncheckedIndexedAccess`,
+`exactOptionalPropertyTypes`, `noImplicitOverride` and `verbatimModuleSyntax`.
 
 **Nobody can switch a check off quietly.** Sergeant reports `@ts-ignore` and `eslint-disable` as problems. If you need an
-exception, `sgt allow` records it in one file with a reason, where a reviewer can see it.
+exception, `sgt allow` records it in one file with a reason, where a reviewer sees it.
 
-This matters most when agents write the code. They write quickly and need an answer just as quickly. The rules catch more
-mistakes before a person has to read them.
+You do not have to fix your old code first. Record the problems that you have today, and Sergeant stops only new ones.
 
-[The TypeScript rules](https://sergeant.build/docs/guides/typescript/) ·
-[The rules between packages](https://sergeant.build/docs/guides/boundaries/)
+## Made for coding agents
+
+An agent writes a change in seconds, and then it waits for the answer. Give each agent its own Git worktree, and they also
+wait for each other, because they share one computer.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/agents-phone.webp">
+    <img alt="A chart of the time that twelve agents spend waiting for checks in one hour. With Turborepo at 43.3 s a check, they wait 5.7 hours in total and finish 79 changes. With Sergeant at 344 ms a check, they wait 4 minutes and finish 764 changes." src="assets/agents.webp" width="100%">
+  </picture>
+</p>
+
+<p align="center"><sub>Calculated from the two times in the chart above. Each agent writes for 30 s between checks, a check uses
+the whole computer, and a new agent joins every 5 minutes.</sub></p>
+
+- **A new worktree starts with the work already done.** `sgt worktree add fix-tax` makes a second checkout and installs its
+  packages. All worktrees use one cache, down to single files and tests. What one agent has tested, the next one does not
+  test again.
+- **The strict rules are a safety net.** They catch many mistakes before a person has to read the code, and an agent cannot
+  hide a problem with a comment.
+- **The output is short.** You get the first 50 problems and a count of the rest. Each problem comes with the command that
+  checks it again. Add `--json` for one record per line.
+- **Agents can connect directly.** `sgt mcp` offers the commands to every agent that supports the Model Context Protocol:
+
+  ```sh
+  claude mcp add sergeant -- sgt mcp
+  ```
+
+[Working with agents](https://sergeant.build/docs/guides/agents/)
 
 ## Quick start
 
-### 1. Install the program
+**The shortest way** is to let your coding agent do it. Copy the [migration prompt](https://sergeant.build/#migrate). The
+agent reads your repository, tells you if Sergeant is a poor fit, and writes a plan. Nothing changes until you approve it.
 
-On Linux or macOS:
+**To do it yourself,** start on a new branch. Your current build system can stay in place.
 
-```sh
-curl -fsSL https://github.com/Braden1996/sergeant-releases/releases/latest/download/install.sh | sh
-```
+1. Install the program on Linux or macOS:
 
-On Windows, in PowerShell:
+   ```sh
+   curl -fsSL https://github.com/Braden1996/sergeant-releases/releases/latest/download/install.sh | sh
+   ```
 
-```powershell
-irm https://github.com/Braden1996/sergeant-releases/releases/latest/download/install.ps1 | iex
-```
+   Or on Windows, in PowerShell:
 
-The installer checks the SHA-256 of the download, then prints the folder to add to your `PATH`. Sergeant also needs your
-system's linker. [Install](https://sergeant.build/docs/install/) says how to get one, and how to pin a version for a team.
+   ```powershell
+   irm https://github.com/Braden1996/sergeant-releases/releases/latest/download/install.ps1 | iex
+   ```
 
-### 2. Add it to your repository
+   The installer checks the SHA-256 of the download, and prints the folder to add to your `PATH`. Sergeant also needs your
+   system's linker. [Install](https://sergeant.build/docs/install/) says how to get one.
 
-Start on a new branch. Your current build system can stay in place.
+2. Add Sergeant to your repository:
 
-```sh
-sgt init                 # writes sergeant.jsonc from the workspaces you already have
-sgt providers install    # downloads the plugins listed in that file
-sgt sync                 # writes editor schemas, and a tsconfig where a package has none
-sgt graph units          # lists the packages it found
-```
+   ```sh
+   sgt init                 # writes sergeant.jsonc from the workspaces that you have
+   sgt providers install    # downloads the plugins that this file lists
+   sgt sync                 # writes editor schemas, and a tsconfig where a package has none
+   ```
 
-If you have no monorepo yet, [make a small one](https://sergeant.build/docs/quick-start/) in a few minutes.
+3. Run the checks. The first run usually finds problems, because the rules are strict. Format the code, and record the
+   other problems for later:
 
-### 3. Run the checks and the tests
+   ```sh
+   sgt check
+   sgt fmt
+   sgt allow --reason "present when we adopted Sergeant"
+   ```
 
-```sh
-sgt check
-sgt test
-```
+4. Edit a file, and run `sgt check` and `sgt test`. Then ask why each thing ran:
 
-The first `sgt check` usually finds problems, because the defaults are strict. You do not have to fix them all now:
+   ```console
+   $ sgt log
+   sgt test: exit 0 in 27 ms
+   changed since the command before: packages/orders/src/orders.ts
+   test: 1 ran in 16 ms, 2 reused
+     packages/orders/src/orders.test.ts  16 ms  reaches packages/orders/src/orders.ts  (module closure)
+   ```
 
-```sh
-sgt fmt                                                 # formats the files
-sgt allow --reason "present when we adopted Sergeant"   # records the other problems
-```
+No monorepo yet? [Make a small one](https://sergeant.build/docs/quick-start/) in a few minutes. For a large one, follow
+[the guide for existing repositories](https://sergeant.build/docs/existing-repo/).
 
-After that, `sgt check` fails only on new problems. The recorded list can get shorter but not longer.
-
-### 4. Edit a file and run them again
-
-Sergeant runs only what your edit can affect. To see why something ran, ask it:
-
-```console
-$ sgt log
-sgt test: exit 0 in 27 ms
-changed since the command before: packages/orders/src/orders.ts
-test: 1 ran in 16 ms, 2 reused
-  packages/orders/src/orders.test.ts  16 ms  reaches packages/orders/src/orders.ts  (module closure)
-```
-
-[The full guide for existing repositories](https://sergeant.build/docs/existing-repo/) covers frameworks, CI and what can
-stay as it is.
-
-## What you get
+## The commands
 
 | Command | What it does |
 | --- | --- |
 | `sgt check` | Finds problems with formatting, lint rules, types and imports between packages, in one list |
-| `sgt fix` | Formats the code and makes the lint fixes that are safe |
+| `sgt fix` | Formats the code, and makes the lint fixes that are safe |
 | `sgt test` | Runs the tests that your edit can affect, on Bun, Vitest, Cargo or Lune |
 | `sgt build` | Builds your services, sites and programs |
-| `sgt dev` | Starts an app and the services it needs, and restarts them when you edit |
+| `sgt dev` | Starts an app and the services that it needs, and restarts them when you edit |
 | `sgt unused` | Finds files, exports and dependencies that nothing uses |
-| `sgt graph` | Answers questions such as "which files use this one?" |
-| `sgt explain` | Lists everything that a result depends on |
+| `sgt log` | Says what the last command ran again, and which edit caused it |
+| `sgt explain` | Lists everything that one result depends on |
 
-**You can keep your tools.** Sergeant has a formatter and a linter built in. It can also run your ESLint or Oxlint config,
-and you can turn its formatter off. Vitest packages keep their own config.
+**You can keep your tools.** Sergeant runs your ESLint or Oxlint config and your Vitest config as they are, and you can turn
+its formatter off.
 
-**It covers more than libraries.** Plugins add Vite, Astro, Next.js, Electron, Expo, Tauri, Storybook, Cloudflare Workers,
-browser extensions and World of Warcraft addons. See [all plugins](https://sergeant.build/docs/reference/plugins/).
+**It covers more than libraries.** Plugins add Vite, Astro, Next.js, Electron, Expo, Tauri, Storybook, Cloudflare Workers and
+browser extensions. [All plugins](https://sergeant.build/docs/reference/plugins/)
 
-**You can check its answers.** A reused result is only useful if it is correct, so Sergeant works in this way:
+<details>
+<summary><b>Run it in GitHub Actions</b></summary>
+<br>
 
-- A result depends on the source files, the installed packages, the settings and the version of each tool. If one of these
-  changes, Sergeant does the work again.
-- A test runs in a folder that contains only the files Sergeant knows about. If the test opens another file, it fails.
-- On Linux, `--sealed` also blocks the network and all other files on the machine. This is on by default in CI.
-- A failed test is never stored. It runs again until it passes.
-- If Sergeant cannot follow some code, it runs more tests, not fewer.
-
-[How the cache works](https://sergeant.build/docs/concepts/cache/)
-
-## Speed
-
-We measured a workspace of 10,050 TypeScript files in 250 packages, on Linux.
-
-- **Sergeant was faster than Nx, moon and Bazel in every situation that we measured.**
-- **It was faster than Turborepo in 10 of 15 situations.** Two were too close to call. Turborepo won three: a test run
-  with nothing changed (55 ms against 66 ms), and the two `--sealed` test runs, where Sergeant sandboxes each test on
-  Linux (414 ms against 1.39 s cold, and 469 ms against 1.76 s after a shared edit). With one root task, Turborepo also
-  won the cold check (294 ms against 327 ms) and the fresh-checkout test run (78 ms against 91 ms).
-- **It is fast before the cache helps.** The first check took 327 ms. Turborepo took 3.15 s with per-package tasks (and
-  294 ms with one root task).
-- **It is fast in a new checkout.** With a cache that already held the results, a check took 38 ms and all 2,000 test
-  files took 91 ms.
-
-If you run the tools yourself, with no build system, the first check is about 0.13 s faster (274 ms against 406 ms), and
-unsealed direct tests are faster than `sgt test --sealed`. Every other check and unsealed test run was faster with
-Sergeant.
-
-This is our own benchmark, with generated code in a layout that suits Sergeant and each build system's usual result per
-package. [Every result, the method and the raw timings](docs/benchmarks/README.md) are public, so you can judge them for
-yourself.
-
-## Other build systems
-
-These are all good tools, but of the five, only Sergeant remembers a result for each file by default. That is why an edit to
-a shared file costs so little.
-
-| | Remembers a result for | Languages | Choose it when |
-| --- | --- | --- | --- |
-| **Sergeant** | One file | TypeScript, JavaScript, Rust, Luau | You want the fastest answer after each edit, from one tool that reads your imports |
-| [**Turborepo**](https://turborepo.dev) | One task in one package | Mainly TypeScript and JavaScript | You want your scripts cached as they are, or most of your CI time is `next build` |
-| [**Nx**](https://nx.dev) | One task in one project | TypeScript, JavaScript, Java, .NET, and more with plugins | You want code generators, or a hosted service that spreads CI over many machines |
-| [**moon**](https://moonrepo.dev) | One task in one project | Many | You want the build tool to install language versions for you |
-| [**Bazel**](https://bazel.build) | One build step, as small as you define it | Almost any | You have many languages at large scale, and a team that looks after the build |
-
-Turborepo, Nx and moon can run less if you configure each task. [The full comparison](https://sergeant.build/compare/)
-says where each one is better than Sergeant.
-
-## Coding agents
-
-An agent runs checks after almost every edit, and people often run several agents at once. Sergeant helps in four ways:
-
-- **Strict rules.** An agent cannot hide a mistake with a comment such as `@ts-ignore`, because Sergeant reports the
-  comment.
-- **Shared results.** All Git worktrees on a computer use one cache. If one agent has tested some code, the next agent
-  gets that result immediately.
-- **Short output.** Sergeant prints the first 50 problems and counts the rest. Each problem comes with the command that
-  checks it again. Add `--json` for one record per line.
-- **Direct access.** `sgt mcp` offers the commands to any agent that supports the Model Context Protocol.
-
-```sh
-claude mcp add sergeant -- sgt mcp
-```
-
-An agent can also plan the move to Sergeant for you. The [migration prompt](https://sergeant.build/migrate/) tells it to
-read your repository, say whether Sergeant fits, and write a plan before it edits anything.
-[More about agents](https://sergeant.build/docs/guides/agents/)
-
-## CI
-
-This GitHub Actions workflow is for a repository that uses Bun:
+This workflow is for a repository that uses Bun:
 
 ```yaml
 name: CI
@@ -284,32 +286,74 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.31.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.30.1
         with:
+          version: v0.30.1
           seal-sysctl: true     # allows the sandbox on Ubuntu 24.04
           github-cache: true    # shares results between runs
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.31.0
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.30.1
 ```
 
-To share results with developers too, use [your own cache server](https://sergeant.build/docs/guides/remote-cache/). For
-other CI services, and for slow runs that you want to split, read the
-[CI guide](https://sergeant.build/docs/guides/ci/).
+To share results with developers too, use [your own cache server](https://sergeant.build/docs/guides/remote-cache/). The
+[CI guide](https://sergeant.build/docs/guides/ci/) covers other CI services, and slow runs that you want to split.
+</details>
 
 ## Is it right for you?
 
-Sergeant knows a few languages very well. That makes it an excellent choice for some repositories and the wrong one for
+Sergeant knows a few languages very well. That makes it an excellent choice for some repositories, and the wrong one for
 others.
 
-| | Your repository |
-| --- | --- |
-| **An excellent fit** | A TypeScript monorepo with shared packages that many others import<br>TypeScript together with Rust or Luau<br>Tests on Bun or Vitest, and packages from pnpm or Bun<br>Several people or coding agents who work at the same time<br>Older code: record the problems you have today, and stop only the new ones |
-| **A good fit, with limits** | **Next.js apps.** Checks and tests are reused, but `next build` runs every time<br>**npm and Yarn workspaces.** A lockfile change runs more tests than it does with pnpm or Bun<br>**macOS and Windows.** Results are reused on your machine, but only Linux can add test and build results to a shared cache |
-| **Choose something else** | Code that is mostly Python, Go, Java, C++ or .NET<br>One small app, where a full run already takes a few seconds<br>CI time that is mostly one large `next build` or bundle<br>A team that wants to keep its own code structure and does not want strict rules<br>A team that needs paid support, or a tool with a long history |
+**An excellent fit**
 
-Not sure? [Check your repository](https://sergeant.build/fit/) against the longer list.
+- A TypeScript monorepo with shared packages that many others import
+- TypeScript together with Rust or Luau
+- Several people or coding agents who work at the same time
+- A team that wants strict rules, and wants them enforced
 
-Sergeant is young, has one maintainer and improves quickly. Settings can change between releases, so pin the version. You
-can run it beside your current build system until you trust it.
+**A good fit, with limits**
+
+- **Next.js apps.** Checks and tests are reused, but `next build` runs every time.
+- **npm and Yarn workspaces.** A lockfile change runs more tests than it does with pnpm or Bun.
+- **macOS and Windows.** Results are reused on your machine, but only Linux can add test and build results to a shared cache.
+
+**Choose something else**
+
+- Your code is mostly Python, Go, Java, C++ or .NET.
+- You have one small app, and a full run already takes a few seconds.
+- Your CI time is mostly one large `next build` or bundle.
+- Your team does not want to change how it writes code.
+- You need paid support, or a tool with a long history.
+
+The other build systems are good tools, and each one is the right answer for someone:
+
+| | Remembers a result for | Choose it when |
+| --- | --- | --- |
+| **Sergeant** | One file or test | You want the fastest answer after each edit, and you accept strict rules to get it |
+| [**Turborepo**](https://turborepo.dev) | One task in one package | You want to cache the scripts that you have, without a change to your code |
+| [**Nx**](https://nx.dev) | One task in one project | You want code generators, or a hosted service that spreads CI over many machines |
+| [**moon**](https://moonrepo.dev) | One task in one project | You use many languages, and want the build tool to install their versions |
+| [**Bazel**](https://bazel.build) | One build step, as small as you define it | You have many languages at large scale, and a team that looks after the build |
+
+This is how they work by default. Most of them can run less if you configure each task.
+
+## Today, and next
+
+Sergeant is an **alpha** with one maintainer, and it improves quickly. Settings can change between releases, so
+[pin the version](https://sergeant.build/docs/install/#pin-the-version). You can run it beside your current build system until
+you trust it.
+
+**Version 0.30.1 is what you install today.** Everything on this page works in it, except what this list says.
+
+**The next release adds** what is already built and tested, but not published:
+
+- **More speed.** The times in [Speed](#speed) come from it. On Linux with pnpm, 0.30.1 needs about 2 seconds more for each
+  command in a project of that size. The next release also uses much less memory.
+- **pnpm 11 and later.** 0.30.1 cannot read the lockfile that these versions write.
+- **Vitest with open exports.** In 0.30.1, a test cannot import from a package that exports its files with `"./*"`.
+- **New commands.** `sgt impact` shows what an edit would run again, before you make it. `sgt context` gives an agent the
+  declarations that a file depends on. `sgt bisect` finds the commit that broke a test.
+- **Output for the reader.** You get colours and the code around a problem. An agent gets plain lines that it can act on.
+- **Native Expo apps.** `sgt run` builds and opens an app for iOS or Android.
 
 ## Questions
 
@@ -317,7 +361,24 @@ can run it beside your current build system until you trust it.
 <summary><b>Do I have to replace everything at once?</b></summary>
 <br>
 
-No. Run Sergeant beside your current build system and compare the two in CI. Remove the old one when you are ready.
+No. Run Sergeant beside your current build system, and compare the two in CI. Remove the old one when you are ready.
+</details>
+
+<details>
+<summary><b>How much work is the move?</b></summary>
+<br>
+
+It depends on your code. For the Vercel AI SDK, scripts rewrote the imports in about 2,100 files. Written types for the
+exports were the largest cost, at about 46,000 lines. You can also start without these changes, and record the problems for
+later. Sergeant then has to check more files after an edit.
+</details>
+
+<details>
+<summary><b>Turborepo and moon use Rust too. What is different?</b></summary>
+<br>
+
+They start your tools quickly and store the output. Sergeant has the parser, type checker, linter and formatter inside it, so
+it knows what is in each file and can store a result for each one.
 </details>
 
 <details>
@@ -329,11 +390,13 @@ default settings, `sgt check` does not start either of them for TypeScript code.
 </details>
 
 <details>
-<summary><b>Turborepo and moon use Rust too. What is different?</b></summary>
+<summary><b>Can I trust a result from the cache?</b></summary>
 <br>
 
-They start your tools quickly and store the output. Sergeant has the parser, type checker, linter and formatter inside it,
-so it knows what is in each file and can store a result for each one.
+A result depends on the source files, the installed packages, the settings and the version of each tool. If one of these
+changes, Sergeant does the work again. It never stores a failure. If it cannot follow some code, it runs more tests, not
+fewer. On Linux, `--sealed` also blocks the network and all other files on the machine, and this is on by default in CI.
+[How the cache works](https://sergeant.build/docs/concepts/cache/)
 </details>
 
 <details>
@@ -349,11 +412,11 @@ repository is private for now.
 <summary><b>Does it send data anywhere?</b></summary>
 <br>
 
-Sergeant has no telemetry. It connects to GitHub to download the plugins you choose. If you set up a shared cache, it also
-connects to that. The tools it runs for you, such as your package manager, can use the network themselves.
+Sergeant has no telemetry. It connects to GitHub to download the plugins that you choose. If you set up a shared cache, it
+also connects to that. The tools that it runs for you, such as your package manager, can use the network themselves.
 </details>
 
-## What is in this repository
+## In this repository
 
 This is the public home of Sergeant. Its source code is in another repository.
 
@@ -361,14 +424,19 @@ This is the public home of Sergeant. Its source code is in another repository.
 | --- | --- |
 | [Releases](https://github.com/Braden1996/sergeant-releases/releases) | The program for Linux and macOS (x86-64 and Arm) and Windows (x86-64), with checksums and release notes |
 | [`actions/`](actions) | GitHub Actions to install and run Sergeant, publish packages and deploy sites. [Examples](docs/ci.md) |
-| [`docs/`](docs) | [Complete setups for each language](docs/languages.md), [CI profiles](docs/ci-profiles.md), [unused code](docs/unused.md) and [benchmarks](docs/benchmarks/README.md) |
+| [`docs/`](docs) | [Complete setups for each language](docs/languages.md), [CI profiles](docs/ci-profiles.md), [unused code](docs/unused.md) and [benchmarks](docs/benchmarks/real-repository.md) |
 | [`schemas/`](schemas) | JSON schemas, so that your editor can check `sergeant.jsonc` |
 
 Did something go wrong? [Troubleshooting](https://sergeant.build/docs/guides/troubleshooting/) covers the common causes.
 If it does not help, [open an issue](https://github.com/Braden1996/sergeant-releases/issues) and include the output of
 `sgt doctor`.
 
-<br>
+<a href="https://sergeant.build">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/closing-phone.webp">
+    <img alt="Sergeant. Give your agents an answer in milliseconds." src="assets/closing.webp" width="100%">
+  </picture>
+</a>
 
 <sub>Sergeant builds on [Oxc](https://oxc.rs), TypeScript, [StyLua](https://github.com/JohnnyMorganz/StyLua),
 [Selene](https://github.com/Kampfkarren/selene), [Lune](https://github.com/lune-org/lune), [Bun](https://bun.sh),
