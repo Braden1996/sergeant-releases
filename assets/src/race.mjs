@@ -2,7 +2,7 @@
 import { heading, mono, picture, text } from "./draw.mjs";
 
 const ROW = "check-hub";
-const NAMES = { turbo: "Turborepo", bazel: "Bazel", moon: "moon", nx: "Nx" };
+const NAMES = { turbo: "Turborepo", "turbo-root": "Turborepo (root)", bazel: "Bazel", moon: "moon", nx: "Nx" };
 const WIDE = 1000;
 const LEFT = 262;
 const RIGHT = 872;
@@ -15,7 +15,14 @@ export function race(colours, run) {
   const row = size.rows.find(({ id }) => id === ROW);
   const lanes = [
     { name: "Sergeant", timing: row.sergeant, unit: "checks", ours: true },
-    ...Object.entries(row.rivals).map(([id, timing]) => ({ name: NAMES[id], timing, unit: "package tasks", ours: false })),
+    ...Object.entries(row.rivals)
+      .filter(([id]) => id in NAMES)
+      .map(([id, timing]) => ({
+        name: NAMES[id],
+        timing,
+        unit: id === "turbo-root" ? "root task" : "package tasks",
+        ours: false,
+      })),
   ].sort((a, b) => a.timing.median - b.timing.median);
   const longest = Math.max(...lanes.map(({ timing }) => timing.median));
   const top = 116;

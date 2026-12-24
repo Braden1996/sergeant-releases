@@ -24,8 +24,9 @@
 
 # Sergeant
 
-**Edit a shared file in a monorepo of 10,000 files, and see every type, lint and format problem in 135 ms.** In
-[our benchmark](docs/benchmarks/README.md), that is 13 times faster than Turborepo and 47 times faster than Nx.
+**Edit a shared file in a monorepo of 10,000 files, and see every type, lint and format problem in 83 ms.** In
+[our benchmark](docs/benchmarks/README.md), that is 37 times faster than Turborepo (3.5 times faster than Turborepo with
+one root task) and 74 times faster than Nx.
 
 Sergeant checks, tests and builds monorepos: repositories that hold many packages, such as a web app, a few services and
 the libraries they share. It reads your code, so it knows which files an edit can affect. It does that work and reuses
@@ -34,7 +35,7 @@ everything else. In return, it asks you to follow a few strict rules.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/race-dark.svg">
-    <img alt="Time to check 10,050 TypeScript files in 250 packages after one edit to a shared file. Sergeant 135 ms, Turborepo 1.79 s, Bazel 3.64 s, moon 4.67 s, Nx 6.45 s." src="assets/race-light.svg" width="100%">
+    <img alt="Time to check 10,050 TypeScript files in 250 packages after one edit to a shared file. Sergeant 83 ms, Turborepo (root) 284 ms, Turborepo 3.14 s, Bazel 3.42 s, moon 6.08 s, Nx 6.42 s." src="assets/race-light.svg" width="100%">
   </picture>
 </p>
 
@@ -210,14 +211,18 @@ browser extensions and World of Warcraft addons. See [all plugins](https://serge
 We measured a workspace of 10,050 TypeScript files in 250 packages, on Linux.
 
 - **Sergeant was faster than Nx, moon and Bazel in every situation that we measured.**
-- **It was faster than Turborepo in 9 of 11 situations.** One was too close to call. Turborepo won the other, a check
-  after an edit to a file that nothing imports: 132 ms against 168 ms.
-- **It is fast before the cache helps.** The first check took 354 ms. Turborepo, the next fastest, took 1.82 s.
-- **It is fast in a new checkout.** With a cache that already held the results, a check took 54 ms and all 2,000 test
-  files took 102 ms.
+- **It was faster than Turborepo in 10 of 15 situations.** Two were too close to call. Turborepo won three: a test run
+  with nothing changed (55 ms against 66 ms), and the two `--sealed` test runs, where Sergeant sandboxes each test on
+  Linux (414 ms against 1.39 s cold, and 469 ms against 1.76 s after a shared edit). With one root task, Turborepo also
+  won the cold check (294 ms against 327 ms) and the fresh-checkout test run (78 ms against 91 ms).
+- **It is fast before the cache helps.** The first check took 327 ms. Turborepo took 3.15 s with per-package tasks (and
+  294 ms with one root task).
+- **It is fast in a new checkout.** With a cache that already held the results, a check took 38 ms and all 2,000 test
+  files took 91 ms.
 
-If you run the tools yourself, with no build system, the first check is about 0.1 s faster. Every check after that was
-faster with Sergeant.
+If you run the tools yourself, with no build system, the first check is about 0.13 s faster (274 ms against 406 ms), and
+unsealed direct tests are faster than `sgt test --sealed`. Every other check and unsealed test run was faster with
+Sergeant.
 
 This is our own benchmark, with generated code in a layout that suits Sergeant and each build system's usual result per
 package. [Every result, the method and the raw timings](docs/benchmarks/README.md) are public, so you can judge them for
@@ -279,11 +284,11 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.29.2
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.31.0
         with:
           seal-sysctl: true     # allows the sandbox on Ubuntu 24.04
           github-cache: true    # shares results between runs
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.29.2
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.31.0
 ```
 
 To share results with developers too, use [your own cache server](https://sergeant.build/docs/guides/remote-cache/). For

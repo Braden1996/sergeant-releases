@@ -23,7 +23,8 @@
         "ts:native",
         "node:service",
         "rust:lib",
-        "rust:bin"
+        "rust:bin",
+        "astro:app"
       ],
       "description": "Plugin-provided package kind (`<plugin>:<kind>`)."
     },

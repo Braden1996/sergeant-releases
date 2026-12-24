@@ -23,6 +23,12 @@ An unreachable file gets one file finding in place of a finding for every declar
 If an export is still used locally, keep the declaration and its effects. If a public
 API has external consumers, register its entry point before reviewing results.
 
+Keep shared test helpers in a `testing/`, `tests/` or `__tests__/` directory inside
+the package. An export there or in a package rooted at `fixtures/` can serve tests
+alone, even with `--production`.
+Sergeant still reports unreachable modules and exports that no test or other
+caller uses. Importing a production module from a helper still counts as test use.
+
 ## Choosing entry points
 
 Run `sgt unused --entries [package]` to list the effective roots and their roles.
@@ -233,3 +239,15 @@ covers the linked topology and root categories. Literal-only edits can reuse mar
 Changing a reference can invalidate them even if the imports stay identical.
 Linking and reporting still visit the workspace. Source positions and severity
 are applied after propagation. Full predecessor chains are kept only for explanations.
+
+Run a reproducible CLI smoke benchmark with an installed `sgt` or set `SGT` to
+the binary. Set `KNIP` to an installed Knip executable to include a comparison.
+
+```sh
+SGT=.sergeant/work/cargo/debug/sgt node packages/tools/sgt_bench/scripts/unused.effect.mjs 10000
+```
+
+The script creates a temporary application with groups of 100 leaf modules.
+It times a fresh process with a new cache, a warm repeat, a body edit and removal
+of the last consumer. Both tools must report the orphaned leaf. Times include
+startup. Compare repeated runs on an idle machine using the same build profile.
