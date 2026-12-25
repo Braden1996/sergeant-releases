@@ -505,6 +505,25 @@
             ],
             "description": "Isolated tasks run in a snapshot. Live checks run directly in the workspace or unit, always uncached and without staged inputs or outputs. Watch mode is for continuous tasks only."
           },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "description": "How soon it starts beside everything else that waits for the machine. Low also gives way to other programs."
+          },
+          "timeout": {
+            "type": "string",
+            "pattern": "^([1-9][0-9]*[smh]|none)$",
+            "description": "How long it may run, such as `90s`, `40m`, `2h` or `none`. Time spent waiting or held is not counted. Without it, a task inside a check or test is stopped after five minutes without output, and one started with `sgt run` is never stopped."
+          },
+          "memory": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*(MB|GB)$",
+            "description": "Memory it needs, such as `6GB`. It starts when that much is free. Without it, Sergeant learns it from earlier runs."
+          },
           "lane": {
             "type": "string",
             "enum": [
@@ -652,6 +671,25 @@
               "watch"
             ],
             "description": "Isolated tasks run in a snapshot. Live checks run directly in the workspace or unit, always uncached and without staged inputs or outputs. Watch mode is for continuous tasks only."
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "description": "How soon it starts beside everything else that waits for the machine. Low also gives way to other programs."
+          },
+          "timeout": {
+            "type": "string",
+            "pattern": "^([1-9][0-9]*[smh]|none)$",
+            "description": "How long it may run, such as `90s`, `40m`, `2h` or `none`. Time spent waiting or held is not counted. Without it, a task inside a check or test is stopped after five minutes without output, and one started with `sgt run` is never stopped."
+          },
+          "memory": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*(MB|GB)$",
+            "description": "Memory it needs, such as `6GB`. It starts when that much is free. Without it, Sergeant learns it from earlier runs."
           },
           "lane": {
             "type": "string",
@@ -801,6 +839,25 @@
             ],
             "description": "Isolated tasks run in a snapshot. Live checks run directly in the workspace or unit, always uncached and without staged inputs or outputs. Watch mode is for continuous tasks only."
           },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "description": "How soon it starts beside everything else that waits for the machine. Low also gives way to other programs."
+          },
+          "timeout": {
+            "type": "string",
+            "pattern": "^([1-9][0-9]*[smh]|none)$",
+            "description": "How long it may run, such as `90s`, `40m`, `2h` or `none`. Time spent waiting or held is not counted. Without it, a task inside a check or test is stopped after five minutes without output, and one started with `sgt run` is never stopped."
+          },
+          "memory": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*(MB|GB)$",
+            "description": "Memory it needs, such as `6GB`. It starts when that much is free. Without it, Sergeant learns it from earlier runs."
+          },
           "lane": {
             "type": "string",
             "enum": [
@@ -820,41 +877,48 @@
       "properties": {
         "setup": {
           "type": "string",
-          "description": "Module loaded before each test file."
+          "description": "Module loaded before each test file. For Luau tests."
         },
         "inputs": {
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "The same as `reads`. For Rust tests."
         },
         "uncached": {
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "Test files whose passes are never kept."
         },
         "programs": {
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "Programs of the machine that the tests start. For Rust tests."
         },
         "reads": {
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "Workspace files and folders that the tests read. For Rust tests."
         },
         "network": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether the tests reach the network. For Rust tests."
         },
         "loopback": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Whether the tests talk to themselves over a loopback. For Rust tests."
         },
         "timeout": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "Seconds that each test file may take, or each test in Rust, where that is more than the usual two minutes."
         }
       }
     }

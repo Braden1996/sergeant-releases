@@ -33,11 +33,11 @@ checker, a linter and a formatter.
     <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/edit-phone-still.webp">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/edit-still.webp">
     <source media="(max-width: 600px)" srcset="assets/edit-phone.webp">
-    <img alt="The same edit in the same repository, twice. Most build systems see packages: 2,800 files are checked again, and the answer takes 43.3 seconds. Sergeant looks inside the file: 1 file is checked again, and the answer takes 344 milliseconds." src="assets/edit.webp" width="100%">
+    <img alt="The same edit in the same repository, twice. Most build systems see packages: 2,800 files are checked again, and the answer takes 35.5 seconds. Sergeant looks inside the file: 1 file is checked again, and the answer takes 326 milliseconds." src="assets/edit.webp" width="100%">
   </picture>
 </p>
 
-<p align="center"><sub>One edit inside a shared helper of the Vercel AI SDK. The 43.3 s is Turborepo with a task for each package.
+<p align="center"><sub>One edit inside a shared helper of the Vercel AI SDK. The 35.5 s is Turborepo with a task for each package.
 <a href="#speed">How we measured</a></sub></p>
 
 ## The problem
@@ -101,23 +101,25 @@ files. Then we made the same edits with five build systems.
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/race-phone.webp">
-    <img alt="Time to check types, lint and formatting in the Vercel AI SDK after one edit to a helper that every provider uses. Sergeant 344 ms. Turborepo with one task for everything 17.8 s. Bazel 37.9 s. Turborepo with a task per package 43.3 s. moon 44.5 s. Nx 47.7 s." src="assets/race.webp" width="100%">
+    <img alt="Time to check types, lint and formatting in the Vercel AI SDK after one edit to a helper that every provider uses. Sergeant 326 ms. Turborepo with one task for everything 14.1 s. Bazel 35.3 s. Turborepo with a task per package 35.5 s. Nx 38.1 s. moon 42.2 s." src="assets/race.webp" width="100%">
   </picture>
 </p>
 
 | | Sergeant | The other four build systems |
 | --- | ---: | ---: |
-| First check, with an empty cache | **9.2 s** | 17.6 to 82 s |
-| Check, after an edit to one package | **0.36 s** | 1.9 to 17 s |
-| Check, after an edit inside a shared helper | **0.34 s** | 18 to 55 s |
-| Check, after a new field on a shared type | **4.5 s** | 17 to 54 s |
+| First check, with an empty cache | **8.6 s** | 14.5 to 72 s |
+| Check, after an edit to one package | **0.25 s** | 1.3 to 14 s |
+| Check, after an edit inside a shared helper | **0.33 s** | 14 to 46 s |
+| Check, after a new field on a shared type | **2.8 s** | 14 to 43 s |
 | Tests, after a new field on a shared type | **0.35 s** | 137 to 201 s |
 | Tests, after an edit inside a shared helper | **121 s** | 152 to 202 s |
-| Check, when nothing changed | 0.20 s | **0.18 s** to 5.2 s |
+| Check, when nothing changed | **0.11 s** | 0.12 to 4.4 s |
 | All tests, with an empty cache | 183 s | **164 s** to 263 s |
 
+The times for tests are from Sergeant 0.31.0, and the times for checks are from 0.32.0.
+
 **It is not only the cleaner code.** Sergeant ran a copy of the project that follows its rules. Turborepo ran that same copy
-too, and took 50.3 s for the edit in the chart.
+too, and took 36.3 s for the edit in the chart.
 
 **A fast answer must also be correct.** We tried 26 awkward changes that can fool a cache. Sergeant said "passed" by mistake
 once, Bazel and Turborepo 4 times, moon 5 and Nx 7. We then broke the code in 399 random places, and Sergeant found every
@@ -167,7 +169,7 @@ wait for each other, because they share one computer.
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/agents-phone.webp">
-    <img alt="A chart of the time that twelve agents spend waiting for checks in one hour. With Turborepo at 43.3 s a check, they wait 5.7 hours in total and finish 79 changes. With Sergeant at 344 ms a check, they wait 4 minutes and finish 764 changes." src="assets/agents.webp" width="100%">
+    <img alt="A chart of the time that twelve agents spend waiting for checks in one hour. With Turborepo at 35.5 s a check, they wait 5.6 hours in total and finish 97 changes. With Sergeant at 326 ms a check, they wait 4 minutes and finish 765 changes." src="assets/agents.webp" width="100%">
   </picture>
 </p>
 
@@ -175,16 +177,21 @@ wait for each other, because they share one computer.
 the whole computer, and a new agent joins every 5 minutes.</sub></p>
 
 - **A new worktree starts with the work already done.** `sgt worktree add fix-tax` makes a second checkout and installs its
-  packages. All worktrees use one cache, down to single files and tests. What one agent has tested, the next one does not
-  test again.
+  packages. All worktrees use one cache, down to single files and tests. In a new copy of the AI SDK, the first check takes
+  0.35 seconds.
+- **All agents share one queue.** Every program that Sergeant starts waits in one line for the whole computer, across all
+  worktrees. Sergeant leaves room for your other programs, and starts nothing new when memory is short. `sgt status` shows
+  what runs and what waits.
 - **The strict rules are a safety net.** They catch many mistakes before a person has to read the code, and an agent cannot
   hide a problem with a comment.
 - **The output is short.** You get the first 50 problems and a count of the rest. Each problem comes with the command that
   checks it again. Add `--json` for one record per line.
-- **Agents can connect directly.** `sgt mcp` offers the commands to every agent that supports the Model Context Protocol:
+- **Agents can ask about your code.** `sgt agent sync` writes short instructions into `AGENTS.md`, for the version of
+  Sergeant that you use. `sgt query` answers questions about the map of your files with a short script that can only read:
 
   ```sh
-  claude mcp add sergeant -- sgt mcp
+  sgt agent sync
+  sgt query 'sgt.testsFor("packages/orders/src/cart.ts")'
   ```
 
 [Working with agents](https://sergeant.build/docs/guides/agents/)
@@ -245,12 +252,13 @@ No monorepo yet? [Make a small one](https://sergeant.build/docs/quick-start/) in
 
 | Command | What it does |
 | --- | --- |
-| `sgt check` | Finds problems with formatting, lint rules, types and imports between packages, in one list |
+| `sgt check` | Finds problems with formatting, lint rules, types and imports between packages, in one list. With `--staged`, it checks only what you are about to commit |
 | `sgt fix` | Formats the code, and makes the lint fixes that are safe |
 | `sgt test` | Runs the tests that your edit can affect, on Bun, Vitest, Cargo or Lune |
 | `sgt build` | Builds your services, sites and programs |
 | `sgt dev` | Starts an app and the services that it needs, and restarts them when you edit |
 | `sgt unused` | Finds files, exports and dependencies that nothing uses |
+| `sgt status` | Shows what runs and what waits on this computer, in every worktree |
 | `sgt log` | Says what the last command ran again, and which edit caused it |
 | `sgt explain` | Lists everything that one result depends on |
 
@@ -282,12 +290,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.31.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.32.0
         with:
-          version: v0.31.0
+          version: v0.32.0
           seal-sysctl: true     # allows the sandbox on Ubuntu 24.04
           github-cache: true    # shares results between runs
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.31.0
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.32.0
 ```
 
 To share results with developers too, use [your own cache server](https://sergeant.build/docs/guides/remote-cache/). The
@@ -310,7 +318,8 @@ others.
 
 - **Next.js apps.** Checks and tests are reused, but `next build` runs every time.
 - **npm and Yarn workspaces.** A lockfile change runs more tests than it does with pnpm or Bun.
-- **macOS and Windows.** Results are reused on your machine, but only Linux can add test and build results to a shared cache.
+- **Windows.** Results are reused on your machine, but Windows has no sandbox, so it cannot add test and build results to a
+  shared cache. Linux and macOS can.
 
 **Choose something else**
 
@@ -378,7 +387,7 @@ default settings, `sgt check` does not start either of them for TypeScript code.
 
 A result depends on the source files, the installed packages, the settings and the version of each tool. If one of these
 changes, Sergeant does the work again. It never stores a failure. If it cannot follow some code, it runs more tests, not
-fewer. On Linux, `--sealed` also blocks the network and all other files on the machine, and this is on by default in CI.
+fewer. On Linux and macOS, `--sealed` also blocks the network and all other files on the machine, and this is on by default in CI.
 [How the cache works](https://sergeant.build/docs/concepts/cache/)
 </details>
 

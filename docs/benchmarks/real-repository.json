@@ -1,7 +1,7 @@
 {
   "commit": "c8bde5970259d470a37519566329d95ccf1813dc",
   "machine": {
-    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
     "cores": 4,
     "node": "v22.23.4"
   },
@@ -9,377 +9,344 @@
     {
       "row": "check-cold",
       "arm": "sergeant",
-      "median": 9233,
+      "median": 8642,
       "samples": [
-        9556,
-        9233,
-        8839
+        10309,
+        6975
       ]
     },
     {
       "row": "check-cold",
       "arm": "turbo-own",
-      "median": 62007,
+      "median": 49115,
       "samples": [
-        74053,
-        49961
+        48725,
+        49504
       ]
     },
     {
       "row": "check-cold",
       "arm": "turbo",
-      "median": 68475,
+      "median": 64752,
       "samples": [
-        69124,
-        67825
+        69558,
+        59946
       ]
     },
     {
       "row": "check-cold",
       "arm": "turbo-root",
-      "median": 17645,
+      "median": 14530,
       "samples": [
-        18084,
-        17205
+        14074,
+        14985
       ]
     },
     {
       "row": "check-cold",
       "arm": "nx",
-      "median": 75172,
+      "median": 72142,
       "samples": [
-        75554,
-        74790
+        72167,
+        72116
       ]
     },
     {
       "row": "check-cold",
       "arm": "moon",
-      "median": 57088,
+      "median": 62276,
       "samples": [
-        56309,
-        57866
+        64065,
+        60487
       ]
     },
     {
       "row": "check-cold",
       "arm": "bazel",
-      "median": 56528,
+      "median": 58564,
       "samples": [
-        55933,
-        57123
+        60563,
+        56564
       ]
     },
     {
       "row": "check-none",
       "arm": "sergeant",
-      "median": 203,
+      "median": 105,
       "samples": [
-        215,
-        208,
-        203,
-        195,
-        196
+        123,
+        102,
+        105
       ]
     },
     {
       "row": "check-none",
       "arm": "turbo-own",
-      "median": 4192,
+      "median": 2970,
       "samples": [
-        4192,
-        4056,
-        4346,
-        4497,
-        3968
+        2970,
+        2993,
+        2950
       ]
     },
     {
       "row": "check-none",
       "arm": "turbo",
-      "median": 179,
+      "median": 126,
       "samples": [
-        197,
-        171,
-        179,
-        163,
-        189
+        128,
+        123,
+        126
       ]
     },
     {
       "row": "check-none",
       "arm": "turbo-root",
-      "median": 205,
+      "median": 134,
       "samples": [
-        182,
-        209,
-        205,
-        237,
-        185
+        134,
+        136,
+        134
       ]
     },
     {
       "row": "check-none",
       "arm": "nx",
-      "median": 574,
+      "median": 374,
       "samples": [
-        668,
-        574,
-        511,
-        643,
-        527
+        368,
+        395,
+        374
       ]
     },
     {
       "row": "check-none",
       "arm": "moon",
-      "median": 5203,
+      "median": 4399,
       "samples": [
-        5203,
-        4707,
-        5402,
-        6210,
-        4012
+        4285,
+        4399,
+        4790
       ]
     },
     {
       "row": "check-none",
       "arm": "bazel",
-      "median": 464,
+      "median": 315,
       "samples": [
-        615,
-        414,
-        562,
-        464,
-        284
+        449,
+        315,
+        253
       ]
     },
     {
       "row": "check-one",
       "arm": "sergeant",
-      "median": 362,
+      "median": 248,
       "samples": [
-        377,
-        379,
-        362,
-        359,
+        218,
+        248,
+        252
+      ]
+    },
+    {
+      "row": "check-one",
+      "arm": "turbo-own",
+      "median": 3885,
+      "samples": [
+        3889,
+        3822,
+        3885
+      ]
+    },
+    {
+      "row": "check-one",
+      "arm": "turbo",
+      "median": 1398,
+      "samples": [
+        1471,
+        1361,
+        1398
+      ]
+    },
+    {
+      "row": "check-one",
+      "arm": "turbo-root",
+      "median": 14241,
+      "samples": [
+        14241,
+        13894,
+        14347
+      ]
+    },
+    {
+      "row": "check-one",
+      "arm": "nx",
+      "median": 1752,
+      "samples": [
+        1752,
+        1730,
+        1867
+      ]
+    },
+    {
+      "row": "check-one",
+      "arm": "moon",
+      "median": 5835,
+      "samples": [
+        5835,
+        5644,
+        6165
+      ]
+    },
+    {
+      "row": "check-one",
+      "arm": "bazel",
+      "median": 1314,
+      "samples": [
+        1391,
+        1314,
+        1296
+      ]
+    },
+    {
+      "row": "check-inside",
+      "arm": "sergeant",
+      "median": 326,
+      "samples": [
+        206,
+        326,
         352
       ]
     },
     {
-      "row": "check-one",
-      "arm": "turbo-own",
-      "median": 5628,
-      "samples": [
-        5016,
-        5675,
-        5628,
-        4884,
-        7148
-      ]
-    },
-    {
-      "row": "check-one",
-      "arm": "turbo",
-      "median": 1935,
-      "samples": [
-        1926,
-        2107,
-        1935,
-        1852,
-        2106
-      ]
-    },
-    {
-      "row": "check-one",
-      "arm": "turbo-root",
-      "median": 17189,
-      "samples": [
-        16046,
-        17189,
-        18039,
-        16685,
-        17374
-      ]
-    },
-    {
-      "row": "check-one",
-      "arm": "nx",
-      "median": 2477,
-      "samples": [
-        2373,
-        2226,
-        2477,
-        2573,
-        2505
-      ]
-    },
-    {
-      "row": "check-one",
-      "arm": "moon",
-      "median": 5912,
-      "samples": [
-        5396,
-        5912,
-        5816,
-        6507,
-        6107
-      ]
-    },
-    {
-      "row": "check-one",
-      "arm": "bazel",
-      "median": 1901,
-      "samples": [
-        1933,
-        1901,
-        1706,
-        1658,
-        2072
-      ]
-    },
-    {
-      "row": "check-inside",
-      "arm": "sergeant",
-      "median": 344,
-      "samples": [
-        344,
-        330,
-        314,
-        346,
-        348
-      ]
-    },
-    {
       "row": "check-inside",
       "arm": "turbo-own",
-      "median": 55121,
+      "median": 46024,
       "samples": [
-        55510,
-        52721,
-        55121
+        46024,
+        48024,
+        43010
       ]
     },
     {
       "row": "check-inside",
       "arm": "turbo",
-      "median": 43344,
+      "median": 35459,
       "samples": [
-        44562,
-        40932,
-        43344
+        35459,
+        35177,
+        43769
       ]
     },
     {
       "row": "check-inside",
       "arm": "turbo-root",
-      "median": 17778,
+      "median": 14107,
       "samples": [
-        17778,
-        18162,
-        17546
+        13955,
+        14107,
+        14329
       ]
     },
     {
       "row": "check-inside",
       "arm": "nx",
-      "median": 47700,
+      "median": 38068,
       "samples": [
-        47575,
-        47700,
-        50384
+        38068,
+        37424,
+        39071
       ]
     },
     {
       "row": "check-inside",
       "arm": "moon",
-      "median": 44548,
+      "median": 42249,
       "samples": [
-        43430,
-        45524,
-        44548
+        42130,
+        42249,
+        45152
       ]
     },
     {
       "row": "check-inside",
       "arm": "bazel",
-      "median": 37875,
+      "median": 35261,
       "samples": [
-        37318,
-        37875,
-        37954
+        35261,
+        34087,
+        35887
       ]
     },
     {
       "row": "check-type",
       "arm": "sergeant",
-      "median": 4493,
+      "median": 2784,
       "samples": [
-        4583,
-        4328,
-        4579,
-        4393,
-        4493
+        2680,
+        2784,
+        2811
       ]
     },
     {
       "row": "check-type",
       "arm": "turbo-own",
-      "median": 54274,
+      "median": 42797,
       "samples": [
-        52286,
-        55130,
-        54274
+        44468,
+        42797,
+        42570
       ]
     },
     {
       "row": "check-type",
       "arm": "turbo",
-      "median": 42086,
+      "median": 35241,
       "samples": [
-        42086,
-        44389,
-        41873
+        35241,
+        37008,
+        33553
       ]
     },
     {
       "row": "check-type",
       "arm": "turbo-root",
-      "median": 17411,
+      "median": 13902,
       "samples": [
-        17411,
-        18439,
-        17349
+        13578,
+        13902,
+        14291
       ]
     },
     {
       "row": "check-type",
       "arm": "nx",
-      "median": 48705,
+      "median": 37559,
       "samples": [
-        48705,
-        43459,
-        50674
+        37442,
+        37559,
+        38357
       ]
     },
     {
       "row": "check-type",
       "arm": "moon",
-      "median": 41833,
+      "median": 41956,
       "samples": [
-        43594,
-        41833,
-        40614
+        40380,
+        42266,
+        41956
       ]
     },
     {
       "row": "check-type",
       "arm": "bazel",
-      "median": 37829,
+      "median": 34405,
       "samples": [
-        37829,
-        38028,
-        35970
+        34405,
+        33841,
+        34961
       ]
     },
     {
@@ -728,54 +695,50 @@
     {
       "row": "check-cold",
       "arm": "turbo-moved",
-      "median": 82122,
+      "median": 63142,
       "samples": [
-        83458,
-        80785
+        63111,
+        63172
       ]
     },
     {
       "row": "check-none",
       "arm": "turbo-moved",
-      "median": 202,
+      "median": 124,
       "samples": [
-        202,
-        200,
-        227,
-        204,
-        201
+        124,
+        124,
+        131
       ]
     },
     {
       "row": "check-one",
       "arm": "turbo-moved",
-      "median": 2058,
+      "median": 1397,
       "samples": [
-        1965,
-        2058,
-        2113,
-        2070,
-        1941
+        1386,
+        1397,
+        1449
       ]
     },
     {
       "row": "check-inside",
       "arm": "turbo-moved",
-      "median": 50291,
+      "median": 36341,
       "samples": [
-        51080,
-        50291,
-        47532
+        36341,
+        32867,
+        36923
       ]
     },
     {
       "row": "check-type",
       "arm": "turbo-moved",
-      "median": 47323,
+      "median": 33112,
       "samples": [
-        46144,
-        51506,
-        47323
+        36805,
+        33112,
+        32744
       ]
     },
     {

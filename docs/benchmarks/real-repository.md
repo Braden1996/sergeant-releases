@@ -1,7 +1,8 @@
 # A real repository: the Vercel AI SDK
 
 This page has the results behind the first chart in the [README](../../README.md#speed). We made and ran this benchmark
-ourselves, on 23 December 2026, on the build that shipped as Sergeant 0.31.0.
+ourselves. The first table is from 25 December 2026, with Sergeant 0.32.0. The other tables are from 23 December 2026, with
+Sergeant 0.31.0. In each row, all systems ran on the same day and took turns.
 
 The code is the [Vercel AI SDK](https://github.com/vercel/ai) at commit `c8bde597`: 60 packages, about 3,300 files and 810
 test files. We moved a copy of it to Sergeant, and then made the same edits in both copies.
@@ -20,18 +21,27 @@ with one task for the whole repository. Nx, moon and Bazel ran the same tuned sc
 `check` is types, lint and formatting for every system. Sergeant also checked spelling, package boundaries and import
 cycles. Lower is better, and the best time in each row is bold.
 
+**Sergeant 0.32.0, on 25 December 2026:**
+
 | | Sergeant | Turborepo, authors' set-up | Turborepo, tuned | Turborepo, tuned, migrated code | Turborepo, one task for everything | Nx | moon | Bazel |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Nothing cached | **9.2 s** | 62.0 s | 68.5 s | 82.1 s | 17.6 s | 75.2 s | 57.1 s | 56.5 s |
-| Nothing changed | 203 ms | 4.2 s | **179 ms** | 202 ms | 205 ms | 574 ms | 5.2 s | 464 ms |
-| Edit one provider | **362 ms** | 5.6 s | 1.9 s | 2.1 s | 17.2 s | 2.5 s | 5.9 s | 1.9 s |
-| Edit inside a helper that every provider uses | **344 ms** | 55.1 s | 43.3 s | 50.3 s | 17.8 s | 47.7 s | 44.5 s | 37.9 s |
-| Add a field to a type that every provider uses | **4.5 s** | 54.3 s | 42.1 s | 47.3 s | 17.4 s | 48.7 s | 41.8 s | 37.8 s |
+| Nothing cached | **8.6 s** | 49.1 s | 64.8 s | 63.1 s | 14.5 s | 72.1 s | 62.3 s | 58.6 s |
+| Nothing changed | **105 ms** | 3.0 s | 126 ms | 124 ms | 134 ms | 374 ms | 4.4 s | 315 ms |
+| Edit one provider | **248 ms** | 3.9 s | 1.4 s | 1.4 s | 14.2 s | 1.8 s | 5.8 s | 1.3 s |
+| Edit inside a helper that every provider uses | **326 ms** | 46.0 s | 35.5 s | 36.3 s | 14.1 s | 38.1 s | 42.2 s | 35.3 s |
+| Add a field to a type that every provider uses | **2.8 s** | 42.8 s | 35.2 s | 33.1 s | 13.9 s | 37.6 s | 42.0 s | 34.4 s |
+
+**Sergeant 0.31.0, on 23 December 2026.** We have not timed these edits with 0.32.0 for all systems yet:
+
+| | Sergeant | Turborepo, authors' set-up | Turborepo, tuned | Turborepo, tuned, migrated code | Turborepo, one task for everything | Nx | moon | Bazel |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Edit one file in every package | **4.0 s** | 67.2 s | 82.9 s | 76.6 s | 19.1 s | 92.6 s | 63.6 s | 67.2 s |
 | Undo an edit that was already checked | 232 ms | 4.9 s | 341 ms | **216 ms** | 274 ms | 692 ms | 5.9 s | 753 ms |
 | Nothing changed, and no background process | 317 ms | 4.7 s | 210 ms | **183 ms** | **183 ms** | 1.3 s | 5.9 s | 5.3 s |
 
 ## Test
+
+From 23 December 2026, with Sergeant 0.31.0.
 
 | | Sergeant | Turborepo, authors' set-up | Turborepo, tuned | Turborepo, tuned, migrated code | Turborepo, one task for everything | Nx | moon | Bazel |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -46,8 +56,8 @@ Sergeant sees that nothing a test loads has changed. The other systems see a cha
 
 ## Where Sergeant is slower
 
-- **When nothing changed.** Turborepo is a little faster, and also when you undo an edit. All of these take less than half a
-  second.
+- **When you undo an edit, and for tests when nothing changed.** Turborepo is a little faster. All of these take less than
+  half a second.
 - **When every test runs from nothing.** Bazel, and Turborepo on the migrated copy, were a little ahead. The gain comes
   from what Sergeant can skip.
 
@@ -86,8 +96,10 @@ Scripts made most of the edits. 688 exceptions remain, each one recorded with a 
   edit to a shared file.
 - **We know Sergeant best.** Someone who knows another system better could perhaps make it faster.
 - **No system ran its tests in a sandbox.** Bazel would need about 200,000 installed files for each action.
-- **The numbers are medians.** They come from five runs for the quick rows, two or three for the slow `check` rows, and one
-  or two for the slow `test` rows. Read a gap of less than 20% there as a tie.
+- **The numbers are medians.** They come from two to five runs for the `check` rows and the quick `test` rows, and one or two
+  for the slow `test` rows. Read a gap of less than 20% there as a tie.
+- **The days differ.** The cloud computer was faster on 25 December, for every system. Compare the systems within a row, and
+  not one table with the other.
 - **The machine** was a cloud computer with 4 cores (Intel Xeon, 2.10 GHz) and Node 22.
 - **Six test files are left out for every system**, because they read files that their imports do not show.
 

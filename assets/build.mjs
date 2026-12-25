@@ -39,7 +39,7 @@ const fromSource = {
 };
 await rm(work, { recursive: true, force: true });
 await mkdir(work, { recursive: true });
-await build({ entryPoints: [join(here, "src/main.ts")], outfile: join(work, "main.js"), bundle: true, format: "esm", loader: { ".svg": "text" }, plugins: [fromSource], logLevel: "warning" });
+await build({ entryPoints: [join(here, "src/main.ts")], outfile: join(work, "main.js"), bundle: true, format: "esm", loader: { ".svg": "text", ".webp": "file" }, plugins: [fromSource], logLevel: "warning" });
 const fonts = join(packages, "web/baseline/src/styles/fonts");
 await copyFile(join(fonts, "atkinson-hyperlegible-next.woff2"), join(work, "words.woff2"));
 await copyFile(join(fonts, "fira-code.woff2"), join(work, "code.woff2"));

@@ -178,7 +178,7 @@ export const PICTURES: Readonly<Record<string, Picture>> = {
       <ol>${race
         .map(
           ({ name, says, seconds }) =>
-            `<li class="${name === "Sergeant" ? "mine" : ""}"><div>${name}<small>${says}</small></div><div class="lane"><div class="bar2" style="width:${(seconds / 47.7) * 80}%"></div><div class="tally">${wait(seconds)}</div></div></li>`,
+            `<li class="${name === "Sergeant" ? "mine" : ""}"><div>${name}<small>${says}</small></div><div class="lane"><div class="bar2" style="width:${(seconds / 42.2) * 80}%"></div><div class="tally">${wait(seconds)}</div></div></li>`,
         )
         .join("")}</ol></div>`,
   },
