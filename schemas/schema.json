@@ -560,7 +560,32 @@
               {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "files",
+                        "reason"
+                      ],
+                      "properties": {
+                        "files": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Path globs."
+                        },
+                        "reason": {
+                          "type": "string",
+                          "description": "Why they have to run every time. `sgt doctor` prints it."
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             ]
@@ -1108,12 +1133,37 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "The same as `reads`. For Rust tests."
+                "description": "The same as `reads`."
               },
               "uncached": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "files",
+                        "reason"
+                      ],
+                      "properties": {
+                        "files": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Path globs."
+                        },
+                        "reason": {
+                          "type": "string",
+                          "description": "Why they have to run every time. `sgt doctor` prints it."
+                        }
+                      }
+                    }
+                  ]
                 },
                 "description": "Test files whose passes are never kept."
               },
@@ -1129,7 +1179,7 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "Workspace files and folders that the tests read. For Rust tests."
+                "description": "Workspace files and folders that the tests find on their own. `//` starts at the root of the workspace. For JavaScript and Rust tests."
               },
               "network": {
                 "type": "boolean",
@@ -1203,19 +1253,36 @@
           "minimum": 0,
           "description": "Increment to invalidate all cached entries workspace-wide."
         },
-        "untrackable": {
-          "type": "string",
-          "enum": [
-            "strict",
-            "degrade"
-          ],
-          "description": "How to handle tests with untrackable dynamic reads (`strict` fails, `degrade` runs uncached)."
-        },
         "uncached": {
           "type": "array",
           "description": "Path globs that force reaching tests/actions to run uncached.",
           "items": {
-            "type": "string"
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "files",
+                  "reason"
+                ],
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Path globs."
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "Why they have to run every time. `sgt doctor` prints it."
+                  }
+                }
+              }
+            ]
           }
         },
         "seal": {

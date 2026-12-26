@@ -290,12 +290,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.32.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.33.0
         with:
-          version: v0.32.0
+          version: v0.33.0
           seal-sysctl: true     # allows the sandbox on Ubuntu 24.04
           github-cache: true    # shares results between runs
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.32.0
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.33.0
 ```
 
 To share results with developers too, use [your own cache server](https://sergeant.build/docs/guides/remote-cache/). The
