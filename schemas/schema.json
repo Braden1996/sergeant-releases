@@ -246,7 +246,8 @@
               "node:service",
               "rust:lib",
               "rust:bin",
-              "astro:app"
+              "astro:app",
+              "cloudflare:worker"
             ],
             "description": "Plugin-provided package kind (`<plugin>:<kind>`)."
           },
@@ -1385,7 +1386,7 @@
         "idleMinutes": {
           "type": "integer",
           "minimum": 1,
-          "description": "How long it stays after the last command (default 30)."
+          "description": "How long it stays after the last command (default 15)."
         }
       }
     },

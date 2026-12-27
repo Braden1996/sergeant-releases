@@ -130,17 +130,19 @@ cases where Sergeant was slower.
 **Does the cache change the answer?** We [replayed 43 commits and 15 revisits](docs/benchmarks/README.md) across XState, Valibot and TanStack Query
 on Windows. With and without the daemon, **all 116 comparisons** matched a fresh checkout, down to the order
 of the diagnostics. Each mode reused 248,844 check results. Every run exited with code 1 because the projects
-already violated the selected rules.
+already violated the selected rules. One earlier TanStack Query daemon check timed out after 180 seconds.
+We allowed 600 seconds per check for the completed replay. The first daemon check there took 106 seconds.
 
-Each replay selected one library. In a [separate check of 27 TanStack Query packages](docs/benchmarks/README.md#a-change-across-27-packages),
+Each replay selected one library. In an [earlier check of 27 TanStack Query packages](docs/benchmarks/README.md#a-change-across-27-packages),
 we added a type error to the shared core. All three repetitions found exactly that new error. Undoing the edit
 restored the original 867 diagnostics. Repeating an unchanged check took a median 563 ms. For the shared edit,
 the cached check took 5.094 s and the fresh one took 4.953 s.
 
 On the [10,050-file Windows benchmark](docs/benchmarks/README.md#windows-against-the-tools-run-directly)
-with Sergeant 0.34.0, an unchanged check took 130 ms against 545 ms with the tools run directly. A change to a
-shared type took 552 ms against 542 ms. For 2,000 Vitest files, the first run took 50.18 s against 37.55 s.
-The unchanged repeat took 378 ms against 37.78 s. These are medians of seven runs.
+with Sergeant 0.34.1, an unchanged check took 198 ms against 913 ms with the tools run directly. A change to a
+shared type took 1.13 s against 949 ms. For 2,000 Vitest files, the first run took 141.05 s against 75.47 s.
+The unchanged repeat took 441 ms against 56.96 s. These are medians of seven runs.
+Windows was busy with other work. Use these timings to compare the two tools under load.
 
 ## Fast because it is strict
 
@@ -304,12 +306,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.34.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.34.1
         with:
-          version: v0.34.0
+          version: v0.34.1
           seal-sysctl: true     # allows the sandbox on Ubuntu 24.04
           github-cache: true    # shares results between runs
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.34.0
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.34.1
 ```
 
 To share results with developers too, use [your own cache server](https://sergeant.build/docs/guides/remote-cache/). The

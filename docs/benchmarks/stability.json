@@ -1,0 +1,1224 @@
+{
+  "source": "662831e75d6d14e610fa5bf1225c282ae3a34b79",
+  "date": "2026-12-27",
+  "profile": "release",
+  "notes": "Before the version bump. Idle memory and CPU are samples. Each monorepo case compares fresh, disk and daemon results before the edit, after the edit and after undo.",
+  "machines": {
+    "windows-x64": {
+      "machine": "Windows x64, AMD Ryzen 9 9950X3D, 32 logical processors",
+      "action_directories": {
+        "before": 0,
+        "after_four": 0,
+        "identical": true,
+        "added_four": 0
+      },
+      "lifecycle": {
+        "passed": 27,
+        "cases": {
+          "concurrent_listeners": {
+            "listeners": 1,
+            "workers_started": 0,
+            "commands": 9
+          },
+          "same_prefix_sockets": {
+            "root_lengths": [
+              118,
+              118
+            ],
+            "workers_started": 0,
+            "commands": 10
+          },
+          "bypass_during_check": {
+            "workers_started": 1,
+            "commands": 13
+          },
+          "overlapping_stops": {
+            "acknowledged_stops": 1,
+            "workers_started": 0,
+            "commands": 15
+          },
+          "abrupt_restart": {
+            "starts": 3,
+            "workers_started": 0,
+            "commands": 13
+          },
+          "owner_exits_mid_command": {
+            "exit_ms": 812,
+            "workers_started": 1,
+            "commands": 8
+          },
+          "disabled_while_polled": {
+            "workers_started": 0,
+            "commands": 9
+          },
+          "idle_cost": {
+            "idle_cores": 0.0,
+            "idle_mib": 64.24,
+            "workers_started": 0,
+            "commands": 8
+          },
+          "scratch_churn": {
+            "scratch_files": 3600,
+            "growth_mib": 29.71,
+            "rescans": 0,
+            "workers_started": 0,
+            "commands": 10
+          },
+          "mixed_client_responses": {
+            "completed": 18,
+            "workers_started": 0,
+            "commands": 24
+          },
+          "queue_wait_excludes_deadline": {
+            "workers_started": 1,
+            "commands": 11
+          },
+          "running_deadline_is_not_a_retry": {
+            "workers_started": 1,
+            "commands": 11
+          },
+          "interrupted_waiter": {
+            "workers_started": 1,
+            "commands": 14
+          },
+          "interrupted_active_client": {
+            "workers_started": 1,
+            "commands": 10
+          },
+          "query_during_blocked_check": {
+            "workers_started": 1,
+            "commands": 10
+          },
+          "shutdown_drains_work": {
+            "workers_started": 1,
+            "commands": 8
+          },
+          "stop_during_save_check": {
+            "saved_copies_during_check": 1,
+            "views_after_stop": [],
+            "workers_started": 1,
+            "commands": 11
+          },
+          "noisy_hard_deadline": {
+            "workers_started": 1,
+            "commands": 6
+          },
+          "output_renews_idle_limit": {
+            "workers_started": 1,
+            "commands": 4
+          },
+          "timeout_reaps_grandchild": {
+            "workers_started": 2,
+            "commands": 5
+          },
+          "interrupted_task_tree": {
+            "survivors_after_interrupt": 0,
+            "workers_started": 2,
+            "commands": 3
+          },
+          "memory_limit_releases_slot": {
+            "workers_started": 2,
+            "commands": 7
+          },
+          "interrupted_slot_waiter": {
+            "workers_started": 2,
+            "commands": 5
+          },
+          "exclusive_waiter_spares_slot": {
+            "workers_started": 3,
+            "commands": 5
+          },
+          "nested_command_under_one_slot": {
+            "workers_started": 1,
+            "commands": 4
+          },
+          "admission_wait_preserves_action_budget": {
+            "workers_started": 2,
+            "commands": 8
+          },
+          "stdout_stderr_backpressure": {
+            "workers_started": 3,
+            "commands": 10
+          }
+        }
+      },
+      "monorepo": {
+        "passed": 39,
+        "cases": {
+          "cycle-cut": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "reverse-cycle-cut": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "diamond-keeps-second-route": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "diamond-last-route": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "runtime-type-barrel": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "scoped-subpath-remap": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "explicit-null-beats-wildcard": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "move-scoped-package-name": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "cross-unit-directory-shadow": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "nested-ignore-unhides-one": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "unicode-and-space-import": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "wide-reverse-fanout": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "long-chain-shortcut": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "replace-discovery-globs": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 5,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "change-role-keep-root": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 5,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "add-second-library-depth": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 5,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "move-across-glob-slots": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "replace-runtime-marker": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          },
+          "installed-declaration-same-length": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "nested-package-shadows-hoist": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "nested-package-removed": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "pnpm-store-edit": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "pnpm-repoint-junction": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "change-manifest-types": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "change-manifest-exports": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "conditional-exports": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "declaration-reexport": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "scoped-at-types-fallback": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "workspace-type-directive-subpath": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "linked-install-retarget": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "transitive-shared-config": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "unused-expected-error": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "unchecked-indexed-access": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "extend-different-preset": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "alias-fallback-after-removal": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "alias-fallback-content": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "wildcard-fallback-content": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "retarget-alias": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 1,
+            "live_after_stop": 0
+          },
+          "diagnostics-beyond-default-limit": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3,
+            "tracked_workers": 0,
+            "live_after_stop": 0
+          }
+        }
+      }
+    },
+    "macos-arm64": {
+      "machine": "macOS 26.6.2 arm64, Apple M5, 10 cores, 32 GiB",
+      "action_directories": {
+        "before": 129,
+        "after_default": 129,
+        "after_four": 129,
+        "identical": true,
+        "added_default": 0,
+        "added_four": 0
+      },
+      "lifecycle": {
+        "passed": 27,
+        "cases": {
+          "concurrent_listeners": {
+            "listeners": 1,
+            "workers_started": 0,
+            "commands": 9
+          },
+          "same_prefix_sockets": {
+            "root_lengths": [
+              118,
+              118
+            ],
+            "workers_started": 0,
+            "commands": 11
+          },
+          "bypass_during_check": {
+            "workers_started": 1,
+            "commands": 13
+          },
+          "overlapping_stops": {
+            "acknowledged_stops": 1,
+            "workers_started": 0,
+            "commands": 14
+          },
+          "abrupt_restart": {
+            "starts": 3,
+            "workers_started": 0,
+            "commands": 13
+          },
+          "owner_exits_mid_command": {
+            "exit_ms": 901,
+            "workers_started": 1,
+            "commands": 9
+          },
+          "disabled_while_polled": {
+            "workers_started": 0,
+            "commands": 9
+          },
+          "idle_cost": {
+            "idle_cores": 0.0,
+            "idle_mib": 24.3,
+            "workers_started": 0,
+            "commands": 7
+          },
+          "scratch_churn": {
+            "scratch_files": 3600,
+            "growth_mib": 3.06,
+            "rescans": 0,
+            "workers_started": 0,
+            "commands": 10
+          },
+          "mixed_client_responses": {
+            "completed": 18,
+            "workers_started": 0,
+            "commands": 25
+          },
+          "queue_wait_excludes_deadline": {
+            "workers_started": 1,
+            "commands": 12
+          },
+          "running_deadline_is_not_a_retry": {
+            "workers_started": 1,
+            "commands": 12
+          },
+          "interrupted_waiter": {
+            "workers_started": 1,
+            "commands": 13
+          },
+          "interrupted_active_client": {
+            "workers_started": 1,
+            "commands": 10
+          },
+          "query_during_blocked_check": {
+            "workers_started": 1,
+            "commands": 10
+          },
+          "shutdown_drains_work": {
+            "workers_started": 1,
+            "commands": 8
+          },
+          "stop_during_save_check": {
+            "saved_copies_during_check": 1,
+            "views_after_stop": [],
+            "workers_started": 1,
+            "commands": 11
+          },
+          "noisy_hard_deadline": {
+            "workers_started": 1,
+            "commands": 6
+          },
+          "output_renews_idle_limit": {
+            "workers_started": 1,
+            "commands": 4
+          },
+          "timeout_reaps_grandchild": {
+            "workers_started": 2,
+            "commands": 5
+          },
+          "interrupted_task_tree": {
+            "survivors_after_interrupt": 0,
+            "workers_started": 2,
+            "commands": 3
+          },
+          "memory_limit_releases_slot": {
+            "workers_started": 2,
+            "commands": 7
+          },
+          "interrupted_slot_waiter": {
+            "workers_started": 2,
+            "commands": 5
+          },
+          "exclusive_waiter_spares_slot": {
+            "workers_started": 3,
+            "commands": 5
+          },
+          "nested_command_under_one_slot": {
+            "workers_started": 1,
+            "commands": 4
+          },
+          "admission_wait_preserves_action_budget": {
+            "workers_started": 2,
+            "commands": 8
+          },
+          "stdout_stderr_backpressure": {
+            "workers_started": 3,
+            "commands": 10
+          }
+        }
+      },
+      "monorepo": {
+        "passed": 39,
+        "cases": {
+          "cycle-cut": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "reverse-cycle-cut": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "diamond-keeps-second-route": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "diamond-last-route": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "runtime-type-barrel": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "scoped-subpath-remap": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "explicit-null-beats-wildcard": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "move-scoped-package-name": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "cross-unit-directory-shadow": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "nested-ignore-unhides-one": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "unicode-and-space-import": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "wide-reverse-fanout": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "long-chain-shortcut": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "replace-discovery-globs": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 5
+          },
+          "change-role-keep-root": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 5
+          },
+          "add-second-library-depth": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 5
+          },
+          "move-across-glob-slots": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "replace-runtime-marker": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "installed-declaration-same-length": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "nested-package-shadows-hoist": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "nested-package-removed": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "pnpm-store-edit": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "pnpm-repoint-junction": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "change-manifest-types": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "change-manifest-exports": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "conditional-exports": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "declaration-reexport": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "scoped-at-types-fallback": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "workspace-type-directive-subpath": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "linked-install-retarget": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "transitive-shared-config": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "unused-expected-error": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "unchecked-indexed-access": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "extend-different-preset": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "alias-fallback-after-removal": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "alias-fallback-content": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "wildcard-fallback-content": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "retarget-alias": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "diagnostics-beyond-default-limit": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          }
+        }
+      }
+    },
+    "ubuntu-arm64": {
+      "machine": "Ubuntu 24.04.5 ARM64 on the same Mac in OrbStack, 3 CPUs, 11 GiB",
+      "action_directories": {
+        "before": 28,
+        "after_default": 28,
+        "after_four": 28,
+        "identical": true,
+        "added_default": 0,
+        "added_four": 0
+      },
+      "lifecycle": {
+        "passed": 27,
+        "cases": {
+          "concurrent_listeners": {
+            "listeners": 1,
+            "workers_started": 0,
+            "commands": 9
+          },
+          "same_prefix_sockets": {
+            "root_lengths": [
+              118,
+              118
+            ],
+            "workers_started": 0,
+            "commands": 12
+          },
+          "bypass_during_check": {
+            "workers_started": 1,
+            "commands": 13
+          },
+          "overlapping_stops": {
+            "acknowledged_stops": 4,
+            "workers_started": 0,
+            "commands": 15
+          },
+          "abrupt_restart": {
+            "starts": 3,
+            "workers_started": 0,
+            "commands": 15
+          },
+          "owner_exits_mid_command": {
+            "exit_ms": 666,
+            "workers_started": 1,
+            "commands": 9
+          },
+          "disabled_while_polled": {
+            "workers_started": 0,
+            "commands": 9
+          },
+          "idle_cost": {
+            "idle_cores": 0.005,
+            "idle_mib": 42.35,
+            "workers_started": 0,
+            "commands": 8
+          },
+          "scratch_churn": {
+            "scratch_files": 3600,
+            "growth_mib": 1.67,
+            "rescans": 0,
+            "workers_started": 0,
+            "commands": 10
+          },
+          "mixed_client_responses": {
+            "completed": 18,
+            "workers_started": 0,
+            "commands": 25
+          },
+          "queue_wait_excludes_deadline": {
+            "workers_started": 1,
+            "commands": 13
+          },
+          "running_deadline_is_not_a_retry": {
+            "workers_started": 1,
+            "commands": 12
+          },
+          "interrupted_waiter": {
+            "workers_started": 1,
+            "commands": 14
+          },
+          "interrupted_active_client": {
+            "workers_started": 1,
+            "commands": 11
+          },
+          "query_during_blocked_check": {
+            "workers_started": 1,
+            "commands": 10
+          },
+          "shutdown_drains_work": {
+            "workers_started": 1,
+            "commands": 9
+          },
+          "stop_during_save_check": {
+            "saved_copies_during_check": 1,
+            "views_after_stop": [],
+            "workers_started": 1,
+            "commands": 11
+          },
+          "noisy_hard_deadline": {
+            "workers_started": 1,
+            "commands": 6
+          },
+          "output_renews_idle_limit": {
+            "workers_started": 1,
+            "commands": 4
+          },
+          "timeout_reaps_grandchild": {
+            "workers_started": 2,
+            "commands": 5
+          },
+          "interrupted_task_tree": {
+            "survivors_after_interrupt": 0,
+            "workers_started": 2,
+            "commands": 3
+          },
+          "memory_limit_releases_slot": {
+            "workers_started": 2,
+            "commands": 7
+          },
+          "interrupted_slot_waiter": {
+            "workers_started": 2,
+            "commands": 5
+          },
+          "exclusive_waiter_spares_slot": {
+            "workers_started": 3,
+            "commands": 5
+          },
+          "nested_command_under_one_slot": {
+            "workers_started": 1,
+            "commands": 4
+          },
+          "admission_wait_preserves_action_budget": {
+            "workers_started": 2,
+            "commands": 8
+          },
+          "stdout_stderr_backpressure": {
+            "workers_started": 3,
+            "commands": 11
+          }
+        }
+      },
+      "monorepo": {
+        "passed": 39,
+        "cases": {
+          "cycle-cut": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "reverse-cycle-cut": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "diamond-keeps-second-route": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "diamond-last-route": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "runtime-type-barrel": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "scoped-subpath-remap": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "explicit-null-beats-wildcard": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "move-scoped-package-name": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "cross-unit-directory-shadow": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "nested-ignore-unhides-one": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "unicode-and-space-import": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "wide-reverse-fanout": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "long-chain-shortcut": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "replace-discovery-globs": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 5
+          },
+          "change-role-keep-root": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 5
+          },
+          "add-second-library-depth": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 5
+          },
+          "move-across-glob-slots": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "replace-runtime-marker": {
+            "before": 0,
+            "edit": 0,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "installed-declaration-same-length": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "nested-package-shadows-hoist": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "nested-package-removed": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "pnpm-store-edit": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "pnpm-repoint-junction": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "change-manifest-types": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "change-manifest-exports": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "conditional-exports": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "declaration-reexport": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "scoped-at-types-fallback": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "workspace-type-directive-subpath": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "linked-install-retarget": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "transitive-shared-config": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "unused-expected-error": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "unchecked-indexed-access": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "extend-different-preset": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "alias-fallback-after-removal": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "alias-fallback-content": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "wildcard-fallback-content": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "retarget-alias": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          },
+          "diagnostics-beyond-default-limit": {
+            "before": 0,
+            "edit": 1,
+            "restore": 0,
+            "daemon_requests": 3
+          }
+        }
+      }
+    }
+  }
+}

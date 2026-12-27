@@ -1,113 +1,93 @@
-27 December 2026 UTC. Release profile. Each command exited 0.
-Windows counts the larger of resident memory and private commit per process.
-The Unix runs count resident memory. Sampling can miss short-lived processes.
+27 December 2026 UTC. Release profile. All six commands exited 0.
+Source 662831e75d6d14e610fa5bf1225c282ae3a34b79
+Windows counts the larger of working set and private commit per process.
+macOS and Linux count resident memory. Sampling can miss short-lived processes.
+Windows ran other workloads, including workspace tests. Timing here measures responsiveness under load.
+SGT_JOBS was 3 on Windows. The Unix runs used the default.
 
 Windows x64, AMD Ryzen 9 9950X3D, 32 logical processors
-Source 6033aa962ce738bdbf89dde4e0fb5601d1cf26da
-
 sgt-bench storm --sgt <binary>
 check on save off:
-  a save every 20 ms            555 saves   0.29 processors   337 MiB   2 programs   0 checks, quiet after 0.6 s
-  a save every 0.7 s             18 saves   0.03 processors   335 MiB   2 programs   0 checks, quiet after 0.1 s
-  a save every 1.5 s              8 saves   0.00 processors   342 MiB   2 programs   0 checks, quiet after 0.1 s
-  a branch switch every 2 s    6030 saves   0.22 processors   495 MiB   3 programs   0 checks, quiet after 0.1 s
-  saves and checks at once      562 saves   4.12 processors  1350 MiB   5 programs   0 checks, quiet after 0.1 s, slowest check 0.29 s
+  a save every 20 ms            552 saves   0.49 processors   494 MiB   3 programs   0 checks, quiet after 1.7 s
+  a save every 0.7 s             18 saves   0.05 processors   351 MiB   2 programs   0 checks, quiet after 0.3 s
+  a save every 1.5 s              8 saves   0.04 processors   489 MiB   3 programs   0 checks, quiet after 1.9 s
+  a branch switch every 2 s    6030 saves   0.12 processors   456 MiB   3 programs   0 checks, quiet after 0.1 s
+  saves and checks at once      511 saves   2.04 processors   924 MiB   5 programs   0 checks, quiet after 0.0 s, slowest check 1.80 s
 check on save on:
-  a save every 20 ms            567 saves   0.31 processors   517 MiB   6 programs   1 checks, quiet after 1.2 s
-  a save every 0.7 s              6 saves   0.06 processors   501 MiB   6 programs   2 checks, quiet after 1.8 s
-  a save every 1.5 s              8 saves   0.31 processors   508 MiB   4 programs   5 checks, quiet after 0.1 s
-  a branch switch every 2 s    7236 saves   0.61 processors   576 MiB   5 programs   3 checks, quiet after 0.1 s
-  saves and checks at once      566 saves   4.67 processors  1044 MiB   5 programs   0 checks, quiet after 0.1 s, slowest check 0.30 s
+  a save every 20 ms            547 saves   0.50 processors   429 MiB   7 programs   1 checks, quiet after 1.6 s
+  a save every 0.7 s             18 saves   0.08 processors   349 MiB   4 programs   0 checks, quiet after 1.1 s
+  a save every 1.5 s              8 saves   0.29 processors   431 MiB   5 programs   3 checks, quiet after 0.2 s
+  a branch switch every 2 s    6030 saves   0.55 processors   458 MiB   6 programs   2 checks, quiet after 0.1 s
+  saves and checks at once      422 saves   1.55 processors  1168 MiB   5 programs   0 checks, quiet after 0.1 s, slowest check 2.97 s
 check on save on, with a check that takes 3 s:
-  a save every 20 ms            567 saves   0.45 processors   558 MiB   7 programs   2 checks, quiet after 5.5 s
-  a save every 0.7 s             18 saves   0.50 processors   544 MiB   6 programs   4 checks, quiet after 7.7 s
-  a save every 1.5 s              8 saves   0.66 processors   671 MiB   5 programs   4 checks, quiet after 7.2 s
+  a save every 20 ms            507 saves   0.54 processors   558 MiB   6 programs   1 checks, quiet after 7.1 s
+  a save every 0.7 s             18 saves   0.10 processors   561 MiB   6 programs   2 checks, quiet after 9.6 s
+  a save every 1.5 s              8 saves   0.55 processors   571 MiB   6 programs   3 checks, quiet after 6.6 s
 
 sgt-bench storm --sgt <binary> --worktrees 4 --only 1.5
 check on save off:
-  a save every 1.5 s             32 saves   0.02 processors   810 MiB   8 programs   0 checks, quiet after 0.4 s
+  a save every 1.5 s             32 saves   0.05 processors   816 MiB   8 programs   0 checks, quiet after 0.1 s
 check on save on:
-  a save every 1.5 s             32 saves   0.78 processors  1130 MiB  16 programs  13 checks, quiet after 0.3 s
+  a save every 1.5 s             32 saves   0.88 processors   890 MiB  16 programs   3 checks, quiet after 0.1 s
 check on save on, with a check that takes 3 s:
-  a save every 1.5 s             32 saves   2.69 processors  1818 MiB  19 programs  16 checks, quiet after 8.5 s
+  a save every 1.5 s             32 saves   1.13 processors  1550 MiB  21 programs  14 checks, quiet after 9.2 s
+
+New action directories left after both runs: 0.
 
 macOS 26.6.2 arm64, Apple M5, 10 cores, 32 GiB
-Source 765d6e6f7202f1c60766f6b3a48bcfe9ef011a85
-
 sgt-bench storm --sgt <binary>
 check on save off:
-  a save every 20 ms            455 saves   0.08 processors   137 MiB   3 programs   0 checks, quiet after 0.1 s
-  a save every 0.7 s             17 saves   0.00 processors   152 MiB   3 programs   0 checks, quiet after 0.1 s
-  a save every 1.5 s              8 saves   0.00 processors   160 MiB   3 programs   0 checks, quiet after 0.1 s
-  a branch switch every 2 s    7236 saves   0.03 processors   143 MiB   2 programs   0 checks, quiet after 0.0 s
-  saves and checks at once      440 saves   2.33 processors   465 MiB   4 programs   0 checks, quiet after 0.1 s, slowest check 0.09 s
+  a save every 20 ms            414 saves   0.08 processors   170 MiB   2 programs   0 checks, quiet after 0.1 s
+  a save every 0.7 s             17 saves   0.01 processors   151 MiB   3 programs   0 checks, quiet after 0.1 s
+  a save every 1.5 s              8 saves   0.00 processors   162 MiB   2 programs   0 checks, quiet after 0.1 s
+  a branch switch every 2 s    7236 saves   0.04 processors   143 MiB   3 programs   0 checks, quiet after 0.1 s
+  saves and checks at once      429 saves   2.71 processors   308 MiB   4 programs   0 checks, quiet after 0.1 s, slowest check 0.07 s
 check on save on:
-  a save every 20 ms            442 saves   0.07 processors   351 MiB   6 programs   2 checks, quiet after 1.7 s
-  a save every 0.7 s             17 saves   0.06 processors   388 MiB   6 programs   6 checks, quiet after 1.1 s
-  a save every 1.5 s              8 saves   0.12 processors   317 MiB   5 programs   7 checks, quiet after 0.1 s
-  a branch switch every 2 s    7236 saves   0.26 processors   354 MiB   5 programs   6 checks, quiet after 0.1 s
-  saves and checks at once      436 saves   2.54 processors   279 MiB   4 programs   0 checks, quiet after 0.6 s, slowest check 0.12 s
+  a save every 20 ms            412 saves   0.08 processors   367 MiB   7 programs   2 checks, quiet after 1.6 s
+  a save every 0.7 s             17 saves   0.13 processors   366 MiB   7 programs   4 checks, quiet after 0.6 s
+  a save every 1.5 s              8 saves   0.16 processors   257 MiB   6 programs   7 checks, quiet after 0.1 s
+  a branch switch every 2 s    7236 saves   0.34 processors   325 MiB   6 programs   6 checks, quiet after 0.1 s
+  saves and checks at once      434 saves   2.45 processors   401 MiB   4 programs   0 checks, quiet after 0.6 s, slowest check 0.08 s
 check on save on, with a check that takes 3 s:
-  a save every 20 ms            440 saves   0.06 processors   412 MiB   6 programs   2 checks, quiet after 5.9 s
-  a save every 0.7 s             17 saves   0.06 processors   359 MiB   5 programs   3 checks, quiet after 6.4 s
-  a save every 1.5 s              8 saves   0.22 processors   374 MiB   6 programs   3 checks, quiet after 4.3 s
+  a save every 20 ms            414 saves   0.06 processors   411 MiB   7 programs   1 checks, quiet after 5.4 s
+  a save every 0.7 s             17 saves   0.08 processors   432 MiB   7 programs   3 checks, quiet after 6.4 s
+  a save every 1.5 s              8 saves   0.24 processors   378 MiB   7 programs   4 checks, quiet after 7.5 s
 
 sgt-bench storm --sgt <binary> --worktrees 4 --only 1.5
 check on save off:
-  a save every 1.5 s             32 saves   0.01 processors   278 MiB   6 programs   0 checks, quiet after 0.1 s
+  a save every 1.5 s             32 saves   0.01 processors   279 MiB   6 programs   0 checks, quiet after 0.1 s
 check on save on:
-  a save every 1.5 s             32 saves   0.40 processors   568 MiB  12 programs  21 checks, quiet after 0.1 s
+  a save every 1.5 s             32 saves   0.45 processors   570 MiB  17 programs  21 checks, quiet after 0.1 s
 check on save on, with a check that takes 3 s:
-  a save every 1.5 s             32 saves   1.25 processors   927 MiB  16 programs  16 checks, quiet after 9.4 s
+  a save every 1.5 s             32 saves   1.32 processors   942 MiB  20 programs  16 checks, quiet after 9.5 s
 
-Ubuntu 24.04.5 arm64, OrbStack on the same Mac, two CPUs and 11 GiB container limit
-Source 765d6e6f7202f1c60766f6b3a48bcfe9ef011a85
+New action directories left after both runs: 0.
 
+Ubuntu 24.04.5 ARM64 on the same Mac in OrbStack, 3 CPUs, 11 GiB
 sgt-bench storm --sgt <binary>
 check on save off:
-  a save every 20 ms            470 saves   0.03 processors   206 MiB   2 programs   0 checks, quiet after 0.1 s
-  a save every 0.7 s             18 saves   0.00 processors   193 MiB   2 programs   0 checks, quiet after 0.1 s
-  a save every 1.5 s              8 saves   0.00 processors   181 MiB   2 programs   0 checks, quiet after 0.1 s
-  a branch switch every 2 s    7236 saves   0.01 processors   170 MiB   2 programs   0 checks, quiet after 0.0 s
-  saves and checks at once      535 saves   1.14 processors   354 MiB   3 programs   0 checks, quiet after 0.1 s, slowest check 0.22 s
+  a save every 20 ms            469 saves   0.05 processors   209 MiB   2 programs   0 checks, quiet after 0.1 s
+  a save every 0.7 s             17 saves   0.00 processors   211 MiB   2 programs   0 checks, quiet after 0.1 s
+  a save every 1.5 s              8 saves   0.00 processors   179 MiB   2 programs   0 checks, quiet after 0.1 s
+  a branch switch every 2 s    7236 saves   0.02 processors   175 MiB   2 programs   0 checks, quiet after 0.1 s
+  saves and checks at once      576 saves   1.12 processors   444 MiB   4 programs   0 checks, quiet after 0.1 s, slowest check 0.05 s
 check on save on:
-  a save every 20 ms            448 saves   0.03 processors   452 MiB   5 programs   1 checks, quiet after 1.1 s
-  a save every 0.7 s             17 saves   0.02 processors   386 MiB   5 programs   4 checks, quiet after 0.1 s
-  a save every 1.5 s              8 saves   0.03 processors   423 MiB   5 programs   8 checks, quiet after 0.0 s
-  a branch switch every 2 s    7236 saves   0.07 processors   407 MiB   5 programs   6 checks, quiet after 0.0 s
-  saves and checks at once      572 saves   1.02 processors   295 MiB   3 programs   1 checks, quiet after 1.1 s, slowest check 0.05 s
+  a save every 20 ms            467 saves   0.05 processors   509 MiB   7 programs   1 checks, quiet after 1.1 s
+  a save every 0.7 s             18 saves   0.02 processors   513 MiB   7 programs   6 checks, quiet after 0.6 s
+  a save every 1.5 s              8 saves   0.03 processors   352 MiB   5 programs   8 checks, quiet after 0.1 s
+  a branch switch every 2 s    7236 saves   0.07 processors   454 MiB   6 programs   5 checks, quiet after 0.1 s
+  saves and checks at once      581 saves   1.13 processors   465 MiB   5 programs   1 checks, quiet after 1.1 s, slowest check 0.05 s
 check on save on, with a check that takes 3 s:
-  a save every 20 ms            478 saves   0.03 processors   602 MiB   5 programs   1 checks, quiet after 4.2 s
-  a save every 0.7 s             17 saves   0.08 processors   592 MiB   5 programs   2 checks, quiet after 5.2 s
-  a save every 1.5 s              8 saves   0.31 processors   617 MiB   5 programs   4 checks, quiet after 6.3 s
+  a save every 20 ms            463 saves   0.05 processors   588 MiB   7 programs   1 checks, quiet after 4.8 s
+  a save every 0.7 s             17 saves   0.14 processors   593 MiB   7 programs   4 checks, quiet after 7.4 s
+  a save every 1.5 s              8 saves   0.30 processors   610 MiB   7 programs   3 checks, quiet after 1.6 s
 
 sgt-bench storm --sgt <binary> --worktrees 4 --only 1.5
 check on save off:
-  a save every 1.5 s             32 saves   0.00 processors   385 MiB   5 programs   0 checks, quiet after 0.1 s
+  a save every 1.5 s             32 saves   0.01 processors   399 MiB   5 programs   0 checks, quiet after 0.1 s
 check on save on:
-  a save every 1.5 s             32 saves   0.07 processors   684 MiB   9 programs  20 checks, quiet after 0.1 s
+  a save every 1.5 s             32 saves   0.08 processors   738 MiB  12 programs  21 checks, quiet after 0.1 s
 check on save on, with a check that takes 3 s:
-  a save every 1.5 s             32 saves   1.11 processors  1926 MiB  12 programs  16 checks, quiet after 11.0 s
+  a save every 1.5 s             32 saves   1.37 processors  1989 MiB  16 programs  16 checks, quiet after 9.6 s
 
-27 December 2026 UTC. Repeat on the release build after excluding .sergeant/work.
-sgt 0.34.0 from 4349b4a56719956516c2220494197cf9cf162e31
-sgt-bench storm --sgt <binary> --worktrees 4 --only 1.5
-Each group shows check on save off, on, then on with a 3-second check.
-All three commands exited 0.
-
-Windows x64, AMD Ryzen 9 9950X3D
-The first monitor reported unrelated processes that predated the run.
-This repeat used sgt-bench 07f2bbca to check the start time of each parent.
-  a save every 1.5 s             32 saves   0.02 processors   801 MiB   8 programs   0 checks, quiet after 0.4 s
-  a save every 1.5 s             32 saves   0.77 processors  1171 MiB  14 programs  12 checks, quiet after 0.3 s
-  a save every 1.5 s             32 saves   2.78 processors  1908 MiB  19 programs  16 checks, quiet after 7.8 s
-
-macOS arm64, Apple M5
-  a save every 1.5 s             32 saves   0.01 processors   261 MiB   5 programs   0 checks, quiet after 0.1 s
-  a save every 1.5 s             32 saves   0.56 processors   502 MiB  11 programs  21 checks, quiet after 0.1 s
-  a save every 1.5 s             32 saves   1.41 processors   931 MiB  14 programs  16 checks, quiet after 9.4 s
-
-Ubuntu arm64, OrbStack
-  a save every 1.5 s             32 saves   0.01 processors   389 MiB   5 programs   0 checks, quiet after 0.1 s
-  a save every 1.5 s             32 saves   0.07 processors   674 MiB  10 programs  21 checks, quiet after 0.1 s
-  a save every 1.5 s             32 saves   1.09 processors  1956 MiB  12 programs  16 checks, quiet after 10.2 s
+New action directories left after both runs: 0.
