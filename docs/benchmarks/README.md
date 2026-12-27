@@ -1,7 +1,7 @@
 # Benchmarks
 
-These are the timings behind the chart in the [README](../../README.md#speed). We made and ran this benchmark ourselves.
-The code in it is generated, so your results will differ.
+The [AI SDK benchmark](real-repository.md) supplies the chart in the [README](../../README.md#speed). This page
+covers checks on other projects and timings on generated workspaces.
 
 ## Does a cached check give the same answer?
 
@@ -56,6 +56,19 @@ daemons or children still running. An earlier run had flagged three processes at
 the warning after changing how the harness checks for survivors. Short-lived children can fall between samples.
 Memory includes the larger of each process's working set and private commit. These are observations on a shared
 development machine. Leave check on save off, the default, if work must stop promptly after a burst of edits.
+
+## Windows under load
+
+On 27 December 2026 we ran seven rounds of the Bun benchmark on Windows x64 with a development build at
+`a1fac6a3`, Bun 1.4.4 and 32 jobs. Rust builds and tests ran on the same machine during the experiment.
+
+With no changes to the 10,050 generated files, `sgt check` reused all 50,252 check results and `sgt test` reused all
+2,000 test results. After an edit to one leaf file, Sergeant ran five checks in each round with or without the daemon. The
+median time was 545 ms without the daemon and 2.19 s with it. The slowest daemon run took 6.87 s.
+
+The load varied. Even the first check with an empty cache on the smaller workspace ranged from 0.39 s to 6.93 s.
+We cannot isolate the cost of the daemon from these [samples](windows-load.json). We kept this run separate
+from the Windows comparison tables below.
 
 ## Method
 

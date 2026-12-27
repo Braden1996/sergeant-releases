@@ -133,6 +133,10 @@ TanStack Query](docs/benchmarks/README.md) with a development build on Windows. 
 All 15 comparisons gave the same diagnostics in the same order as a fresh checkout with an empty cache. Both runs
 in every pair reported existing rule violations and exited with code 1. We measured repeatability only.
 
+In a separate [Windows run under load](docs/benchmarks/README.md#windows-under-load), a development build at
+`a1fac6a3` ran five checks after a one-file edit in a generated workspace of 10,050 files. The median was 545 ms
+without the daemon and 2.19 s with it. Rust builds and tests shared the machine, so the cause of the gap is unclear.
+
 ## Fast because it is strict
 
 Sergeant has firm opinions about code, and this is where the speed comes from. A tool that accepts any code must guess what an
