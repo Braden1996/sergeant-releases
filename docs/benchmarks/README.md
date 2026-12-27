@@ -5,33 +5,45 @@ covers checks on other projects and timings on generated workspaces.
 
 ## Does a cached check give the same answer?
 
-On 27 December 2026 we replayed five commits from each of three TypeScript projects on Windows x64. Each time, we
-compared a checkout that kept its results with a separate checkout at the same commit with an empty cache. We used
-the same rules in both and ran `sgt check --no-daemon`. Every pair returned the same ordered diagnostics and exit
-code. The selected rules found existing issues in all three projects, so every run exited with code 1.
+On 27 December 2026 we ran `sgt check` across 43 commits from three open source projects. For each project,
+we moved through its history, then jumped back and forth five times. At each step we compared two checkouts
+that kept their results, one with the daemon and one without, against a third checkout with an empty cache.
 
-| Project | Matching pairs | Check results reused |
-| --- | ---: | ---: |
-| XState | 5 of 5 | 6,716 |
-| Valibot | 5 of 5 | 23,104 |
-| TanStack Query | 5 of 5 | 21,715 |
+| Project | Commits | Revisits | Matches without daemon | Matches with daemon | Results reused per mode |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| XState | 11 | 5 | 16 of 16 | 16 of 16 | 26,090 |
+| Valibot | 16 | 5 | 21 of 21 | 21 of 21 | 114,549 |
+| TanStack Query | 16 | 5 | 21 of 21 | 21 of 21 | 108,205 |
 
-The [record of each comparison](windows-replay.json) includes the commit IDs and the SHA-256 of the development
-binary. We used the Windows check-only subset of the replay harness. This experiment measures repeatability.
-It does not test whether the rules catch every bug or measure test speed, daemon behavior or memory use.
+All **116 comparisons** matched, including the order of diagnostics and exit codes. The checks reused 248,844
+results per mode, or 497,688 across both. The daemons logged all 58 requests and three exits. A process scan
+found none still running. See the [commits and per-step counts](windows-replay.json).
+
+We used an optimized Windows x64 build at `6033aa96` and selected one library per project. Every run reported
+existing rule violations and exited with code 1. These comparisons test repeatability. We did not run the projects'
+own test suites or compare against an independent checker.
 
 ### A change across 27 packages
 
-The three Windows replays above each selected one library. We also ran a separate type check over all 27 folders
-in `packages/*` in [TanStack Query at cada88a](https://github.com/TanStack/query/tree/cada88ab416ad432d949aea23d43f1476a44e7f5).
-On 27 December 2026, a Windows debug build at `5842546c` reported 867 diagnostics. We added a string where a number
-was required in `query-core`. Both the cached check and a fresh one returned the same 868 diagnostics in the same
-order. The only new one was TS2322 at the edited line. Restoring the file restored the original 867.
+We repeated this [27-package check](tanstack-types.json) three times on Windows x64 with an optimized build at
+`6033aa96`. At [TanStack Query commit cada88a](https://github.com/TanStack/query/tree/cada88ab416ad432d949aea23d43f1476a44e7f5),
+we checked 654 files using our own TypeScript settings. We assigned a string to a number in `query-core`. Each time
+the cached and fresh runs reported exactly one new error, TS2322 on the edited line. Undoing the edit restored the
+original 867 diagnostics in the same order. Of those, 344 were for files outside the selected packages. Every run
+exited with code 1. We did not run the project's own build.
 
-We used our own TypeScript settings. Of the original diagnostics, 344 were for files outside the selected packages.
-Every run exited with code 1. The Windows job peaked at 1,773 MiB, and only the monitor remained one second after
-each run. These [measurements](tanstack-types.json) cover this edit and these settings. They do not establish whether
-the project's own build passes.
+| Step | Median elapsed | Diagnostics |
+| --- | ---: | ---: |
+| New cache | 4.938 s | 867 |
+| No change | 0.563 s | 867 |
+| Edit shared core | 5.094 s | 868 |
+| Same edit with an empty cache | 4.953 s | 868 |
+| Undo the edit | 0.891 s | 867 |
+
+Reusing the cache helped on repeat checks and after the undo. **The edit to the shared core took slightly longer
+with the cache** in this sample. Three runs are too few to estimate a reliable difference. Each sequence ran
+without the daemon inside a 12 GiB Windows job. The largest peak was 1,631 MiB. Only the monitor remained one
+second after each command.
 
 ### Ubuntu replay
 
@@ -51,24 +63,24 @@ These results give no estimate of the time to complete a passing build.
 
 ## While files change
 
-On 27 December 2026 we ran `sgt-bench storm` on an optimized Windows x64 development build from `518e845c`.
-The table shows a save every 1.5 seconds in each worktree. The last column measures how long background work
-continued after the final save. The slow case includes a check that deliberately takes three seconds.
+We ran [the save stress test](save-storm.txt) on 27 December 2026 using optimized builds for Windows x64
+(`6033aa96`), macOS arm64 and Ubuntu arm64 (`765d6e6f`). Each of four worktrees saved a file every 1.5 seconds,
+for 32 saves in total. In the slow case, each check deliberately takes three seconds. Each cell shows the peak
+sampled memory across the processes and the time to settle after the last save.
 
-| Worktrees | Check on save | Saves | Peak sampled memory | Quiet after |
-| ---: | --- | ---: | ---: | ---: |
-| 1 | Off | 8 | 499 MiB | 0.3 s |
-| 1 | On | 8 | 499 MiB | 0.1 s |
-| 1 | Slow check | 8 | 617 MiB | 15.9 s |
-| 4 | Off | 32 | 938 MiB | 0.8 s |
-| 4 | On | 32 | 1,305 MiB | 0.1 s |
-| 4 | Slow check | 32 | 2,255 MiB | 22.4 s |
+| Machine | Check on save off | Check on save on | Slow check |
+| --- | ---: | ---: | ---: |
+| Windows, Ryzen 9 9950X3D | 810 MiB / 0.4 s | 1,130 MiB / 0.3 s | 1,818 MiB / 8.5 s |
+| macOS, Apple M5 | 278 MiB / 0.1 s | 568 MiB / 0.1 s | 927 MiB / 9.4 s |
+| Ubuntu in OrbStack, two CPUs and 11 GiB | 385 MiB / 0.1 s | 684 MiB / 0.1 s | 1,926 MiB / 11.0 s |
 
-The checks agreed with an empty cache. One second after shutdown, a new process scan found none of the sampled
-daemons or children still running. An earlier run had flagged three processes at that point. We could not reproduce
-the warning after changing how the harness checks for survivors. Short-lived children can fall between samples.
-Memory includes the larger of each process's working set and private commit. These are observations on a shared
-development machine. Leave check on save off, the default, if work must stop promptly after a burst of edits.
+All six single- and four-worktree runs passed. Checks agreed with an empty cache. One second after shutdown,
+a fresh process scan found none of the sampled daemons or children still running. Short-lived children can fall
+between samples. Windows counts the larger of working set and private commit for each process. The other systems
+count resident memory. Compare the settings on the same machine.
+
+The slow case varies with load. An earlier Windows run at `518e845c` reached 2,255 MiB and took 22.4 seconds to
+settle. Leave check on save off, the default, if background work must stop promptly after a burst of edits.
 
 ## Windows under load
 

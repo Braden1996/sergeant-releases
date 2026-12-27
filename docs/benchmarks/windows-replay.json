@@ -1,334 +1,74 @@
 {
   "measured": "2026-12-27",
   "platform": "Windows x64",
-  "candidate": "7b2e880a with local daemon and machine budget changes, prior to the oxlint and Vitest fixes",
-  "binary": "4B9CE546F2C304FA4ED3E61AE3EC3CBF23C42BB71A073F35B93A795D3E250549",
+  "candidate": "6033aa962ce738bdbf89dde4e0fb5601d1cf26da",
+  "profile": "release",
+  "binary": "76F6075407717DBE831A38C04581CBBB8355C71CE0F5EDB8551BC84EC51F42C0",
   "harness": "aa2eb8d3f4a416f1cce5eb1e1cd4f6db982dbae5",
-  "method": "Native Windows check-only subset. First five commits of each selected historical campaign with its original overlay. Compared exact ordered diagnostics, the exit code and summaries except ran and uncached. Each cold check had its own checkout and fresh action cache and work directory.",
-  "limits": "All source repositories already fail the selected rules. The comparison checks repeatability. It excludes Linux seals, external truth tools, tests and daemon checks. No timing claim.",
-  "comparisons": 15,
-  "reused": 51535.0,
+  "method": "Windows check-only adaptation of the TypeScript campaigns. Each step compares a warm checkout and a separate daemon checkout against one independent cold checkout. All 58 references ran checks with zero reuse. Matched exact ordered diagnostics, exit status and summary except ran and uncached. The daemon logs confirm 58 requests and three exits.",
+  "limits": "One library per repository. All three projects fail the selected rules. No tests, independent upstream build or timing claim. The reuse total counts repeated work saved in both modes and across revisits.",
+  "comparisons": 116,
+  "reused": 497688,
   "mismatches": 0,
+  "columns": "Each row is one step with two comparisons. Both modes agreed with the cold exit code and diagnostics, and had identical per-step ran and reused counts. The counts in each row are per mode.",
   "steps": [
-    {
-      "repo": "xstate",
-      "step_idx": 0,
-      "commit": "00cb172f848ff6874c631733dc23cd0aba628fdb",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 0,
-      "ran_by_check": {
-        "decl": 414,
-        "fmt": 800,
-        "lint": 477,
-        "types": 157
-      },
-      "reused_by_check": {
-        "decl": 0,
-        "fmt": 0,
-        "lint": 0,
-        "types": 0
-      }
-    },
-    {
-      "repo": "xstate",
-      "step_idx": 1,
-      "commit": "d1545a07f9a4b44ca86e33a0d1835411fd2368b6",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 1681,
-      "ran_by_check": {
-        "decl": 3,
-        "fmt": 5,
-        "lint": 3,
-        "types": 156
-      },
-      "reused_by_check": {
-        "decl": 411,
-        "fmt": 795,
-        "lint": 474,
-        "types": 1
-      }
-    },
-    {
-      "repo": "xstate",
-      "step_idx": 2,
-      "commit": "a7987e63057bedb5dd7f0676590f18e698710447",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 1660,
-      "ran_by_check": {
-        "decl": 9,
-        "fmt": 14,
-        "lint": 9,
-        "types": 156
-      },
-      "reused_by_check": {
-        "decl": 405,
-        "fmt": 786,
-        "lint": 468,
-        "types": 1
-      }
-    },
-    {
-      "repo": "xstate",
-      "step_idx": 3,
-      "commit": "126b49935a32bbb641a1a7386525a129e9454e45",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 1689,
-      "ran_by_check": {
-        "decl": 1,
-        "fmt": 1,
-        "lint": 1,
-        "types": 156
-      },
-      "reused_by_check": {
-        "decl": 413,
-        "fmt": 799,
-        "lint": 476,
-        "types": 1
-      }
-    },
-    {
-      "repo": "xstate",
-      "step_idx": 4,
-      "commit": "cb5f6e9c766d6414781ce9019aad1b7ee1eb8acd",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 1686,
-      "ran_by_check": {
-        "decl": 2,
-        "fmt": 2,
-        "lint": 2,
-        "types": 156
-      },
-      "reused_by_check": {
-        "decl": 412,
-        "fmt": 798,
-        "lint": 475,
-        "types": 1
-      }
-    },
-    {
-      "repo": "valibot",
-      "step_idx": 0,
-      "commit": "037e9df86cc933efb861b980921999a10672cd36",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 0,
-      "ran_by_check": {
-        "decl": 2456,
-        "lint": 2468,
-        "types": 1124
-      },
-      "reused_by_check": {
-        "decl": 0,
-        "lint": 0,
-        "types": 0
-      }
-    },
-    {
-      "repo": "valibot",
-      "step_idx": 1,
-      "commit": "2d5df254d4998dec2541f9536ed55218f4cfae58",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 6036,
-      "ran_by_check": {
-        "decl": 4,
-        "lint": 4,
-        "types": 4
-      },
-      "reused_by_check": {
-        "decl": 2452,
-        "lint": 2464,
-        "types": 1120
-      }
-    },
-    {
-      "repo": "valibot",
-      "step_idx": 2,
-      "commit": "2b3df506981a57705a1d9aa49a34f9ef757b3231",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 6033,
-      "ran_by_check": {
-        "decl": 2,
-        "lint": 2,
-        "types": 11
-      },
-      "reused_by_check": {
-        "decl": 2454,
-        "lint": 2466,
-        "types": 1113
-      }
-    },
-    {
-      "repo": "valibot",
-      "step_idx": 3,
-      "commit": "b96a4b24b47384ac339cf0c6601be869510efcdc",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 6045,
-      "ran_by_check": {
-        "decl": 1,
-        "lint": 1,
-        "types": 1
-      },
-      "reused_by_check": {
-        "decl": 2455,
-        "lint": 2467,
-        "types": 1123
-      }
-    },
-    {
-      "repo": "valibot",
-      "step_idx": 4,
-      "commit": "68420879003d3d98ae5ce7cc37db9a243c6f2544",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 4990,
-      "ran_by_check": {
-        "decl": 1,
-        "lint": 1,
-        "types": 1056
-      },
-      "reused_by_check": {
-        "decl": 2455,
-        "lint": 2467,
-        "types": 68
-      }
-    },
-    {
-      "repo": "tanstack-query",
-      "step_idx": 0,
-      "commit": "7a3ab9f36e55e3129c870985fb939ed45dd9f21d",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 0,
-      "ran_by_check": {
-        "decl": 966,
-        "fmt": 3355,
-        "lint": 1206,
-        "types": 67
-      },
-      "reused_by_check": {
-        "decl": 0,
-        "fmt": 0,
-        "lint": 0,
-        "types": 0
-      }
-    },
-    {
-      "repo": "tanstack-query",
-      "step_idx": 1,
-      "commit": "ffa2a29b35b0c13b09ab92905d08ec419da33b0a",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 5513,
-      "ran_by_check": {
-        "decl": 3,
-        "fmt": 31,
-        "lint": 3,
-        "types": 44
-      },
-      "reused_by_check": {
-        "decl": 963,
-        "fmt": 3324,
-        "lint": 1203,
-        "types": 23
-      }
-    },
-    {
-      "repo": "tanstack-query",
-      "step_idx": 2,
-      "commit": "4bb041f4d9ca539db405cc6f9263be5ec9b41514",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 5394,
-      "ran_by_check": {
-        "decl": 9,
-        "fmt": 121,
-        "lint": 9,
-        "types": 61
-      },
-      "reused_by_check": {
-        "decl": 957,
-        "fmt": 3234,
-        "lint": 1197,
-        "types": 6
-      }
-    },
-    {
-      "repo": "tanstack-query",
-      "step_idx": 3,
-      "commit": "03e8c3955ddbf20f0a07b79982b52dfad8df5323",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 5586,
-      "ran_by_check": {
-        "decl": 2,
-        "fmt": 3,
-        "lint": 2,
-        "types": 2
-      },
-      "reused_by_check": {
-        "decl": 964,
-        "fmt": 3353,
-        "lint": 1204,
-        "types": 65
-      }
-    },
-    {
-      "repo": "tanstack-query",
-      "step_idx": 4,
-      "commit": "cada88ab416ad432d949aea23d43f1476a44e7f5",
-      "arm_code": 1,
-      "cold_code": 1,
-      "match": true,
-      "cold_truly_cold": true,
-      "reused_compared": 5222,
-      "ran_by_check": {
-        "decl": 90,
-        "fmt": 147,
-        "lint": 92,
-        "types": 44
-      },
-      "reused_by_check": {
-        "decl": 876,
-        "fmt": 3209,
-        "lint": 1114,
-        "types": 23
-      }
-    }
+    {"repo":"xstate","step":0,"phase":"forward","commit":"00cb172f848ff6874c631733dc23cd0aba628fdb","exit":1,"match":true,"ran":1848,"reused":0},
+    {"repo":"xstate","step":1,"phase":"forward","commit":"d1545a07f9a4b44ca86e33a0d1835411fd2368b6","exit":1,"match":true,"ran":167,"reused":1681},
+    {"repo":"xstate","step":2,"phase":"forward","commit":"a7987e63057bedb5dd7f0676590f18e698710447","exit":1,"match":true,"ran":188,"reused":1660},
+    {"repo":"xstate","step":3,"phase":"forward","commit":"126b49935a32bbb641a1a7386525a129e9454e45","exit":1,"match":true,"ran":159,"reused":1689},
+    {"repo":"xstate","step":4,"phase":"forward","commit":"cb5f6e9c766d6414781ce9019aad1b7ee1eb8acd","exit":1,"match":true,"ran":162,"reused":1686},
+    {"repo":"xstate","step":5,"phase":"forward","commit":"dca94fa0dcd587bf47849fbad030001bb0370746","exit":1,"match":true,"ran":162,"reused":1686},
+    {"repo":"xstate","step":6,"phase":"forward","commit":"4d9ba1c4bb06a3cc396e77f3d9c5a185dd62193e","exit":1,"match":true,"ran":179,"reused":1671},
+    {"repo":"xstate","step":7,"phase":"forward","commit":"83ff7ffd17d60487dd760f2f424a0c7c97f84f5a","exit":1,"match":true,"ran":159,"reused":1691},
+    {"repo":"xstate","step":8,"phase":"forward","commit":"bdc54dd9723778c875299a6ab6de753e2ee5a506","exit":1,"match":true,"ran":182,"reused":1679},
+    {"repo":"xstate","step":9,"phase":"forward","commit":"e297115e7e6330841871f8022ef86d093ebeb1e2","exit":1,"match":true,"ran":183,"reused":1679},
+    {"repo":"xstate","step":10,"phase":"forward","commit":"8e3cce64a10cc4e2c3a9881e668f0d8b37329c39","exit":1,"match":true,"ran":165,"reused":1698},
+    {"repo":"xstate","step":11,"phase":"jump_oldest","commit":"00cb172f848ff6874c631733dc23cd0aba628fdb","exit":1,"match":true,"ran":0,"reused":1848},
+    {"repo":"xstate","step":12,"phase":"jump_head","commit":"8e3cce64a10cc4e2c3a9881e668f0d8b37329c39","exit":1,"match":true,"ran":0,"reused":1863},
+    {"repo":"xstate","step":13,"phase":"jump_mid","commit":"dca94fa0dcd587bf47849fbad030001bb0370746","exit":1,"match":true,"ran":0,"reused":1848},
+    {"repo":"xstate","step":14,"phase":"jump_second","commit":"d1545a07f9a4b44ca86e33a0d1835411fd2368b6","exit":1,"match":true,"ran":0,"reused":1848},
+    {"repo":"xstate","step":15,"phase":"jump_back_head","commit":"8e3cce64a10cc4e2c3a9881e668f0d8b37329c39","exit":1,"match":true,"ran":0,"reused":1863},
+    {"repo":"valibot","step":0,"phase":"forward","commit":"037e9df86cc933efb861b980921999a10672cd36","exit":1,"match":true,"ran":6048,"reused":0},
+    {"repo":"valibot","step":1,"phase":"forward","commit":"2d5df254d4998dec2541f9536ed55218f4cfae58","exit":1,"match":true,"ran":12,"reused":6036},
+    {"repo":"valibot","step":2,"phase":"forward","commit":"2b3df506981a57705a1d9aa49a34f9ef757b3231","exit":1,"match":true,"ran":15,"reused":6033},
+    {"repo":"valibot","step":3,"phase":"forward","commit":"b96a4b24b47384ac339cf0c6601be869510efcdc","exit":1,"match":true,"ran":3,"reused":6045},
+    {"repo":"valibot","step":4,"phase":"forward","commit":"68420879003d3d98ae5ce7cc37db9a243c6f2544","exit":1,"match":true,"ran":1058,"reused":4990},
+    {"repo":"valibot","step":5,"phase":"forward","commit":"8d7bd756046babf29ca825d66f855bc522b5cadc","exit":1,"match":true,"ran":6,"reused":6042},
+    {"repo":"valibot","step":6,"phase":"forward","commit":"f0614f224bdb9e8c7fd6616908ed5a9610853f87","exit":1,"match":true,"ran":13,"reused":6035},
+    {"repo":"valibot","step":7,"phase":"forward","commit":"a46734756abcbf140e9b73eebe334677c82b2552","exit":1,"match":true,"ran":1095,"reused":4961},
+    {"repo":"valibot","step":8,"phase":"forward","commit":"3d711df696a0b90ff732ac8e6b8323911142a718","exit":1,"match":true,"ran":1064,"reused":4992},
+    {"repo":"valibot","step":9,"phase":"forward","commit":"d3703feb96125e9462c24804a32724a9f04440dc","exit":1,"match":true,"ran":1062,"reused":4994},
+    {"repo":"valibot","step":10,"phase":"forward","commit":"baa2e752e3ad1cc112b044bf4be5ba3e812d0bd6","exit":1,"match":true,"ran":1097,"reused":4971},
+    {"repo":"valibot","step":11,"phase":"forward","commit":"2d66fcf18cfc1c15dfbbb18087d2c4540fe2e3f0","exit":1,"match":true,"ran":25,"reused":6043},
+    {"repo":"valibot","step":12,"phase":"forward","commit":"52225006b2187077d0eae9eb57949f9000809c8e","exit":1,"match":true,"ran":1088,"reused":4980},
+    {"repo":"valibot","step":13,"phase":"forward","commit":"fa85defea73ce790cb567432f2267102c54bb6f2","exit":1,"match":true,"ran":9,"reused":6059},
+    {"repo":"valibot","step":14,"phase":"forward","commit":"af24c4ca42306684e9c10c6f51d559cb2ea49da6","exit":1,"match":true,"ran":44,"reused":6024},
+    {"repo":"valibot","step":15,"phase":"forward","commit":"1dedcd1fa7e77559192f8104756b37cdec6785c1","exit":1,"match":true,"ran":12,"reused":6056},
+    {"repo":"valibot","step":16,"phase":"jump_oldest","commit":"037e9df86cc933efb861b980921999a10672cd36","exit":1,"match":true,"ran":0,"reused":6048},
+    {"repo":"valibot","step":17,"phase":"jump_head","commit":"1dedcd1fa7e77559192f8104756b37cdec6785c1","exit":1,"match":true,"ran":0,"reused":6068},
+    {"repo":"valibot","step":18,"phase":"jump_mid","commit":"3d711df696a0b90ff732ac8e6b8323911142a718","exit":1,"match":true,"ran":0,"reused":6056},
+    {"repo":"valibot","step":19,"phase":"jump_second","commit":"2d5df254d4998dec2541f9536ed55218f4cfae58","exit":1,"match":true,"ran":0,"reused":6048},
+    {"repo":"valibot","step":20,"phase":"jump_back_head","commit":"1dedcd1fa7e77559192f8104756b37cdec6785c1","exit":1,"match":true,"ran":0,"reused":6068},
+    {"repo":"tanstack-query","step":0,"phase":"forward","commit":"7a3ab9f36e55e3129c870985fb939ed45dd9f21d","exit":1,"match":true,"ran":5594,"reused":0},
+    {"repo":"tanstack-query","step":1,"phase":"forward","commit":"ffa2a29b35b0c13b09ab92905d08ec419da33b0a","exit":1,"match":true,"ran":81,"reused":5513},
+    {"repo":"tanstack-query","step":2,"phase":"forward","commit":"4bb041f4d9ca539db405cc6f9263be5ec9b41514","exit":1,"match":true,"ran":200,"reused":5394},
+    {"repo":"tanstack-query","step":3,"phase":"forward","commit":"03e8c3955ddbf20f0a07b79982b52dfad8df5323","exit":1,"match":true,"ran":9,"reused":5586},
+    {"repo":"tanstack-query","step":4,"phase":"forward","commit":"cada88ab416ad432d949aea23d43f1476a44e7f5","exit":1,"match":true,"ran":373,"reused":5222},
+    {"repo":"tanstack-query","step":5,"phase":"forward","commit":"0b9949acb9236fab895d0cb2f95ae9b48f0e49c9","exit":1,"match":true,"ran":260,"reused":5335},
+    {"repo":"tanstack-query","step":6,"phase":"forward","commit":"cbdb21468a6f21aac80be277320f132bd2a9d012","exit":1,"match":true,"ran":118,"reused":5477},
+    {"repo":"tanstack-query","step":7,"phase":"forward","commit":"205d422412f8176c59396074c669253d61837996","exit":1,"match":true,"ran":137,"reused":5458},
+    {"repo":"tanstack-query","step":8,"phase":"forward","commit":"0362347c5c469012993303a97413a4b357ee6b79","exit":1,"match":true,"ran":54,"reused":5541},
+    {"repo":"tanstack-query","step":9,"phase":"forward","commit":"c1d297e99cdc2c3c6e8b10b78c013e61fb08e01c","exit":1,"match":true,"ran":232,"reused":5363},
+    {"repo":"tanstack-query","step":10,"phase":"forward","commit":"5a8fa03f9a73ef731d27cd261b94d8f3be4136f2","exit":1,"match":true,"ran":975,"reused":4620},
+    {"repo":"tanstack-query","step":11,"phase":"forward","commit":"c0f20a8259d5618622fbda88516c748f6ec6f0ea","exit":1,"match":true,"ran":119,"reused":5476},
+    {"repo":"tanstack-query","step":12,"phase":"forward","commit":"9962ee1fe2cec6ec579a57cf58b3614baded8ec3","exit":1,"match":true,"ran":229,"reused":5366},
+    {"repo":"tanstack-query","step":13,"phase":"forward","commit":"9dd4d7d506816d2df4830bff0210a59fbadc883e","exit":1,"match":true,"ran":731,"reused":4864},
+    {"repo":"tanstack-query","step":14,"phase":"forward","commit":"65f762e2929a6cd4389b73e15c0ac25c1325bb0f","exit":1,"match":true,"ran":117,"reused":5478},
+    {"repo":"tanstack-query","step":15,"phase":"forward","commit":"d11907b9374012c0e94f06d935c707c87e97e711","exit":1,"match":true,"ran":56,"reused":5539},
+    {"repo":"tanstack-query","step":16,"phase":"jump_oldest","commit":"7a3ab9f36e55e3129c870985fb939ed45dd9f21d","exit":1,"match":true,"ran":0,"reused":5594},
+    {"repo":"tanstack-query","step":17,"phase":"jump_head","commit":"d11907b9374012c0e94f06d935c707c87e97e711","exit":1,"match":true,"ran":0,"reused":5595},
+    {"repo":"tanstack-query","step":18,"phase":"jump_mid","commit":"0362347c5c469012993303a97413a4b357ee6b79","exit":1,"match":true,"ran":0,"reused":5595},
+    {"repo":"tanstack-query","step":19,"phase":"jump_second","commit":"ffa2a29b35b0c13b09ab92905d08ec419da33b0a","exit":1,"match":true,"ran":0,"reused":5594},
+    {"repo":"tanstack-query","step":20,"phase":"jump_back_head","commit":"d11907b9374012c0e94f06d935c707c87e97e711","exit":1,"match":true,"ran":0,"reused":5595}
   ]
 }

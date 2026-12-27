@@ -128,14 +128,15 @@ one that the plain tools found.
 We ran the [AI SDK benchmark](docs/benchmarks/real-repository.md) ourselves. The report includes the method and the
 cases where Sergeant was slower.
 
-**Does the cache change the answer?** On 27 December 2026, we [replayed five commits each from XState, Valibot and
-TanStack Query](docs/benchmarks/README.md) with a development build on Windows. Sergeant reused 51,535 check results.
-All 15 comparisons gave the same diagnostics in the same order as a fresh checkout with an empty cache. Both runs
-in every pair reported existing rule violations and exited with code 1. We measured repeatability only.
+**Does the cache change the answer?** We [replayed 43 commits and 15 revisits](docs/benchmarks/README.md) across XState, Valibot and TanStack Query
+on Windows. With and without the daemon, **all 116 comparisons** matched a fresh checkout, down to the order
+of the diagnostics. Each mode reused 248,844 check results. Every run exited with code 1 because the projects
+already violated the selected rules.
 
-Each replay selected one library. In a [separate check of all 27 TanStack Query packages](docs/benchmarks/README.md#a-change-across-27-packages),
-we added a type error to the shared core. The cached and fresh checks found exactly the same new error. Undoing
-the edit restored the original 867 diagnostics, including 344 about files outside the selected packages.
+Each replay selected one library. In a [separate check of 27 TanStack Query packages](docs/benchmarks/README.md#a-change-across-27-packages),
+we added a type error to the shared core. All three repetitions found exactly that new error. Undoing the edit
+restored the original 867 diagnostics. Repeating an unchanged check took a median 563 ms. For the shared edit,
+the cached check took 5.094 s and the fresh one took 4.953 s.
 
 In a separate [Windows run under load](docs/benchmarks/README.md#windows-under-load), a development build at
 `a1fac6a3` ran five checks after a one-file edit in a generated workspace of 10,050 files. The median was 545 ms
