@@ -3,6 +3,44 @@
 These are the timings behind the chart in the [README](../../README.md#speed). We made and ran this benchmark ourselves.
 The code in it is generated, so your results will differ.
 
+## Does a cached check give the same answer?
+
+On 27 December 2026 we replayed five commits from each of three TypeScript projects on Windows x64. Each time, we
+compared a checkout that kept its results with a separate checkout at the same commit with an empty cache. We used
+the same rules in both and ran `sgt check --no-daemon`. Every pair returned the same ordered diagnostics and exit
+code. The selected rules found existing issues in all three projects, so every run exited with code 1.
+
+| Project | Matching pairs | Check results reused |
+| --- | ---: | ---: |
+| XState | 5 of 5 | 6,716 |
+| Valibot | 5 of 5 | 23,104 |
+| TanStack Query | 5 of 5 | 21,715 |
+
+The [record of each comparison](windows-replay.json) includes the commit IDs and the SHA-256 of the development
+binary. We used the Windows check-only subset of the replay harness. This experiment measures repeatability.
+It does not test whether the rules catch every bug or measure test speed, daemon behavior or memory use.
+
+## While files change
+
+On 27 December 2026 we ran `sgt-bench storm` on an optimized Windows x64 development build from `518e845c`.
+The table shows a save every 1.5 seconds in each worktree. The last column measures how long background work
+continued after the final save. The slow case includes a check that deliberately takes three seconds.
+
+| Worktrees | Check on save | Saves | Peak sampled memory | Quiet after |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | Off | 8 | 499 MiB | 0.3 s |
+| 1 | On | 8 | 499 MiB | 0.1 s |
+| 1 | Slow check | 8 | 617 MiB | 15.9 s |
+| 4 | Off | 32 | 938 MiB | 0.8 s |
+| 4 | On | 32 | 1,305 MiB | 0.1 s |
+| 4 | Slow check | 32 | 2,255 MiB | 22.4 s |
+
+The checks agreed with an empty cache. One second after shutdown, a new process scan found none of the sampled
+daemons or children still running. An earlier run had flagged three processes at that point. We could not reproduce
+the warning after changing how the harness checks for survivors. Short-lived children can fall between samples.
+Memory includes the larger of each process's working set and private commit. These are observations on a shared
+development machine. Leave check on save off, the default, if work must stop promptly after a burst of edits.
+
 ## Method
 
 The harness generates two TypeScript workspaces with 1,005 and 10,050 files. The large one has 250 packages and

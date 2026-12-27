@@ -21,7 +21,7 @@ with one task for the whole repository. Nx, moon and Bazel ran the same tuned sc
 `check` is types, lint and formatting for every system. Sergeant also checked spelling, package boundaries and import
 cycles. Lower is better, and the best time in each row is bold.
 
-**Sergeant 0.32.0, on 25 December 2026:**
+**Sergeant 0.32.0, 25 December 2026**
 
 | | Sergeant | Turborepo, authors' set-up | Turborepo, tuned | Turborepo, tuned, migrated code | Turborepo, one task for everything | Nx | moon | Bazel |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -31,7 +31,7 @@ cycles. Lower is better, and the best time in each row is bold.
 | Edit inside a helper that every provider uses | **326 ms** | 46.0 s | 35.5 s | 36.3 s | 14.1 s | 38.1 s | 42.2 s | 35.3 s |
 | Add a field to a type that every provider uses | **2.8 s** | 42.8 s | 35.2 s | 33.1 s | 13.9 s | 37.6 s | 42.0 s | 34.4 s |
 
-**Sergeant 0.31.0, on 23 December 2026.** We have not timed these edits with 0.32.0 for all systems yet:
+**Sergeant 0.31.0, 23 December 2026**
 
 | | Sergeant | Turborepo, authors' set-up | Turborepo, tuned | Turborepo, tuned, migrated code | Turborepo, one task for everything | Nx | moon | Bazel |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -75,6 +75,15 @@ got that one wrong too. In three cases Sergeant refused the code before the chan
 Sergeant cannot follow: a file that Git ignores, a file outside the package that nothing declares, and a source file that
 is a link.
 
+On 27 December 2026 we repeated the installed-package case in a smaller Vitest 4.1.11 project on Windows. We
+changed a directly imported package without touching the lockfile. The original build reused a passing result.
+A development build reran the test and reported the same failure as an empty cache. This targeted check leaves
+the historical score above unchanged. It does not cover every transitive dependency or dynamic import.
+
+In another historical case a test read an undeclared environment variable. The direct runner failed while Sergeant
+passed both with and without the cache. The harness records that separately because both Sergeant runs saw the
+same filtered environment. Declare the variables that a test needs.
+
 We also made 399 random breakages, and compared Sergeant with the plain tools file by file. There was no wrong pass and
 no false alarm. Only Sergeant went through that test, and 14 of the breakages were in shared packages.
 
@@ -100,7 +109,19 @@ Scripts made most of the edits. 688 exceptions remain, each one recorded with a 
   for the slow `test` rows. Read a gap of less than 20% there as a tie.
 - **The days differ.** The cloud computer was faster on 25 December, for every system. Compare the systems within a row, and
   not one table with the other.
-- **The machine** was a cloud computer with 4 cores (Intel Xeon, 2.10 GHz) and Node 22.
+- **The machine** had 4 Intel Xeon cores and ran Node 22.
 - **Six test files are left out for every system**, because they read files that their imports do not show.
 
-[Every sample](real-repository.json) · [The benchmark with generated code](README.md)
+[AI SDK timing samples](real-repository.json)
+
+## Did the cache change the results on other projects?
+
+On 27 December 2026, we used a development build on Windows x64 to replay five commits each from XState, Valibot
+and TanStack Query. For each commit, we compared `sgt check` with a separate checkout and an empty cache. The first
+commit in each project started with no saved results. Across the other 12 commits, Sergeant reused 51,535 results.
+
+All 15 pairs reported the same diagnostics in the same order. Each run exited with code 1 because the projects
+already violated the selected rules. This comparison measured repeatability. It did not time checks, run tests or
+compare the diagnostics with another tool.
+
+[Windows replay and benchmarks with generated code](README.md)

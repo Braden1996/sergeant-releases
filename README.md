@@ -33,11 +33,11 @@ checker, a linter and a formatter.
     <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/edit-phone-still.webp">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/edit-still.webp">
     <source media="(max-width: 600px)" srcset="assets/edit-phone.webp">
-    <img alt="The same edit in the same repository, twice. Most build systems see packages: 2,800 files are checked again, and the answer takes 35.5 seconds. Sergeant looks inside the file: 1 file is checked again, and the answer takes 326 milliseconds." src="assets/edit.webp" width="100%">
+    <img alt="After one edit to a shared helper in the Vercel AI SDK, Turborepo with a task per package checked 2,800 files in 35.5 seconds. Sergeant 0.32.0 checked one file in the migrated copy in 326 milliseconds." src="assets/edit.webp" width="100%">
   </picture>
 </p>
 
-<p align="center"><sub>One edit inside a shared helper of the Vercel AI SDK. The 35.5 s is Turborepo with a task for each package.
+<p align="center"><sub>Vercel AI SDK, 25 December 2026. Sergeant 0.32.0 on the migrated copy and Turborepo with a task per package on the original.
 <a href="#speed">How we measured</a></sub></p>
 
 ## The problem
@@ -95,8 +95,9 @@ Four ideas make this work, and each one depends on the one before it.
 
 ## Speed
 
-We moved a real project, the [Vercel AI SDK](https://github.com/vercel/ai), to Sergeant. It has 60 packages and about 3,300
-files. Then we made the same edits with five build systems.
+We benchmarked five build systems on the [Vercel AI SDK](https://github.com/vercel/ai/tree/c8bde5970259d470a37519566329d95ccf1813dc), with 60 packages
+and about 3,300 files. We timed checks on 25 December 2026 with Sergeant 0.32.0 and tests on 23 December 2026 with
+Sergeant 0.31.0.
 
 <p align="center">
   <picture>
@@ -116,17 +117,21 @@ files. Then we made the same edits with five build systems.
 | Check, when nothing changed | **0.11 s** | 0.12 to 4.4 s |
 | All tests, with an empty cache | 183 s | **164 s** to 263 s |
 
-The times for tests are from Sergeant 0.31.0, and the times for checks are from 0.32.0.
-
-**It is not only the cleaner code.** Sergeant ran a copy of the project that follows its rules. Turborepo ran that same copy
-too, and took 36.3 s for the edit in the chart.
+**Which code did we check?** Sergeant ran a copy that follows its rules. For the edit in the chart, Turborepo with a
+task per package took 35.5 s on the original and 36.3 s on the migrated copy. Turborepo was faster on the migrated
+copy when it ran the test suite with an empty cache.
 
 **A fast answer must also be correct.** We tried 26 awkward changes that can fool a cache. Sergeant said "passed" by mistake
 once, Bazel and Turborepo 4 times, moon 5 and Nx 7. We then broke the code in 399 random places, and Sergeant found every
 one that the plain tools found.
 
-We made and ran this benchmark ourselves. [Every result and the method](docs/benchmarks/real-repository.md) are public,
-with the cases where Sergeant is slower. There is also [a benchmark with 10,050 generated files](docs/benchmarks/README.md).
+We ran the [AI SDK benchmark](docs/benchmarks/real-repository.md) ourselves. The report includes the method and the
+cases where Sergeant was slower.
+
+**Does the cache change the answer?** On 27 December 2026, we [replayed five commits each from XState, Valibot and
+TanStack Query](docs/benchmarks/README.md) with a development build on Windows. Sergeant reused 51,535 check results.
+All 15 comparisons gave the same diagnostics in the same order as a fresh checkout with an empty cache. Both runs
+in every pair reported existing rule violations and exited with code 1. We measured repeatability only.
 
 ## Fast because it is strict
 
@@ -177,8 +182,8 @@ wait for each other, because they share one computer.
 the whole computer, and a new agent joins every 5 minutes.</sub></p>
 
 - **A new worktree starts with the work already done.** `sgt worktree add fix-tax` makes a second checkout and installs its
-  packages. All worktrees use one cache, down to single files and tests. In a new copy of the AI SDK, the first check takes
-  0.35 seconds.
+  packages. All worktrees share one cache, so a new worktree can reuse results for individual files
+  and tests.
 - **All agents share one queue.** Every program that Sergeant starts waits in one line for the whole computer, across all
   worktrees. Sergeant leaves room for your other programs, and starts nothing new when memory is short. `sgt status` shows
   what runs and what waits.
