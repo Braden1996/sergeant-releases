@@ -20,6 +20,19 @@ The [record of each comparison](windows-replay.json) includes the commit IDs and
 binary. We used the Windows check-only subset of the replay harness. This experiment measures repeatability.
 It does not test whether the rules catch every bug or measure test speed, daemon behavior or memory use.
 
+### A change across 27 packages
+
+The three Windows replays above each selected one library. We also ran a separate type check over all 27 folders
+in `packages/*` in [TanStack Query at cada88a](https://github.com/TanStack/query/tree/cada88ab416ad432d949aea23d43f1476a44e7f5).
+On 27 December 2026, a Windows debug build at `5842546c` reported 867 diagnostics. We added a string where a number
+was required in `query-core`. Both the cached check and a fresh one returned the same 868 diagnostics in the same
+order. The only new one was TS2322 at the edited line. Restoring the file restored the original 867.
+
+We used our own TypeScript settings. Of the original diagnostics, 344 were for files outside the selected packages.
+Every run exited with code 1. The Windows job peaked at 1,773 MiB, and only the monitor remained one second after
+each run. These [measurements](tanstack-types.json) cover this edit and these settings. They do not establish whether
+the project's own build passes.
+
 ### Ubuntu replay
 
 We also compared commands on Ubuntu 24.04 ARM64 in OrbStack on 27 December 2026. The container had two CPUs

@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-27",
+  "platform": "Windows x64",
+  "build": "5842546c, debug",
+  "binary_sha256": "0f1243d1108283522f644f989b990b3ad0b7dc09975f132895c9814ff6e2c342",
+  "repository": "https://github.com/TanStack/query",
+  "commit": "cada88ab416ad432d949aea23d43f1476a44e7f5",
+  "overlay": {
+    "workspace": {
+      "libraries": [
+        "packages/*"
+      ],
+      "manager": "pnpm"
+    },
+    "plugins": [
+      "ts"
+    ]
+  },
+  "packages": 27,
+  "command": "sgt --no-daemon --json --limit 0 types",
+  "procedure": "Start with a new cache. Repeat unchanged. Append the probe to packages/query-core/src/index.ts. Repeat with --fresh. Restore the original bytes and repeat with the original cache.",
+  "probe": "export const sgtAuditProbe: number = \"wrong\"",
+  "only_added_diagnostic": {
+    "check": "types",
+    "rule": "TS2322",
+    "severity": "error",
+    "file": "packages/query-core/src/index.ts",
+    "range": {
+      "start": {
+        "line": 64,
+        "column": 14
+      },
+      "end": {
+        "line": 64,
+        "column": 27
+      }
+    },
+    "message": "Type 'string' is not assignable to type 'number'.",
+    "fix": false,
+    "tool": "tsrs",
+    "rerun": "sgt types packages/query-core/src/index.ts"
+  },
+  "method": "diagnostics is SHA-256 of the ordered JSON records, excluding the summary, serialized with Python json.dumps(records, sort_keys=True). elapsed is wall time in seconds under load. stats are active processes including the monitor after one second, processes terminated by a limit, and peak job memory in MiB so far. A Windows Job Object capped the entire run at 12 GiB. Two jobs, three logical CPUs, 6 GiB child setting.",
+  "limits": "Custom check settings. No comparison against the upstream build. No daemon, full suite, or speed claim. 344 no-unit diagnostics from outside packages/.",
+  "measurements": [
+    {
+      "name": "first",
+      "exit": 1,
+      "elapsed": 26.188,
+      "diagnostics": "f73ee2ab4375994c8188bf298a504003d8e81b4724a7dac31e81bd7339f23a8d",
+      "summary": {
+        "summary": true,
+        "checks": [
+          "types"
+        ],
+        "files": 654,
+        "problems": 867,
+        "shown": 867,
+        "rules": {
+          "types/TS17004": 86,
+          "types/TS18004": 4,
+          "types/TS2304": 84,
+          "types/TS2306": 13,
+          "types/TS2307": 88,
+          "types/TS2345": 2,
+          "types/TS2552": 24,
+          "types/TS2578": 1,
+          "types/TS2769": 1,
+          "types/TS2783": 2,
+          "types/TS6133": 36,
+          "types/TS6192": 4,
+          "types/TS7006": 28,
+          "types/TS7026": 140,
+          "types/TS7031": 10,
+          "types/no-unit": 344
+        },
+        "rewritten": 0
+      },
+      "probe": false,
+      "stats": [
+        1,
+        0,
+        1773
+      ]
+    },
+    {
+      "name": "unchanged",
+      "exit": 1,
+      "elapsed": 1.328,
+      "diagnostics": "f73ee2ab4375994c8188bf298a504003d8e81b4724a7dac31e81bd7339f23a8d",
+      "summary": {
+        "summary": true,
+        "checks": [
+          "types"
+        ],
+        "files": 654,
+        "problems": 867,
+        "shown": 867,
+        "rules": {
+          "types/TS17004": 86,
+          "types/TS18004": 4,
+          "types/TS2304": 84,
+          "types/TS2306": 13,
+          "types/TS2307": 88,
+          "types/TS2345": 2,
+          "types/TS2552": 24,
+          "types/TS2578": 1,
+          "types/TS2769": 1,
+          "types/TS2783": 2,
+          "types/TS6133": 36,
+          "types/TS6192": 4,
+          "types/TS7006": 28,
+          "types/TS7026": 140,
+          "types/TS7031": 10,
+          "types/no-unit": 344
+        },
+        "rewritten": 0
+      },
+      "probe": false,
+      "stats": [
+        1,
+        0,
+        1773
+      ]
+    },
+    {
+      "name": "edited",
+      "exit": 1,
+      "elapsed": 15.188,
+      "diagnostics": "5a6fb8e95274b0ef8fe7bba03a32497e275531e047948682bcbe6c79fa88c294",
+      "summary": {
+        "summary": true,
+        "checks": [
+          "types"
+        ],
+        "files": 654,
+        "problems": 868,
+        "shown": 868,
+        "rules": {
+          "types/TS17004": 86,
+          "types/TS18004": 4,
+          "types/TS2304": 84,
+          "types/TS2306": 13,
+          "types/TS2307": 88,
+          "types/TS2322": 1,
+          "types/TS2345": 2,
+          "types/TS2552": 24,
+          "types/TS2578": 1,
+          "types/TS2769": 1,
+          "types/TS2783": 2,
+          "types/TS6133": 36,
+          "types/TS6192": 4,
+          "types/TS7006": 28,
+          "types/TS7026": 140,
+          "types/TS7031": 10,
+          "types/no-unit": 344
+        },
+        "rewritten": 0
+      },
+      "probe": true,
+      "stats": [
+        1,
+        0,
+        1773
+      ]
+    },
+    {
+      "name": "fresh",
+      "exit": 1,
+      "elapsed": 18.047,
+      "diagnostics": "5a6fb8e95274b0ef8fe7bba03a32497e275531e047948682bcbe6c79fa88c294",
+      "summary": {
+        "summary": true,
+        "checks": [
+          "types"
+        ],
+        "files": 654,
+        "problems": 868,
+        "shown": 868,
+        "rules": {
+          "types/TS17004": 86,
+          "types/TS18004": 4,
+          "types/TS2304": 84,
+          "types/TS2306": 13,
+          "types/TS2307": 88,
+          "types/TS2322": 1,
+          "types/TS2345": 2,
+          "types/TS2552": 24,
+          "types/TS2578": 1,
+          "types/TS2769": 1,
+          "types/TS2783": 2,
+          "types/TS6133": 36,
+          "types/TS6192": 4,
+          "types/TS7006": 28,
+          "types/TS7026": 140,
+          "types/TS7031": 10,
+          "types/no-unit": 344
+        },
+        "rewritten": 0
+      },
+      "probe": true,
+      "stats": [
+        1,
+        0,
+        1773
+      ]
+    },
+    {
+      "name": "restored",
+      "exit": 1,
+      "elapsed": 2.953,
+      "diagnostics": "f73ee2ab4375994c8188bf298a504003d8e81b4724a7dac31e81bd7339f23a8d",
+      "summary": {
+        "summary": true,
+        "checks": [
+          "types"
+        ],
+        "files": 654,
+        "problems": 867,
+        "shown": 867,
+        "rules": {
+          "types/TS17004": 86,
+          "types/TS18004": 4,
+          "types/TS2304": 84,
+          "types/TS2306": 13,
+          "types/TS2307": 88,
+          "types/TS2345": 2,
+          "types/TS2552": 24,
+          "types/TS2578": 1,
+          "types/TS2769": 1,
+          "types/TS2783": 2,
+          "types/TS6133": 36,
+          "types/TS6192": 4,
+          "types/TS7006": 28,
+          "types/TS7026": 140,
+          "types/TS7031": 10,
+          "types/no-unit": 344
+        },
+        "rewritten": 0
+      },
+      "probe": false,
+      "stats": [
+        1,
+        0,
+        1773
+      ]
+    }
+  ]
+}
