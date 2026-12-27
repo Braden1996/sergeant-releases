@@ -20,6 +20,22 @@ The [record of each comparison](windows-replay.json) includes the commit IDs and
 binary. We used the Windows check-only subset of the replay harness. This experiment measures repeatability.
 It does not test whether the rules catch every bug or measure test speed, daemon behavior or memory use.
 
+### Ubuntu replay
+
+We also compared commands on Ubuntu 24.04 ARM64 in OrbStack on 27 December 2026. The container had two CPUs
+and 6 GiB of memory. We ran the development build at `1570e68c` with two jobs. We compared a warm run and a
+daemon run separately with a fresh cache for each check and test. This used different commits from the Windows run.
+
+| Project | Exact matches | Other outcomes |
+| --- | ---: | --- |
+| RbxUtil | 36 of 36 | All the commands reported existing problems. |
+| Tower | 12 of 12 | Both independent offline Cargo runs failed, so they could not establish a reference answer. |
+| XState | 0 of 36 | 18 tests differed only in absolute checkout paths. 18 checks stopped at an unsupported formatter option. |
+
+The [recorded comparisons](ubuntu-replay.csv) include timings and exit codes. The two rows marked `truth`
+are the independent Cargo attempts, outside the 84 comparisons. All commands returned nonzero exit codes.
+These results give no estimate of the time to complete a passing build.
+
 ## While files change
 
 On 27 December 2026 we ran `sgt-bench storm` on an optimized Windows x64 development build from `518e845c`.
