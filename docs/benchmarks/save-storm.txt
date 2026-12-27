@@ -88,3 +88,26 @@ check on save on:
   a save every 1.5 s             32 saves   0.07 processors   684 MiB   9 programs  20 checks, quiet after 0.1 s
 check on save on, with a check that takes 3 s:
   a save every 1.5 s             32 saves   1.11 processors  1926 MiB  12 programs  16 checks, quiet after 11.0 s
+
+27 December 2026 UTC. Repeat on the release build after excluding .sergeant/work.
+sgt 0.34.0 from 4349b4a56719956516c2220494197cf9cf162e31
+sgt-bench storm --sgt <binary> --worktrees 4 --only 1.5
+Each group shows check on save off, on, then on with a 3-second check.
+All three commands exited 0.
+
+Windows x64, AMD Ryzen 9 9950X3D
+The first monitor reported unrelated processes that predated the run.
+This repeat used sgt-bench 07f2bbca to check the start time of each parent.
+  a save every 1.5 s             32 saves   0.02 processors   801 MiB   8 programs   0 checks, quiet after 0.4 s
+  a save every 1.5 s             32 saves   0.77 processors  1171 MiB  14 programs  12 checks, quiet after 0.3 s
+  a save every 1.5 s             32 saves   2.78 processors  1908 MiB  19 programs  16 checks, quiet after 7.8 s
+
+macOS arm64, Apple M5
+  a save every 1.5 s             32 saves   0.01 processors   261 MiB   5 programs   0 checks, quiet after 0.1 s
+  a save every 1.5 s             32 saves   0.56 processors   502 MiB  11 programs  21 checks, quiet after 0.1 s
+  a save every 1.5 s             32 saves   1.41 processors   931 MiB  14 programs  16 checks, quiet after 9.4 s
+
+Ubuntu arm64, OrbStack
+  a save every 1.5 s             32 saves   0.01 processors   389 MiB   5 programs   0 checks, quiet after 0.1 s
+  a save every 1.5 s             32 saves   0.07 processors   674 MiB  10 programs  21 checks, quiet after 0.1 s
+  a save every 1.5 s             32 saves   1.09 processors  1956 MiB  12 programs  16 checks, quiet after 10.2 s

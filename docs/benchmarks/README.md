@@ -63,24 +63,33 @@ These results give no estimate of the time to complete a passing build.
 
 ## While files change
 
-We ran [the save stress test](save-storm.txt) on 27 December 2026 using optimized builds for Windows x64
-(`6033aa96`), macOS arm64 and Ubuntu arm64 (`765d6e6f`). Each of four worktrees saved a file every 1.5 seconds,
+We ran [the save stress test](save-storm.txt) on 27 December 2026 using optimized builds of `4349b4a5` on Windows x64,
+macOS arm64 and Ubuntu arm64. Each of four worktrees saved a file every 1.5 seconds,
 for 32 saves in total. In the slow case, each check deliberately takes three seconds. Each cell shows the peak
 sampled memory across the processes and the time to settle after the last save.
 
 | Machine | Check on save off | Check on save on | Slow check |
 | --- | ---: | ---: | ---: |
-| Windows, Ryzen 9 9950X3D | 810 MiB / 0.4 s | 1,130 MiB / 0.3 s | 1,818 MiB / 8.5 s |
-| macOS, Apple M5 | 278 MiB / 0.1 s | 568 MiB / 0.1 s | 927 MiB / 9.4 s |
-| Ubuntu in OrbStack, two CPUs and 11 GiB | 385 MiB / 0.1 s | 684 MiB / 0.1 s | 1,926 MiB / 11.0 s |
+| Windows, Ryzen 9 9950X3D | 801 MiB / 0.4 s | 1,171 MiB / 0.3 s | 1,908 MiB / 7.8 s |
+| macOS, Apple M5 | 261 MiB / 0.1 s | 502 MiB / 0.1 s | 931 MiB / 9.4 s |
+| Ubuntu in OrbStack, two CPUs and 11 GiB | 389 MiB / 0.1 s | 674 MiB / 0.1 s | 1,956 MiB / 10.2 s |
 
-All six single- and four-worktree runs passed. Checks agreed with an empty cache. One second after shutdown,
+The first Windows monitor mistook six unrelated processes for children of a test process. They were older than
+the test. We fixed the monitor to check each parent's start time and repeated the four-worktree run.
+All six single- and four-worktree cases passed. Checks agreed with an empty cache. One second after shutdown,
 a fresh process scan found none of the sampled daemons or children still running. Short-lived children can fall
 between samples. Windows counts the larger of working set and private commit for each process. The other systems
 count resident memory. Compare the settings on the same machine.
 
 The slow case varies with load. An earlier Windows run at `518e845c` reached 2,255 MiB and took 22.4 seconds to
 settle. Leave check on save off, the default, if background work must stop promptly after a burst of edits.
+
+### Deleting a build cache
+
+We deleted 25,000 files in `.sergeant/work` in a small Windows workspace. With `e4d3e62d` the daemon's private
+memory went from 68.11 to 75.05 MiB. The next request took 314 ms. With `4349b4a5` it went from 68.12 to
+68.06 MiB and the next request took 3 ms. This was one run of each build. The request had no boundary rules
+to evaluate. It measured the cost of processing file events.
 
 ## Windows under load
 
