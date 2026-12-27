@@ -133,6 +133,10 @@ TanStack Query](docs/benchmarks/README.md) with a development build on Windows. 
 All 15 comparisons gave the same diagnostics in the same order as a fresh checkout with an empty cache. Both runs
 in every pair reported existing rule violations and exited with code 1. We measured repeatability only.
 
+Each replay selected one library. In a [separate check of all 27 TanStack Query packages](docs/benchmarks/README.md#a-change-across-27-packages),
+we added a type error to the shared core. The cached and fresh checks found exactly the same new error. Undoing
+the edit restored the original 867 diagnostics, including 344 about files outside the selected packages.
+
 In a separate [Windows run under load](docs/benchmarks/README.md#windows-under-load), a development build at
 `a1fac6a3` ran five checks after a one-file edit in a generated workspace of 10,050 files. The median was 545 ms
 without the daemon and 2.19 s with it. Rust builds and tests shared the machine, so the cause of the gap is unclear.
