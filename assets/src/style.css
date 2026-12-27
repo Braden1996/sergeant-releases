@@ -72,9 +72,9 @@ pre .plus { background: rgb(166 218 149 / .13); border-color: #a6da95; }
 .steps p { margin-top: 8px; font-size: 16.5px; line-height: 1.42; max-width: 25.5em; }
 .steps .no { font: 500 14px/1 Code; color: var(--accent); margin-bottom: 14px; }
 .narrow .steps { width: 440px; grid-template-columns: 1fr; } .narrow .steps .card { padding: 24px; }
-.boxes { position: absolute; z-index: 2; left: 22px; right: 22px; top: 150px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
-.boxes div { height: 46px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 42%, transparent); background: linear-gradient(180deg, color-mix(in srgb, currentColor 20%, transparent), transparent 80%), color-mix(in srgb, currentColor 9%, var(--ground));
-  text-align: center; font: 500 12px/1.25 Code; padding-top: 7px; } .boxes b { display: block; font-weight: 500; color: var(--ink); } .boxes span { font-size: 11px; }
+.boxes { position: absolute; z-index: 2; left: 22px; right: 22px; top: 144px; bottom: 16px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); }
+.boxes div { align-self: end; margin: 0 10px; height: 38px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 42%, transparent); background: linear-gradient(180deg, color-mix(in srgb, currentColor 20%, transparent), transparent 80%), color-mix(in srgb, currentColor 9%, var(--ground));
+  text-align: center; font: 500 12px/1.25 Code; padding-top: 3px; } .boxes b { display: block; font-weight: 500; color: var(--ink); } .boxes span { font-size: 11px; }
 
 /* One file, taken apart. */
 .inside { width: 1000px; height: 470px; } .inside .shade { background: linear-gradient(90deg, rgb(3 12 11 / .88), rgb(3 12 11 / .45) 50%, transparent 66%); }

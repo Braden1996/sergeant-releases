@@ -78,18 +78,17 @@ Four ideas make this work, and each one depends on the one before it.
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/steps-phone.webp">
-    <img alt="Four steps. 1: It reads your code, and makes a map of which file needs which. 2: Strict rules untangle it, so an edit can reach only a few files. 3: Every test gets a box of its own, with only the files that it can reach. 4: Nothing runs twice. Only the boxes that hold the edited file run again." src="assets/steps.webp" width="100%">
+    <img alt="Sergeant maps imports, uses explicit types to narrow the impact of edits, and includes declared test inputs. After an edit, affected tests run again and others can reuse a pass." src="assets/steps.webp" width="100%">
   </picture>
 </p>
 
-1. **It reads your code.** The parser, the type checker, the linter and the formatter are inside Sergeant. It finds every
-   import by itself, so you do not keep a list of inputs for each task.
-2. **Strict rules untangle it.** A few rules keep the map simple. Then Sergeant can be certain about what an edit
-   reaches, and safely skip the rest.
-3. **Every test gets a box of its own.** A test runs with only the files that it can reach. If it opens another file, it
-   fails. No test can disturb another one, so they can run at the same time.
-4. **Nothing runs twice.** Sergeant knows everything that goes into a box. If nothing in it has changed, the last result
-   is still correct. This is also true in another worktree, or in CI with a shared cache.
+1. **It reads your code.** Sergeant maps imports and exports so it can trace an edit from one file to another.
+2. **Strict rules narrow the search.** Explicit types on exports help Sergeant tell when a change inside a function
+   leaves the type its callers see unchanged.
+3. **Tests declare extra inputs.** Sergeant follows imports. Tell it about fixtures, tools and environment variables
+   that a test reads another way.
+4. **Unchanged tests can reuse a pass.** Each box in the picture represents a test and its inputs. When a tracked
+   input changes, Sergeant knows which results to check again. Tests that need the network run every time.
 
 [How it works, in detail](https://sergeant.build/docs/concepts/how-it-works/)
 
@@ -138,9 +137,10 @@ we added a type error to the shared core. All three repetitions found exactly th
 restored the original 867 diagnostics. Repeating an unchanged check took a median 563 ms. For the shared edit,
 the cached check took 5.094 s and the fresh one took 4.953 s.
 
-In a separate [Windows run under load](docs/benchmarks/README.md#windows-under-load), a development build at
-`a1fac6a3` ran five checks after a one-file edit in a generated workspace of 10,050 files. The median was 545 ms
-without the daemon and 2.19 s with it. Rust builds and tests shared the machine, so the cause of the gap is unclear.
+On the [10,050-file Windows benchmark](docs/benchmarks/README.md#windows-against-the-tools-run-directly)
+with Sergeant 0.34.0, an unchanged check took 130 ms against 545 ms with the tools run directly. A change to a
+shared type took 552 ms against 542 ms. For 2,000 Vitest files, the first run took 50.18 s against 37.55 s.
+The unchanged repeat took 378 ms against 37.78 s. These are medians of seven runs.
 
 ## Fast because it is strict
 
@@ -304,12 +304,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.33.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.34.0
         with:
-          version: v0.33.0
+          version: v0.34.0
           seal-sysctl: true     # allows the sandbox on Ubuntu 24.04
           github-cache: true    # shares results between runs
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.33.0
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.34.0
 ```
 
 To share results with developers too, use [your own cache server](https://sergeant.build/docs/guides/remote-cache/). The

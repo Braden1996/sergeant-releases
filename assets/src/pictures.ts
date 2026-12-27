@@ -98,7 +98,8 @@ const editor = (name: string, code: string, foot = ""): string => `<div class="w
 async function map(canvas: HTMLCanvasElement, scene: Partial<Scene>, rooms: Partial<Rooms> = {}): Promise<void> {
   canvas.style.fontFamily = "Code";
   const [wide, high] = [canvas.clientWidth, canvas.clientHeight];
-  const stage = createStage(canvas, () => ({ read: high, rules: high, left: 0, right: wide, top: 0, foot: high, boxes: [], ...rooms }));
+  const all = { left: 0, top: 0, wide, high };
+  const stage = createStage(canvas, () => ({ read: high, rules: high, tests: PIECES.map(() => all), label: 0, all, ...rooms }));
   await new Promise((done) => setTimeout(done, 120));
   stage?.rest(false);
   stage?.show({ ...FIRST, ...scene }, true);
@@ -111,16 +112,20 @@ const boxes = (says: (index: number) => readonly [says: string, tint: string]): 
     const [words, tint] = says(index);
     return `<div style="color:${tint}"><b>${FILES[test]?.name.replace(".test.ts", "") ?? ""}</b><span>${words}</span></div>`;
   }).join("")}</div>`;
-/** The map with the tests over it. */
+/** Give the site's stage a room for each test, with its label at the bottom. */
 async function tests(card: HTMLElement, step: "reuse" | "seal"): Promise<void> {
-  const all = [...card.querySelectorAll<HTMLElement>(".boxes div")];
-  const over = card.getBoundingClientRect();
-  const corners = all.map((box) => {
-    const { left, right, bottom } = box.getBoundingClientRect();
-    return [(left + right) / 2 - over.left, bottom - over.top] as const;
-  });
-  const [, top = 0] = corners[0] ?? [];
-  await map(find(card, "canvas"), { step }, { left: 22, right: card.clientWidth - 22, top: top + 30, foot: card.clientHeight - 20, boxes: corners });
+  const list = find<HTMLElement>(card, ".boxes");
+  const all = { left: list.offsetLeft, top: list.offsetTop, wide: list.offsetWidth, high: list.offsetHeight };
+  const labels = [...list.querySelectorAll<HTMLElement>("div")];
+  const label = labels[0]?.offsetHeight ?? 0;
+  const high = all.high / 2;
+  const tests = labels.map((element) => ({
+    left: all.left + element.offsetLeft,
+    top: all.top + element.offsetTop + label - high,
+    wide: element.offsetWidth,
+    high,
+  }));
+  await map(find(card, "canvas"), { step }, { tests, all, label });
 }
 
 const { edit, race } = numbers;
@@ -184,10 +189,10 @@ export const PICTURES: Readonly<Record<string, Picture>> = {
   },
   steps: {
     html: `<div class="steps">
-      <div class="card glow"><canvas></canvas><div class="words"><div class="no">1</div><h3>It reads your code</h3><p>Sergeant finds every import by itself. The result is a map of which file needs which.</p></div></div>
-      <div class="card glow"><canvas></canvas><div class="words"><div class="no">2</div><h3>Strict rules untangle it</h3><p>Files import only what they use, so an edit can reach only a few of them.</p></div></div>
-      <div class="card glow"><canvas></canvas><div class="words"><div class="no">3</div><h3>Every test gets a box of its own</h3><p>It holds only the files that the test can reach. All boxes run at once.</p></div>${boxes((index) => [`${PIECES[index]?.files.length ?? 0} files`, HUES[index] ?? ""])}</div>
-      <div class="card glow"><canvas></canvas><div class="words"><div class="no">4</div><h3>Nothing runs twice</h3><p>After an edit, only the boxes that hold the edited file run again.</p></div>${boxes((index) => (holds[index] ? ["runs", "#fff0b0"] : ["reused", "#8fdcc2"]))}</div></div>`,
+      <div class="card glow"><canvas></canvas><div class="words"><div class="no">1</div><h3>It reads your code</h3><p>Sergeant follows imports to see which files depend on each other.</p></div></div>
+      <div class="card glow"><canvas></canvas><div class="words"><div class="no">2</div><h3>Strict rules narrow the search</h3><p>An edit inside a function can leave the type its callers see unchanged.</p></div></div>
+      <div class="card glow"><canvas></canvas><div class="words"><div class="no">3</div><h3>Tests declare extra inputs</h3><p>Each box holds the files a test imports and any extra inputs you declare.</p></div>${boxes((index) => [`${PIECES[index]?.files.length ?? 0} files`, HUES[index] ?? ""])}</div>
+      <div class="card glow"><canvas></canvas><div class="words"><div class="no">4</div><h3>Reuse a passing result</h3><p>If an input changes, the tests that use it run again.</p></div>${boxes((index) => (holds[index] ? ["runs", "#fff0b0"] : ["reused", "#8fdcc2"]))}</div></div>`,
     draw: async (root) => {
       const [read, rules, seal, reuse] = [...root.querySelectorAll<HTMLElement>(".card")];
       for (const card of [read, rules]) if (card) Object.assign(find(card, "canvas").style, { top: "120px", height: "310px" });

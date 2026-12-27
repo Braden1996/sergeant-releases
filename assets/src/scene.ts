@@ -4,6 +4,7 @@ import { PRICE } from "@sgt/scene/first";
 import { links, morning, open, pose } from "@sgt/scene/journey";
 import { aim, apartFrom, onScreen, type Vector } from "@sgt/scene/matrix";
 import { edit, type Keeping, sweep, warm } from "@sgt/scene/show";
+import { UNCOVERED } from "@sgt/scene/view";
 import { createRenderer } from "@source/web/scene/src/renderer.ts";
 
 export interface Look {
@@ -42,6 +43,7 @@ export function createScene(canvas: HTMLCanvasElement) {
         camera,
         time: 1,
         edges: 0,
+        cover: UNCOVERED,
         dim: 1 - apart * 0.5,
         dawn: dawn ?? 0,
         spot: [x, z, Math.min(1, Math.max(0, time * 2.5))],

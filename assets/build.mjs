@@ -51,7 +51,10 @@ const browser = await chromium.launch({
 });
 async function open(name, narrow, deviceScaleFactor) {
   const page = await browser.newPage({ deviceScaleFactor, viewport: { width: 1000, height: 800 } });
-  page.on("pageerror", (error) => console.error(name, error.message));
+  page.on("pageerror", (error) => {
+    console.error(name, error.stack ?? error.message);
+    process.exitCode = 1;
+  });
   await page.goto(`file://${work}/index.html?name=${name}${narrow ? "&narrow" : ""}`);
   await page.waitForFunction("window.ready", undefined, { timeout: 120_000 });
   return page;

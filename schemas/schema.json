@@ -171,13 +171,12 @@
     },
     "plugins": {
       "type": "array",
-      "description": "Explicit list of Sergeant plugins enabled for this workspace.",
+      "description": "The plugins this workspace uses. Only a listed plugin checks, tests or builds anything.",
       "items": {
         "type": "string",
         "enum": [
           "actionlint",
           "astro",
-          "aws",
           "bun",
           "cloudflare",
           "electron",
@@ -191,7 +190,6 @@
           "oxlint",
           "playwright",
           "powershell",
-          "pulumi",
           "rsbuild",
           "rumdl",
           "rust",
@@ -299,6 +297,17 @@
               "type": "string"
             },
             "description": "Folders of the unit, from its root, that its build generates files into, such as `src/content/docs/api`. A sealed build may write there."
+          },
+          "env": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Variables of the machine that the build of the package reads: `NAME`, `PREFIX_*` or `NAME=value`. A build sees no others."
+          },
+          "network": {
+            "type": "boolean",
+            "description": "Whether the build of the package needs the network. It then runs every time."
           },
           "reads": {
             "type": "array",
@@ -627,7 +636,7 @@
               "properties": {
                 "description": {
                   "type": "string",
-                  "description": "Short summary shown by `sgt tasks`."
+                  "description": "Short summary shown by `sgt graph tasks`."
                 },
                 "run": {
                   "description": "Command to execute (shell string or argv array). Supports ${root}, ${unit}, ${name}, ${out}, ${exe}, and ${<unit>:build} tokens.",
@@ -794,7 +803,7 @@
               "properties": {
                 "description": {
                   "type": "string",
-                  "description": "Short summary shown by `sgt tasks`."
+                  "description": "Short summary shown by `sgt graph tasks`."
                 },
                 "run": {
                   "description": "Command to execute (shell string or argv array). Supports ${root}, ${unit}, ${name}, ${out}, ${exe}, and ${<unit>:build} tokens.",
@@ -961,7 +970,7 @@
               "properties": {
                 "description": {
                   "type": "string",
-                  "description": "Short summary shown by `sgt tasks`."
+                  "description": "Short summary shown by `sgt graph tasks`."
                 },
                 "run": {
                   "description": "Command to execute (shell string or argv array). Supports ${root}, ${unit}, ${name}, ${out}, ${exe}, and ${<unit>:build} tokens.",
@@ -1128,13 +1137,6 @@
                 "type": "string",
                 "description": "Module loaded before each test file. For Luau tests."
               },
-              "inputs": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "The same as `reads`."
-              },
               "uncached": {
                 "type": "array",
                 "items": {
@@ -1172,22 +1174,35 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "Programs of the machine that the tests start. For Rust tests."
+                "description": "Programs of the machine that the tests start, by the name they have on `PATH`."
               },
               "reads": {
                 "type": "array",
                 "items": {
                   "type": "string"
                 },
-                "description": "Workspace files and folders that the tests find on their own. `//` starts at the root of the workspace. For JavaScript and Rust tests."
+                "description": "Workspace files and folders that the tests find on their own. `//` starts at the root of the workspace."
+              },
+              "env": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Variables of the machine that the tests read: `NAME`, `PREFIX_*` or `NAME=value`. A test sees no others."
               },
               "network": {
-                "type": "boolean",
-                "description": "Whether the tests reach the network. For Rust tests."
-              },
-              "loopback": {
-                "type": "boolean",
-                "description": "Whether the tests talk to themselves over a loopback. For Rust tests."
+                "oneOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "description": "The test files that need the outside network, or `true` for all of them. They run every time. A server that a test starts for itself needs no entry."
               },
               "timeout": {
                 "type": "integer",
@@ -1220,6 +1235,13 @@
           "type": "string",
           "description": "Explicit package manager override."
         },
+        "checkFixtures": {
+          "type": "array",
+          "description": "Folders in `fixtures/` whose files are checked like any others. The rest of `fixtures/` is what tests read, and is not checked.",
+          "items": {
+            "type": "string"
+          }
+        },
         "libraries": {
           "type": "array",
           "description": "Explicit paths or globs (including `**`) for library units.",
@@ -1239,6 +1261,31 @@
           "description": "Explicit paths or globs (including `**`) for mixed library/runtime units.",
           "items": {
             "type": "string"
+          }
+        },
+        "outside": {
+          "type": "array",
+          "description": "Source in no unit whose types and tests are left alone, and why.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "files",
+              "reason"
+            ],
+            "properties": {
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Path globs."
+              },
+              "reason": {
+                "type": "string",
+                "description": "Why nothing checks them. `sgt doctor` prints it."
+              }
+            }
           }
         }
       }
@@ -1375,41 +1422,6 @@
       "default": true,
       "description": "Whether `sgt check` and `sgt fmt` look at how files are formatted."
     },
-    "test": {
-      "type": "object",
-      "additionalProperties": false,
-      "description": "How sealed tests are put together, and what a run says.",
-      "properties": {
-        "seal": {
-          "type": "string",
-          "enum": [
-            "group",
-            "file"
-          ],
-          "description": "`group` puts tests that reach much the same code in one sandbox. `file` gives every test file its own."
-        },
-        "budget": {
-          "type": "integer",
-          "minimum": 1,
-          "description": "The most time that the tests of one group take together, in milliseconds."
-        },
-        "overlap": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 100,
-          "description": "How much of what two tests reach both have to reach, in percent, for them to share a sandbox."
-        },
-        "most": {
-          "type": "integer",
-          "minimum": 1,
-          "description": "The most test files in one group."
-        },
-        "notes": {
-          "type": "boolean",
-          "description": "Whether a run says which tests are kept under whole files, and why."
-        }
-      }
-    },
     "doctor": {
       "type": "object",
       "additionalProperties": false,
@@ -1464,7 +1476,7 @@
         "properties": {
           "description": {
             "type": "string",
-            "description": "Short summary shown by `sgt tasks`."
+            "description": "Short summary shown by `sgt graph tasks`."
           },
           "run": {
             "description": "Command to execute (shell string or argv array). Supports ${root}, ${unit}, ${name}, ${out}, ${exe}, and ${<unit>:build} tokens.",
@@ -1632,7 +1644,7 @@
         "properties": {
           "description": {
             "type": "string",
-            "description": "Short summary shown by `sgt tasks`."
+            "description": "Short summary shown by `sgt graph tasks`."
           },
           "run": {
             "description": "Command to execute (shell string or argv array). Supports ${root}, ${unit}, ${name}, ${out}, ${exe}, and ${<unit>:build} tokens.",
@@ -1800,7 +1812,7 @@
         "properties": {
           "description": {
             "type": "string",
-            "description": "Short summary shown by `sgt tasks`."
+            "description": "Short summary shown by `sgt graph tasks`."
           },
           "run": {
             "description": "Command to execute (shell string or argv array). Supports ${root}, ${unit}, ${name}, ${out}, ${exe}, and ${<unit>:build} tokens.",
@@ -1968,7 +1980,7 @@
         "properties": {
           "description": {
             "type": "string",
-            "description": "Short summary shown by `sgt tasks`."
+            "description": "Short summary shown by `sgt graph tasks`."
           },
           "run": {
             "description": "Command to execute (shell string or argv array). Supports ${root}, ${unit}, ${name}, ${out}, ${exe}, and ${<unit>:build} tokens.",

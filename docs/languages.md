@@ -47,8 +47,8 @@ Root `package.json`:
   "packageManager": "bun@1.4.4",
   "workspaces": ["packages/*", "runtimes/*"],
   "devDependencies": {
-    "@sgt-build/oxlint-config": "0.15.0",
-    "@sgt-build/tsconfig": "0.15.0",
+    "@sgt-build/oxlint-config": "0.34.0",
+    "@sgt-build/tsconfig": "0.34.0",
     "@types/bun": "1.4.5",
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.0.2009"
@@ -120,7 +120,7 @@ Merge these entries into the mise tool table in the [install guide](https://serg
 
 ```toml
 [tools]
-"github:Braden1996/woof" = "0.3.5"
+"github:Braden1996/woof" = "0.3.6"
 "github:lune-org/lune" = "0.11.1"
 "github:JohnnyMorganz/luau-lsp" = "1.70.1"
 "github:seaofvoices/darklua" = "0.17.1"

@@ -76,6 +76,17 @@
       },
       "description": "Folders of the unit, from its root, that its build generates files into, such as `src/content/docs/api`. A sealed build may write there."
     },
+    "env": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Variables of the machine that the build of the package reads: `NAME`, `PREFIX_*` or `NAME=value`. A build sees no others."
+    },
+    "network": {
+      "type": "boolean",
+      "description": "Whether the build of the package needs the network. It then runs every time."
+    },
     "reads": {
       "type": "array",
       "items": {
@@ -403,7 +414,7 @@
         "properties": {
           "description": {
             "type": "string",
-            "description": "Short summary shown by `sgt tasks`."
+            "description": "Short summary shown by `sgt graph tasks`."
           },
           "run": {
             "description": "Command to execute (shell string or argv array). Supports ${root}, ${unit}, ${name}, ${out}, ${exe}, and ${<unit>:build} tokens.",
@@ -570,7 +581,7 @@
         "properties": {
           "description": {
             "type": "string",
-            "description": "Short summary shown by `sgt tasks`."
+            "description": "Short summary shown by `sgt graph tasks`."
           },
           "run": {
             "description": "Command to execute (shell string or argv array). Supports ${root}, ${unit}, ${name}, ${out}, ${exe}, and ${<unit>:build} tokens.",
@@ -737,7 +748,7 @@
         "properties": {
           "description": {
             "type": "string",
-            "description": "Short summary shown by `sgt tasks`."
+            "description": "Short summary shown by `sgt graph tasks`."
           },
           "run": {
             "description": "Command to execute (shell string or argv array). Supports ${root}, ${unit}, ${name}, ${out}, ${exe}, and ${<unit>:build} tokens.",
@@ -904,13 +915,6 @@
           "type": "string",
           "description": "Module loaded before each test file. For Luau tests."
         },
-        "inputs": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "The same as `reads`."
-        },
         "uncached": {
           "type": "array",
           "items": {
@@ -948,22 +952,35 @@
           "items": {
             "type": "string"
           },
-          "description": "Programs of the machine that the tests start. For Rust tests."
+          "description": "Programs of the machine that the tests start, by the name they have on `PATH`."
         },
         "reads": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "Workspace files and folders that the tests find on their own. `//` starts at the root of the workspace. For JavaScript and Rust tests."
+          "description": "Workspace files and folders that the tests find on their own. `//` starts at the root of the workspace."
+        },
+        "env": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Variables of the machine that the tests read: `NAME`, `PREFIX_*` or `NAME=value`. A test sees no others."
         },
         "network": {
-          "type": "boolean",
-          "description": "Whether the tests reach the network. For Rust tests."
-        },
-        "loopback": {
-          "type": "boolean",
-          "description": "Whether the tests talk to themselves over a loopback. For Rust tests."
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "The test files that need the outside network, or `true` for all of them. They run every time. A server that a test starts for itself needs no entry."
         },
         "timeout": {
           "type": "integer",
