@@ -141,7 +141,7 @@ Two cached checkouts (baseline and candidate) and a third candidate checkout wit
 
 A separate nine-step fixture checked actual changes to an imported symlink, an installed package's declared type and lockfile presence. Each broke and recovered as expected. In an additional four-worktree shared-cache exercise, first population took about two seconds with contention. The next five groups completed within 77 ms per command. Status showed zero active commands, running jobs or waiters afterward.
 
-This comparison covers foreground checks. The repository separately documents a [test-runner gap](../../packages/tools/sgt/tests/adversarial/cases/README.md#known-gaps) involving an extensionless import resolving to JavaScript. Reproducing the case with both builds gave the same failure category and exit status with and without a cache. Module resolution is unchanged.
+This comparison covers foreground checks. In a separate test, the test runner failed when an extensionless import resolved to JavaScript. Reproducing the case with both builds gave the same failure category and exit status with and without a cache. Module resolution is unchanged.
 
 The graph, fixture, TypeScript and delayed decoding changes are portable. Repeat the edit and fresh-result comparisons on Linux and Windows before drawing conclusions about either. The macOS walk and batching settings are specific to the measured host. Windows keeps its eight-batch validation policy. For Linux CI, measure metadata contention on the runner filesystem and whether multiple independent reflink copies actually help before changing either setting.
 
