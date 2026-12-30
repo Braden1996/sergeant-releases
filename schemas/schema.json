@@ -1370,26 +1370,6 @@
         }
       }
     },
-    "background": {
-      "type": "object",
-      "additionalProperties": false,
-      "description": "The process kept in the background between commands. Every command gives the same answer without it.",
-      "properties": {
-        "enabled": {
-          "type": "boolean",
-          "description": "Whether there is one (default true)."
-        },
-        "checkOnSave": {
-          "type": "boolean",
-          "description": "Whether it checks the workspace after a file is saved, behind everything else, so that `sgt check` has less to do (default false)."
-        },
-        "idleMinutes": {
-          "type": "integer",
-          "minimum": 1,
-          "description": "How long it stays after the last command (default 15)."
-        }
-      }
-    },
     "lint": {
       "type": "object",
       "additionalProperties": false,

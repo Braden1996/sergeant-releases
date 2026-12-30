@@ -47,8 +47,8 @@ Root `package.json`:
   "packageManager": "bun@1.4.4",
   "workspaces": ["packages/*", "runtimes/*"],
   "devDependencies": {
-    "@sgt-build/oxlint-config": "0.34.0",
-    "@sgt-build/tsconfig": "0.34.0",
+    "@sgt-build/oxlint-config": "0.35.0",
+    "@sgt-build/tsconfig": "0.35.0",
     "@types/bun": "1.4.5",
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.0.2009"

@@ -7,6 +7,9 @@ Sergeant 0.31.0. In each row, all systems ran on the same day and took turns.
 The code is the [Vercel AI SDK](https://github.com/vercel/ai) at commit `c8bde597`: 60 packages, about 3,300 files and 810
 test files. We moved a copy of it to Sergeant, and then made the same edits in both copies.
 
+See the [separate results for Sergeant 0.35.0](README.md#ai-sdk-with-sergeant-0350). That run used
+a different machine and compared a full Sergeant check with three Turborepo type checks.
+
 ## Which code each system ran
 
 - Turborepo, Nx, moon and Bazel ran the **original** code, because that is what their users have.

@@ -39,7 +39,7 @@ runs:
           echo 'Expected a Sergeant unit name or workspace-relative directory.' >&2
           exit 1
         fi
-        if ! result="$(sgt --no-daemon --json build -- "$SGT_UNIT")"; then
+        if ! result="$(sgt --json build -- "$SGT_UNIT")"; then
           printf '%s\n' "$result" >&2
           exit 1
         fi

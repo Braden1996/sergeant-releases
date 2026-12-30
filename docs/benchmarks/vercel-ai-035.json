@@ -1,0 +1,596 @@
+{
+  "commit": "c8bde5970259d470a37519566329d95ccf1813dc",
+  "machine": {
+    "cpu": "unknown",
+    "cores": 10,
+    "node": "v22.23.4"
+  },
+  "results": [
+    {
+      "row": "check-cold",
+      "arm": "sergeant",
+      "median": 3090,
+      "samples": [
+        3229,
+        2950
+      ],
+      "said": []
+    },
+    {
+      "row": "check-cold",
+      "arm": "turbo",
+      "median": 13994,
+      "samples": [
+        14085,
+        13903
+      ],
+      "said": [
+        "Tasks:    71 successful, 71 total",
+        "Cached:    0 cached, 71 total"
+      ]
+    },
+    {
+      "row": "check-cold",
+      "arm": "turbo-fast",
+      "median": 10301,
+      "samples": [
+        9933,
+        10669
+      ],
+      "said": [
+        "Tasks:    61 successful, 61 total",
+        "Cached:    0 cached, 61 total"
+      ]
+    },
+    {
+      "row": "check-cold",
+      "arm": "turbo-root",
+      "median": 5065,
+      "samples": [
+        5126,
+        5004
+      ],
+      "said": [
+        "Tasks:    1 successful, 1 total",
+        "Cached:    0 cached, 1 total"
+      ]
+    },
+    {
+      "row": "check-none",
+      "arm": "sergeant",
+      "median": 82,
+      "samples": [
+        85,
+        83,
+        79,
+        81,
+        82
+      ],
+      "said": []
+    },
+    {
+      "row": "check-none",
+      "arm": "turbo",
+      "median": 79,
+      "samples": [
+        70,
+        82,
+        76,
+        87,
+        79
+      ],
+      "said": [
+        "Tasks:    71 successful, 71 total",
+        "Cached:    71 cached, 71 total"
+      ]
+    },
+    {
+      "row": "check-none",
+      "arm": "turbo-fast",
+      "median": 71,
+      "samples": [
+        71,
+        75,
+        72,
+        69,
+        69
+      ],
+      "said": [
+        "Tasks:    61 successful, 61 total",
+        "Cached:    61 cached, 61 total"
+      ]
+    },
+    {
+      "row": "check-none",
+      "arm": "turbo-root",
+      "median": 75,
+      "samples": [
+        75,
+        75,
+        67,
+        80,
+        75
+      ],
+      "said": [
+        "Tasks:    1 successful, 1 total",
+        "Cached:    1 cached, 1 total"
+      ]
+    },
+    {
+      "row": "check-leaf",
+      "arm": "sergeant",
+      "median": 139,
+      "samples": [
+        131,
+        146,
+        136,
+        139,
+        143
+      ],
+      "said": []
+    },
+    {
+      "row": "check-leaf",
+      "arm": "turbo",
+      "median": 712,
+      "samples": [
+        689,
+        741,
+        684,
+        720,
+        712
+      ],
+      "said": [
+        "Tasks:    71 successful, 71 total",
+        "Cached:    70 cached, 71 total"
+      ]
+    },
+    {
+      "row": "check-leaf",
+      "arm": "turbo-fast",
+      "median": 726,
+      "samples": [
+        714,
+        701,
+        727,
+        730,
+        726
+      ],
+      "said": [
+        "Tasks:    61 successful, 61 total",
+        "Cached:    60 cached, 61 total"
+      ]
+    },
+    {
+      "row": "check-leaf",
+      "arm": "turbo-root",
+      "median": 5016,
+      "samples": [
+        4985,
+        5007,
+        5016,
+        5221,
+        5120
+      ],
+      "said": [
+        "Tasks:    1 successful, 1 total",
+        "Cached:    0 cached, 1 total"
+      ]
+    },
+    {
+      "row": "check-shared",
+      "arm": "sergeant",
+      "median": 133,
+      "samples": [
+        139,
+        131,
+        136,
+        133,
+        131
+      ],
+      "said": []
+    },
+    {
+      "row": "check-shared",
+      "arm": "turbo",
+      "median": 12784,
+      "samples": [
+        12845,
+        12896,
+        12729,
+        12784,
+        12612
+      ],
+      "said": [
+        "Tasks:    71 successful, 71 total",
+        "Cached:    5 cached, 71 total"
+      ]
+    },
+    {
+      "row": "check-shared",
+      "arm": "turbo-fast",
+      "median": 10311,
+      "samples": [
+        10530,
+        10311,
+        10295,
+        9837,
+        10616
+      ],
+      "said": [
+        "Tasks:    61 successful, 61 total",
+        "Cached:    3 cached, 61 total"
+      ]
+    },
+    {
+      "row": "check-shared",
+      "arm": "turbo-root",
+      "median": 5052,
+      "samples": [
+        5052,
+        4934,
+        4969,
+        5063,
+        5064
+      ],
+      "said": [
+        "Tasks:    1 successful, 1 total",
+        "Cached:    0 cached, 1 total"
+      ]
+    },
+    {
+      "row": "check-type",
+      "arm": "sergeant",
+      "median": 1295,
+      "samples": [
+        1355,
+        1307,
+        1266,
+        1295,
+        1224
+      ],
+      "said": []
+    },
+    {
+      "row": "check-type",
+      "arm": "turbo",
+      "median": 13293,
+      "samples": [
+        13293,
+        13583,
+        13287,
+        13200,
+        13457
+      ],
+      "said": [
+        "Tasks:    71 successful, 71 total",
+        "Cached:    3 cached, 71 total"
+      ]
+    },
+    {
+      "row": "check-type",
+      "arm": "turbo-fast",
+      "median": 10335,
+      "samples": [
+        10165,
+        10274,
+        10344,
+        10335,
+        10436
+      ],
+      "said": [
+        "Tasks:    61 successful, 61 total",
+        "Cached:    2 cached, 61 total"
+      ]
+    },
+    {
+      "row": "check-type",
+      "arm": "turbo-root",
+      "median": 5005,
+      "samples": [
+        4912,
+        5005,
+        4962,
+        5081,
+        5076
+      ],
+      "said": [
+        "Tasks:    1 successful, 1 total",
+        "Cached:    0 cached, 1 total"
+      ]
+    },
+    {
+      "row": "test-cold",
+      "arm": "sergeant",
+      "median": 122149,
+      "samples": [
+        122034,
+        122264
+      ],
+      "said": []
+    },
+    {
+      "row": "test-cold",
+      "arm": "turbo",
+      "median": 102322,
+      "samples": [
+        101323,
+        103321
+      ],
+      "said": [
+        "Tasks:    117 successful, 117 total",
+        "Cached:    0 cached, 117 total"
+      ]
+    },
+    {
+      "row": "test-cold",
+      "arm": "turbo-fast",
+      "median": 80555,
+      "samples": [
+        68778,
+        92332
+      ],
+      "said": [
+        "Tasks:    59 successful, 59 total",
+        "Cached:    0 cached, 59 total"
+      ]
+    },
+    {
+      "row": "test-cold",
+      "arm": "turbo-root",
+      "median": 107811,
+      "samples": [
+        108027,
+        107595
+      ],
+      "said": [
+        "Tasks:    1 successful, 1 total",
+        "Cached:    0 cached, 1 total"
+      ]
+    },
+    {
+      "row": "test-none",
+      "arm": "sergeant",
+      "median": 2344,
+      "samples": [
+        2379,
+        2308,
+        2409,
+        2344,
+        2333
+      ],
+      "said": []
+    },
+    {
+      "row": "test-none",
+      "arm": "turbo",
+      "median": 156,
+      "samples": [
+        165,
+        151,
+        156,
+        166,
+        156
+      ],
+      "said": [
+        "Tasks:    117 successful, 117 total",
+        "Cached:    117 cached, 117 total"
+      ]
+    },
+    {
+      "row": "test-none",
+      "arm": "turbo-fast",
+      "median": 69,
+      "samples": [
+        73,
+        72,
+        69,
+        61,
+        61
+      ],
+      "said": [
+        "Tasks:    59 successful, 59 total",
+        "Cached:    59 cached, 59 total"
+      ]
+    },
+    {
+      "row": "test-none",
+      "arm": "turbo-root",
+      "median": 73,
+      "samples": [
+        74,
+        66,
+        78,
+        73,
+        71
+      ],
+      "said": [
+        "Tasks:    1 successful, 1 total",
+        "Cached:    1 cached, 1 total"
+      ]
+    },
+    {
+      "row": "test-leaf",
+      "arm": "sergeant",
+      "median": 2474,
+      "samples": [
+        2474,
+        2467,
+        2450,
+        2836,
+        3005
+      ],
+      "said": []
+    },
+    {
+      "row": "test-leaf",
+      "arm": "turbo",
+      "median": 2266,
+      "samples": [
+        2193,
+        2188,
+        2266,
+        2686,
+        2456
+      ],
+      "said": [
+        "Tasks:    117 successful, 117 total",
+        "Cached:    115 cached, 117 total"
+      ]
+    },
+    {
+      "row": "test-leaf",
+      "arm": "turbo-fast",
+      "median": 1731,
+      "samples": [
+        1702,
+        1672,
+        1731,
+        2054,
+        2476
+      ],
+      "said": [
+        "Tasks:    59 successful, 59 total",
+        "Cached:    58 cached, 59 total"
+      ]
+    },
+    {
+      "row": "test-leaf",
+      "arm": "turbo-root",
+      "median": 107209,
+      "samples": [
+        107872,
+        106740,
+        107209,
+        103953,
+        108596
+      ],
+      "said": [
+        "Tasks:    1 successful, 1 total",
+        "Cached:    0 cached, 1 total"
+      ]
+    },
+    {
+      "row": "test-shared",
+      "arm": "sergeant",
+      "median": 103693,
+      "samples": [
+        126396,
+        101271,
+        109686,
+        103693,
+        102866
+      ],
+      "said": []
+    },
+    {
+      "row": "test-shared",
+      "arm": "turbo",
+      "median": 106792,
+      "samples": [
+        117722,
+        100567,
+        105964,
+        109174,
+        106792
+      ],
+      "said": [
+        "Tasks:    117 successful, 117 total",
+        "Cached:    3 cached, 117 total"
+      ]
+    },
+    {
+      "row": "test-shared",
+      "arm": "turbo-fast",
+      "median": 98428,
+      "samples": [
+        93376,
+        100017,
+        83217,
+        98428,
+        99115
+      ],
+      "said": [
+        "Tasks:    59 successful, 59 total",
+        "Cached:    2 cached, 59 total"
+      ]
+    },
+    {
+      "row": "test-shared",
+      "arm": "turbo-root",
+      "median": 111204,
+      "samples": [
+        108763,
+        111357,
+        113874,
+        110686,
+        111204
+      ],
+      "said": [
+        "Tasks:    1 successful, 1 total",
+        "Cached:    0 cached, 1 total"
+      ]
+    },
+    {
+      "row": "test-type",
+      "arm": "sergeant",
+      "median": 103159,
+      "samples": [
+        102418,
+        105400,
+        103269,
+        101679,
+        103159
+      ],
+      "said": []
+    },
+    {
+      "row": "test-type",
+      "arm": "turbo",
+      "median": 106125,
+      "samples": [
+        106881,
+        106327,
+        106125,
+        106014,
+        104879
+      ],
+      "said": [
+        "Tasks:    117 successful, 117 total",
+        "Cached:    2 cached, 117 total"
+      ]
+    },
+    {
+      "row": "test-type",
+      "arm": "turbo-fast",
+      "median": 96498,
+      "samples": [
+        94847,
+        88578,
+        96498,
+        97923,
+        99840
+      ],
+      "said": [
+        "Tasks:    59 successful, 59 total",
+        "Cached:    1 cached, 59 total"
+      ]
+    },
+    {
+      "row": "test-type",
+      "arm": "turbo-root",
+      "median": 111569,
+      "samples": [
+        112188,
+        109181,
+        111569,
+        108897,
+        112137
+      ],
+      "said": [
+        "Tasks:    1 successful, 1 total",
+        "Cached:    0 cached, 1 total"
+      ]
+    }
+  ]
+}

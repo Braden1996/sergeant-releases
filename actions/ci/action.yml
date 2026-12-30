@@ -49,12 +49,12 @@ runs:
           echo "The since input requires a profile." >&2
           exit 1
         fi
-        if [[ "$SGT_CI_INSTALL" == true ]]; then sgt --no-daemon ${args[@]+"${args[@]}"} install --frozen; fi
+        if [[ "$SGT_CI_INSTALL" == true ]]; then sgt ${args[@]+"${args[@]}"} install --frozen; fi
         if [[ -n "${SGT_CI_PROFILE:-}" ]]; then
           plan=(ci run "--profile=$SGT_CI_PROFILE")
           if [[ -n "${SGT_CI_SINCE:-}" ]]; then plan+=("--since=$SGT_CI_SINCE"); fi
-          exec sgt --no-daemon ${args[@]+"${args[@]}"} "${plan[@]}"
+          exec sgt ${args[@]+"${args[@]}"} "${plan[@]}"
         fi
-        if [[ "$SGT_CI_CHECK" == true ]]; then sgt --no-daemon ${args[@]+"${args[@]}"} check; fi
-        if [[ "$SGT_CI_TEST" == true ]]; then sgt --no-daemon ${args[@]+"${args[@]}"} test; fi
-        if [[ "$SGT_CI_BUILD" == true ]]; then sgt --no-daemon ${args[@]+"${args[@]}"} build; fi
+        if [[ "$SGT_CI_CHECK" == true ]]; then sgt ${args[@]+"${args[@]}"} check; fi
+        if [[ "$SGT_CI_TEST" == true ]]; then sgt ${args[@]+"${args[@]}"} test; fi
+        if [[ "$SGT_CI_BUILD" == true ]]; then sgt ${args[@]+"${args[@]}"} build; fi

@@ -28,6 +28,9 @@ file imports. After an edit, it does only the work that the edit can affect. Eve
 It is one program, written in Rust, for TypeScript, JavaScript, Rust and Luau. It does the work of a task runner, a type
 checker, a linter and a formatter.
 
+Run `sgt check` once or keep `sgt check --watch` open while you edit. Both read verified results from disk.
+When the command exits, its workers stop. [Upgrading to 0.35.0](https://sergeant.build/docs/reference/release-notes/)
+
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/edit-phone-still.webp">
@@ -127,22 +130,18 @@ one that the plain tools found.
 We ran the [AI SDK benchmark](docs/benchmarks/real-repository.md) ourselves. The report includes the method and the
 cases where Sergeant was slower.
 
-**Does the cache change the answer?** We [replayed 43 commits and 15 revisits](docs/benchmarks/README.md) across XState, Valibot and TanStack Query
-on Windows. With and without the daemon, **all 116 comparisons** matched a fresh checkout, down to the order
-of the diagnostics. Each mode reused 248,844 check results. Every run exited with code 1 because the projects
-already violated the selected rules. One earlier TanStack Query daemon check timed out after 180 seconds.
-We allowed 600 seconds per check for the completed replay. The first daemon check there took 106 seconds.
+In a [separate AI SDK run with 0.35.0](docs/benchmarks/README.md#ai-sdk-with-sergeant-0350), Sergeant checked
+a shared helper edit in 133 ms. Three Turborepo setups took 5.05 to 12.78 s for types alone. All three were
+faster on unchanged tests, taking 69 to 156 ms against Sergeant's 2.34 s.
 
-Each replay selected one library. In an [earlier check of 27 TanStack Query packages](docs/benchmarks/README.md#a-change-across-27-packages),
-we added a type error to the shared core. All three repetitions found exactly that new error. Undoing the edit
-restored the original 867 diagnostics. Repeating an unchanged check took a median 563 ms. For the shared edit,
-the cached check took 5.094 s and the fresh one took 4.953 s.
+**Does the cache change the answer?** On a generated workspace of about 10,000 files, we compared cached and fresh
+checks through 41 changes and repeats. Exit codes and ordered diagnostics matched every time, including when we
+swapped a link, preserved a timestamp or fixed a type error. See the [macOS measurements](docs/benchmarks/macos-foreground.md).
 
-On the [10,050-file Windows benchmark](docs/benchmarks/README.md#windows-against-the-tools-run-directly)
-with Sergeant 0.34.1, an unchanged check took 198 ms against 913 ms with the tools run directly. A change to a
-shared type took 1.13 s against 949 ms. For 2,000 Vitest files, the first run took 141.05 s against 75.47 s.
-The unchanged repeat took 441 ms against 56.96 s. These are medians of seven runs.
-Windows was busy with other work. Use these timings to compare the two tools under load.
+In the [0.35.0 benchmarks](docs/benchmarks/README.md), an unchanged check on 10,050 files took 28 ms on an Apple M5
+and 17 ms on Ubuntu ARM64. The direct tools took 263 ms and 293 ms respectively. With empty caches, the direct
+tools were faster on both systems. On a busy Windows PC, the unchanged check took
+90 ms through Sergeant and 815 ms directly. These are medians of seven rounds on each machine.
 
 ## Fast because it is strict
 
@@ -202,13 +201,8 @@ the whole computer, and a new agent joins every 5 minutes.</sub></p>
   hide a problem with a comment.
 - **The output is short.** You get the first 50 problems and a count of the rest. Each problem comes with the command that
   checks it again. Add `--json` for one record per line.
-- **Agents can ask about your code.** `sgt agent sync` writes short instructions into `AGENTS.md`, for the version of
-  Sergeant that you use. `sgt query` answers questions about the map of your files with a short script that can only read:
-
-  ```sh
-  sgt agent sync
-  sgt query 'sgt.testsFor("packages/orders/src/cart.ts")'
-  ```
+- **Trace a change before you make it.** Run `sgt graph rdeps packages/orders/src/cart.ts --json` to see which
+  files depend on the cart. Use `sgt graph why` to follow an import chain.
 
 [Working with agents](https://sergeant.build/docs/guides/agents/)
 
@@ -306,12 +300,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.34.1
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.35.0
         with:
-          version: v0.34.1
+          version: v0.35.0
           seal-sysctl: true     # allows the sandbox on Ubuntu 24.04
           github-cache: true    # shares results between runs
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.34.1
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.35.0
 ```
 
 To share results with developers too, use [your own cache server](https://sergeant.build/docs/guides/remote-cache/). The

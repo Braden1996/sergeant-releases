@@ -234,7 +234,7 @@ exports. A worklist propagates entry categories through edges. Each category cro
 each edge at most once per pass. Re-marking from roots handles the loss of the last
 incoming edge to a cycle. Newly reachable opaque loaders can require another pass.
 
-The daemon and watch session reuse content-keyed symbols. A separate cache key
+Foreground checks reuse content-keyed symbols. A separate cache key
 covers the linked topology and root categories. Literal-only edits can reuse marks.
 Changing a reference can invalidate them even if the imports stay identical.
 Linking and reporting still visit the workspace. Source positions and severity
