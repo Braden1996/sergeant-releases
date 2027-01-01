@@ -134,14 +134,13 @@ In a [separate AI SDK run with 0.35.0](docs/benchmarks/README.md#ai-sdk-with-ser
 a shared helper edit in 133 ms. Three Turborepo setups took 5.05 to 12.78 s for types alone. All three were
 faster on unchanged tests, taking 69 to 156 ms against Sergeant's 2.34 s.
 
-**Does the cache change the answer?** On a generated workspace of about 10,000 files, we compared cached and fresh
-checks through 41 changes and repeats. Exit codes and ordered diagnostics matched every time, including when we
-swapped a link, preserved a timestamp or fixed a type error. See the [macOS measurements](docs/benchmarks/macos-foreground.md).
+**Does the cache change the answer?** We replayed edits, a type error and a rollback across four rule
+configurations on Windows. Cached and fresh results agreed at all [84 steps](docs/benchmarks/README.md#does-a-cached-check-give-the-same-answer).
+An earlier [macOS replay](docs/benchmarks/macos-foreground.md) also covered link changes and edits that preserved timestamps.
 
-In the [0.35.0 benchmarks](docs/benchmarks/README.md), an unchanged check on 10,050 files took 28 ms on an Apple M5
-and 17 ms on Ubuntu ARM64. The direct tools took 263 ms and 293 ms respectively. With empty caches, the direct
-tools were faster on both systems. On a busy Windows PC, the unchanged check took
-90 ms through Sergeant and 815 ms directly. These are medians of seven rounds on each machine.
+In the [0.36.0 benchmarks](docs/benchmarks/README.md), an unchanged check on 10,050 files took 28 ms on an Apple M5,
+16 ms on Ubuntu ARM64 and 68 ms on Windows. The direct tools took 266 ms, 294 ms and 532 ms respectively.
+With an empty cache the direct tools were faster on macOS and Ubuntu. These are medians of seven rounds.
 
 ## Fast because it is strict
 

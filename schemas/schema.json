@@ -177,11 +177,13 @@
         "enum": [
           "actionlint",
           "astro",
+          "blood",
           "bun",
           "cloudflare",
           "electron",
           "eslint",
           "expo",
+          "guard",
           "luau",
           "lune",
           "lychee",
@@ -1370,6 +1372,27 @@
         }
       }
     },
+    "extends": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "strict",
+          "companions",
+          "data",
+          "javascript",
+          "luau",
+          "rust",
+          "schemas",
+          "source",
+          "spelling",
+          "type-aware",
+          "typescript"
+        ]
+      },
+      "description": "Which of Sergeant's own rules are on. `strict` is the recommended set. An empty list asks for none."
+    },
     "lint": {
       "type": "object",
       "additionalProperties": false,
@@ -1381,12 +1404,11 @@
             "strict",
             "none"
           ],
-          "default": "strict",
           "description": "`strict` lints JavaScript and TypeScript with Sergeant's own rules when the workspace has no `.oxlintrc.json` and no linter plugin, and Luau beside selene. `none` leaves both to what the workspace writes."
         },
         "spelling": {
           "type": "boolean",
-          "description": "Whether `sgt check` looks for misspelled words. On unless this is `false`."
+          "description": "Whether `sgt check` looks for misspelled words. Without it, `extends` says."
         },
         "warnings": {
           "type": "string",
@@ -1395,6 +1417,44 @@
             "error"
           ],
           "description": "`error` makes every linter and checker warning fail the check, as an error does. A baseline entry can still hold one."
+        }
+      }
+    },
+    "schemas": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Which JSON Schema a file is held to, and the saved copies of schemas from the web. Nothing is fetched.",
+      "properties": {
+        "associations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "resources": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^https?://[^# ]+$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "blake3"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blake3": {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{64}$"
+              }
+            }
+          }
         }
       }
     },
@@ -2473,8 +2533,7 @@
         },
         "typeAwareLint": {
           "type": "boolean",
-          "default": false,
-          "description": "Run the lint rules that need types, such as `ts/no-floating-promises`, beside the type check."
+          "description": "Whether the rules that need types run: a promise nobody awaits, an `await` of what is no promise, a promise as a condition. Without it, the root `extends` says. Needs the `tsrs` checker."
         }
       }
     },
@@ -2499,8 +2558,7 @@
             "strict",
             "none"
           ],
-          "default": "strict",
-          "description": "Whether manifests and lints are held to Sergeant's own settings."
+          "description": "Whether manifests and lints are held to Sergeant's own settings. Without it, the root `extends` says."
         },
         "relax": {
           "type": "object",
