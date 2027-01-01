@@ -47,8 +47,8 @@ Root `package.json`:
   "packageManager": "bun@1.4.4",
   "workspaces": ["packages/*", "runtimes/*"],
   "devDependencies": {
-    "@sgt-build/oxlint-config": "0.35.0",
-    "@sgt-build/tsconfig": "0.35.0",
+    "@sgt-build/oxlint-config": "0.36.0",
+    "@sgt-build/tsconfig": "0.36.0",
     "@types/bun": "1.4.5",
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.0.2009"
@@ -125,6 +125,30 @@ Merge these entries into the mise tool table in the [install guide](https://serg
 "github:JohnnyMorganz/luau-lsp" = "1.70.1"
 "github:seaofvoices/darklua" = "0.17.1"
 ```
+
+## Blood
+
+Put the [Blood toolchain](https://github.com/anomalyco/blood) on the project path. The plugin targets Blood 0.0.29.
+Create a package with `blood new app`. In the root `sergeant.jsonc`, enable the plugin and list the package.
+
+```jsonc
+{
+  "plugins": ["blood"],
+  "workspace": { "packages": ["app"] }
+}
+```
+
+In `app/sergeant.jsonc`, set the name and kind.
+
+```jsonc
+{ "name": "@example/app", "kind": "blood:bin" }
+```
+
+Run `sgt doctor`, then `sgt install`, and commit the Blood lockfile. Run `sgt check`, `sgt test` and
+`sgt build app`. Use `sgt test --no-cache` to bypass Blood's verdict cache. Keep dependencies in
+`package.blood` and workspace membership in `workspace.blood`. See the
+[plugin reference](https://sergeant.build/docs/reference/plugins/#blood) for native libraries,
+WebAssembly and the limits of Windows isolation.
 
 ## Rust
 

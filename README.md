@@ -25,11 +25,11 @@
 **Sergeant checks, tests and builds a repository that holds many packages.** It reads your code, so it knows what each
 file imports. After an edit, it does only the work that the edit can affect. Everything else is ready immediately.
 
-It is one program, written in Rust, for TypeScript, JavaScript, Rust and Luau. It does the work of a task runner, a type
+It is one program, written in Rust, for TypeScript, JavaScript, Rust, Luau and Blood. It does the work of a task runner, a type
 checker, a linter and a formatter.
 
 Run `sgt check` once or keep `sgt check --watch` open while you edit. Both read verified results from disk.
-When the command exits, its workers stop. [Upgrading to 0.35.0](https://sergeant.build/docs/reference/release-notes/)
+When the command exits, its workers stop. [Upgrading to 0.36.0](https://sergeant.build/docs/reference/release-notes/)
 
 <p align="center">
   <picture>
@@ -258,6 +258,18 @@ agent reads your repository, tells you if Sergeant is a poor fit, and writes a p
 No monorepo yet? [Make a small one](https://sergeant.build/docs/quick-start/) in a few minutes. For a large one, follow
 [the guide for existing repositories](https://sergeant.build/docs/existing-repo/).
 
+### Blood packages
+
+Enable the [Blood plugin](docs/languages.md#blood) to run checks, property tests, native builds and WebAssembly builds
+from the same workspace as your TypeScript packages. Sergeant follows local package dependencies.
+Blood owns incremental compilation and test results. Windows support is experimental.
+
+### Find slow checks
+
+Independent isolated checks can run together. Use `sgt --jobs 4 check --trace=chrome:trace.json` and open
+`trace.json` in [Perfetto](https://ui.perfetto.dev). The trace separates time spent reading inputs, looking up
+cached results, waiting for resources and running tools. Live checks still run on every pass.
+
 ## The commands
 
 | Command | What it does |
@@ -300,12 +312,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.35.0
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.36.0
         with:
-          version: v0.35.0
+          version: v0.36.0
           seal-sysctl: true     # allows the sandbox on Ubuntu 24.04
           github-cache: true    # shares results between runs
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.35.0
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.36.0
 ```
 
 To share results with developers too, use [your own cache server](https://sergeant.build/docs/guides/remote-cache/). The
@@ -320,7 +332,7 @@ others.
 **An excellent fit**
 
 - A TypeScript monorepo with shared packages that many others import
-- TypeScript together with Rust or Luau
+- TypeScript together with Rust, Luau or Blood
 - Several people or coding agents who work at the same time
 - A team that wants strict rules, and wants them enforced
 
